@@ -37,6 +37,9 @@ PLANTILLAS = {
         "&checkin={entrada}&checkout={salida}&group_adults={adultos}"
         "&no_rooms=1&selected_currency=EUR&aid={id}&label={subid}"
     ),
+    # MUERTO: Hotellook cerró su programa el 20-oct-2025 (marca discontinuada).
+    # Los enlaces nuevos llevan a una página de error. No reactivar; la plantilla
+    # se conserva solo como referencia. Booking sigue vivo vía Travelpayouts.
     "hotellook": (
         "https://search.hotellook.com/hotels?destination={destino}"
         "&checkIn={entrada}&checkOut={salida}&adults={adultos}&marker={id}"
@@ -52,7 +55,8 @@ PLANTILLAS = {
 }
 
 # Orden de preferencia: el primero configurado manda.
-ORDEN = ["booking", "hotellook", "agoda", "expedia"]
+# hotellook queda fuera: su programa cerró en 2025 y los enlaces devuelven error.
+ORDEN = ["booking", "agoda", "expedia"]
 
 
 def subid(o: Oferta, cfg: Config) -> str:

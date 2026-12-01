@@ -7,7 +7,7 @@ import sys
 from datetime import date, datetime
 from pathlib import Path
 
-from . import destinos, landing, publish, social
+from . import destinos, fotos as fotos_mod, landing, publish, social
 from .core import (OUT, RAIZ, Config, Oferta, escanear, guardar_json, leer_json,
                    puntuar, registrar_historial)
 from . import reel as reel_mod
@@ -94,7 +94,8 @@ def cmd_kit(cfg: Config, args) -> int:
             return 1
     top = ofertas[: args.cantidad]
     for o in top:
-        carpeta = publish.exportar_kit(o, cfg, gancho_id=args.gancho)
+        carpeta = publish.exportar_kit(o, cfg, gancho_id=args.gancho,
+                                       sin_fotos=getattr(args, "sin_fotos", False))
         print(f"\n[{o.destino}] kit en {carpeta}")
         for nombre in ("feed.jpg", "story.jpg", "caption.txt", "dm.txt",
                        "PUBLICAR.md"):
@@ -107,7 +108,8 @@ def cmd_publish(cfg: Config, args) -> int:
     if not ofertas:
         return 1
     o = ofertas[0]
-    carpeta = publish.exportar_kit(o, cfg, gancho_id=args.gancho)
+    carpeta = publish.exportar_kit(o, cfg, gancho_id=args.gancho,
+                                   sin_fotos=getattr(args, "sin_fotos", False))
     res = publish.enviar_telegram(o, cfg, carpeta / "telegram.jpg")
     print(f"\nKit: {carpeta}")
     if res.get("dry_run"):
@@ -131,7 +133,8 @@ def cmd_todo(cfg: Config, args) -> int:
     print()
     print(tabla(ofertas[: args.cantidad]))
     for o in ofertas[: args.cantidad]:
-        carpeta = publish.exportar_kit(o, cfg, gancho_id=args.gancho)
+        carpeta = publish.exportar_kit(o, cfg, gancho_id=args.gancho,
+                                       sin_fotos=getattr(args, "sin_fotos", False))
         print(f"  → {carpeta}")
     res = publish.enviar_telegram(ofertas[0], cfg, _carpeta_de(ofertas[0]) / "telegram.jpg")
     if res.get("dry_run"):
@@ -152,7 +155,8 @@ def cmd_pagina(cfg: Config, args) -> int:
     top = ofertas[: args.cantidad]
     generadas = []
     for o in top:
-        carpeta = publish.exportar_kit(o, cfg, gancho_id=args.gancho)
+        carpeta = publish.exportar_kit(o, cfg, gancho_id=args.gancho,
+                                       sin_fotos=getattr(args, "sin_fotos", False))
         generadas.append(carpeta / "landing")
 
     raiz = Path(cfg.pagina_salida)
@@ -210,13 +214,20 @@ def cmd_preparar(cfg: Config, args) -> int:
             if seleccion is None:
                 print("Código no encontrado en la lista, prueba otra vez.")
 
-    afiliado_booking = (cfg.afiliados or {}).get("booking") or {}
-    booking_ok = bool(str(afiliado_booking.get("id", "")).strip())
-    if not args.demo and not booking_ok:
-        print("\nAVISO: config.json no contiene el identificador de afiliado de Booking.")
+    afiliados_activos = [
+        k for k, v in (cfg.afiliados or {}).items()
+        if k != "vuelos" and (v or {}).get("activo", True) is not False
+    ]
+    afiliado_ok = any(
+        str(((cfg.afiliados or {}).get(k) or {}).get("id", "")).strip()
+        for k in afiliados_activos
+    )
+    if not args.demo and not afiliado_ok:
+        print("\nAVISO: config.json no contiene ningún identificador de afiliado de hotel.")
         print("La landing se puede revisar, pero no debes promocionar el enlace como afiliado.")
 
-    kit_dir = publish.exportar_kit(seleccion, cfg)
+    kit_dir = publish.exportar_kit(seleccion, cfg,
+                                   sin_fotos=getattr(args, "sin_fotos", False))
     demo_dir = OUT / "prueba_demo" / datetime.now().strftime("%Y-%m-%d")
     demo_dir.mkdir(parents=True, exist_ok=True)
     # La salida demo no contamina el sitio real: genera un preview aislado.
@@ -276,7 +287,7 @@ def cmd_preparar(cfg: Config, args) -> int:
     if args.demo:
         print("DEMO: NO subas a Instagram ni a GitHub Pages.")
     else:
-        print("Antes de publicar: vuelve a abrir el enlace del vuelo y valida el precio; confirma el id de Booking.")
+        print("Antes de publicar: vuelve a abrir el enlace del vuelo y valida el precio; confirma el id de afiliado.")
     return 0
 
 
@@ -310,12 +321,60 @@ def cmd_destinos(cfg: Config, args) -> int:
     return 0
 
 
+def cmd_fotos(cfg: Config, args) -> int:
+    """Descarga fotos reales y usables del destino, para revisar el gancho."""
+    consulta = getattr(args, "consulta", "") or ""
+    if not consulta and getattr(args, "id", None):
+        iata = args.id.upper()
+        d = destinos.cargar(iata)
+        if d:
+            consulta = fotos_mod.consulta_destino(d.get("ciudad", ""), d.get("pais", ""))
+        else:
+            ofertas = leer_json(OUT / "ofertas.json", [])
+            fila = next((x for x in ofertas if x.get("destino_iata") == iata), None)
+            if not fila:
+                print(f"No conozco {iata}: ni dossier ni oferta escaneada.")
+                return 1
+            consulta = fotos_mod.consulta_destino(
+                fila.get("destino", ""), fila.get("pais", ""))
+    if not consulta:
+        print("Indica el destino: --id RAK o --consulta \"Marrakech Marruecos\"")
+        return 1
+
+    destino_dir = OUT / "fotos" / social._slug(consulta)
+    print(f"Buscando fotos de «{consulta}»…")
+    fotos = fotos_mod.obtener(consulta, destino_dir,
+                              clave_pexels=cfg.pexels_key,
+                              clave_unsplash=cfg.unsplash_key,
+                              n=args.cantidad)
+    if not fotos:
+        print("No se descargó nada usable. Prueba otra consulta o configura "
+              "UNSPLASH_ACCESS_KEY / PEXELS_API_KEY.")
+        return 1
+    (destino_dir / "CREDITOS.txt").write_text(
+        fotos_mod.texto_creditos(fotos), encoding="utf-8")
+    print(f"\n{len(fotos)} foto(s) en {destino_dir}")
+    for f in fotos:
+        print(f"  · {f.local.name:<12} {f.autor} — {f.licencia} ({f.fuente})")
+    print(f"\nCréditos: {destino_dir / 'CREDITOS.txt'}")
+    if not cfg.unsplash_key and not cfg.pexels_key:
+        print("Solo Commons (sin clave). Con UNSPLASH_ACCESS_KEY en .env "
+              "salen fotos editoriales, mucho mejores.")
+    return 0
+
+
 def _carpeta_de(o: Oferta) -> Path:
     return publish._carpeta(o)
 
 
 # --------------------------------------------------------------------------- #
 def main(argv: list[str] | None = None) -> int:
+    # Consolas cp1252 (Windows): que un acento raro no tumbe el comando.
+    try:
+        sys.stdout.reconfigure(errors="replace")
+        sys.stderr.reconfigure(errors="replace")
+    except Exception:  # noqa: BLE001
+        pass
     p = argparse.ArgumentParser(
         prog="viajes",
         description="Recomendador de escapadas de fin de semana desde tu ciudad.",
@@ -333,12 +392,15 @@ def main(argv: list[str] | None = None) -> int:
     k.add_argument("--id", help="destino o id concreto (p. ej. RAK)")
     k.add_argument("--cantidad", type=int, default=1)
     k.add_argument("--gancho", help="id del gancho a usar")
+    k.add_argument("--sin-fotos", action="store_true",
+                   help="no descarga fotos reales; usa las tarjetas")
     k.set_defaults(fn=cmd_kit)
 
     pub = sub.add_parser("publish", help="genera el kit y publica en Telegram")
     pub.add_argument("--demo", action="store_true")
     pub.add_argument("--archivo")
     pub.add_argument("--gancho")
+    pub.add_argument("--sin-fotos", action="store_true")
     pub.set_defaults(fn=cmd_publish)
 
     todo = sub.add_parser("todo", help="escanea (si hace falta) y genera los kits")
@@ -346,6 +408,7 @@ def main(argv: list[str] | None = None) -> int:
     todo.add_argument("--archivo")
     todo.add_argument("--cantidad", type=int, default=1)
     todo.add_argument("--gancho")
+    todo.add_argument("--sin-fotos", action="store_true")
     todo.set_defaults(fn=cmd_todo)
 
     pag = sub.add_parser("pagina", help="monta el sitio de la bio (portada + archivo)")
@@ -354,13 +417,21 @@ def main(argv: list[str] | None = None) -> int:
     pag.add_argument("--id")
     pag.add_argument("--cantidad", type=int, default=3)
     pag.add_argument("--gancho")
+    pag.add_argument("--sin-fotos", action="store_true")
     pag.set_defaults(fn=cmd_pagina)
 
     prep = sub.add_parser("preparar", help="escanea y prepara oferta, reel y Pages")
     prep.add_argument("--demo", action="store_true", help="genera datos ficticios locales, no publicables")
     prep.add_argument("--id", help="IATA elegido, p. ej. BRS")
     prep.add_argument("--limite", type=int, default=8)
+    prep.add_argument("--sin-fotos", action="store_true")
     prep.set_defaults(fn=cmd_preparar)
+
+    fot = sub.add_parser("fotos", help="descarga fotos reales y usables de un destino")
+    fot.add_argument("--id", help="IATA con dossier u oferta (p. ej. RAK)")
+    fot.add_argument("--consulta", help="búsqueda libre (p. ej. 'Marrakech Marruecos')")
+    fot.add_argument("--cantidad", type=int, default=3)
+    fot.set_defaults(fn=cmd_fotos)
 
     des = sub.add_parser("destinos", help="dossieres de actividades por destino")
     des.add_argument("--listar", action="store_true")

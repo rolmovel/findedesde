@@ -19,7 +19,7 @@ ESTILO = """
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:linear-gradient(180deg,var(--fondo),var(--fondo2) 60%,var(--fondo));
  color:var(--texto);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
- min-height:100vh;padding:24px 18px 48px;display:flex;justify-content:center}
+ min-height:100vh;padding:24px 18px 96px;display:flex;justify-content:center}
 main{width:100%;max-width:420px}
 img.hero{width:100%;border-radius:16px;display:block;margin-bottom:22px}
 h1{font-size:30px;line-height:1.1;letter-spacing:-.5px;margin-bottom:6px}
@@ -45,6 +45,18 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apag
 .acts span{color:var(--apagado);font-size:14px;line-height:1.5}
 .plan{margin-top:12px;font-size:14px;color:var(--apagado);line-height:1.7}
 .plan b{color:var(--texto)}
+.paso{position:relative;margin-top:26px}
+.paso .cta{margin-top:0}
+.paso .cta+.cta{margin-top:14px}
+.num{position:absolute;top:-11px;left:14px;z-index:1;background:var(--acento);
+ color:#0c161c;font-size:11px;font-weight:800;letter-spacing:1.1px;
+ padding:4px 10px;border-radius:20px}
+.pegado{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--acento);
+ color:#0c161c;display:flex;justify-content:center;align-items:center;gap:12px;
+ flex-wrap:wrap;padding:13px 16px;font-size:15px;font-weight:600;
+ box-shadow:0 -4px 18px rgba(0,0,0,.45)}
+.pegado a{color:#0c161c;font-weight:800;text-decoration:underline;white-space:nowrap}
+.pegado[hidden]{display:none}
 """
 
 PLANTILLA = """<!doctype html>
@@ -63,14 +75,22 @@ PLANTILLA = """<!doctype html>
   <p class="sub">{fechas} · {noches} noches · desde {origen}</p>
   <div class="precio"><b>{precio} €</b><span>ida y vuelta por persona</span></div>
 
-  <a class="cta principal" href="{enlace_vuelo}" target="_blank" rel="nofollow sponsored noopener">
-    {texto_vuelo}
-  </a>
-
-  <h2>{titulo_hotel}</h2>
-  {botones_hotel}
+  <h2>Resérvalo en dos pasos</h2>
+  <div class="paso">
+    <span class="num">PASO 1 · VUELO</span>
+    <a class="cta principal" id="cta-vuelo" data-umami-event="vuelo"
+       href="{enlace_vuelo}" target="_blank" rel="nofollow sponsored noopener">
+      {texto_vuelo}
+    </a>
+  </div>
+  <div class="paso">
+    <span class="num">PASO 2 · HOTEL</span>
+    {botones_hotel}
+  </div>
 
   {bloque_actividades}
+
+  {bloque_hotel_final}
 
   <p class="detalle">
     <strong>Ojo:</strong> el vuelo y el hotel se reservan por separado, cada uno en su
@@ -83,6 +103,7 @@ PLANTILLA = """<!doctype html>
     Vuelo comprobado el {comprobado}. Los precios cambian, a veces en horas.
   </div>
 </main>
+{barra_hotel}
 </body>
 </html>
 """
@@ -94,29 +115,54 @@ def _fechas(o: Oferta) -> str:
     return f"{DIAS[a.weekday()]} {a.day} {MESES[a.month - 1]} → {DIAS[b.weekday()]} {b.day} {MESES[b.month - 1]}"
 
 
+def _boton_hotel(e: dict, evento: str) -> str:
+    return (
+        f'<a class="cta principal" href="{html.escape(e["url"], quote=True)}" '
+        f'target="_blank" rel="nofollow sponsored noopener" '
+        f'data-umami-event="{evento}">'
+        f'Reservar hotel en {e["nombre"]}</a>'
+    )
+
+
 def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing") -> Path:
     destino_dir = (carpeta / subcarpeta) if subcarpeta else carpeta
     destino_dir.mkdir(parents=True, exist_ok=True)
 
-    botones = []
     lista = hoteles.enlaces(o, cfg)
-    for e in lista:
-        botones.append(
-            f'<a class="cta secundario" href="{html.escape(e["url"], quote=True)}" '
-            f'target="_blank" rel="nofollow sponsored noopener">'
-            f'Buscar en {e["nombre"]}</a>'
-        )
+    botones = [_boton_hotel(e, "hotel") for e in lista]
     if not botones:
         botones.append('<p class="detalle">Sin buscadores configurados.</p>')
 
-    if len(lista) == 1:
-        titulo_hotel = f"Hotel en {lista[0]['nombre']} para esas fechas"
-    elif lista:
-        titulo_hotel = "Hotel para esas fechas"
-    else:
-        titulo_hotel = "Hotel"
+    # Al final de la página se repite el CTA: cuando ya se han imaginado el
+    # viaje es cuando más cerca están de reservar el hotel.
+    bloque_hotel_final = ""
+    if lista:
+        repetidos = "\n    ".join(_boton_hotel(e, "hotel-final") for e in lista)
+        bloque_hotel_final = f"<h2>Solo te falta el hotel</h2>\n  {repetidos}"
 
     enlace_vuelo, _es_afiliado = hoteles.vuelo(o, cfg)
+
+    # Barra fija que aparece tras abrir el vuelo: al volver de la pestaña de la
+    # aerolínea, la página empuja hacia el hotel (que es lo que da comisión).
+    # Con cfg.redirige_hotel, además, la pestaña actual navega sola al
+    # buscador de hotel: cada clic en el vuelo se convierte en visita al hotel.
+    hotel_principal = hoteles.principal(o, cfg)
+    barra_hotel = ""
+    if hotel_principal:
+        url_hotel = html.escape(hotel_principal["url"], quote=True)
+        accion = 'document.getElementById("pegado").hidden=false;'
+        if getattr(cfg, "redirige_hotel", False):
+            accion += f"location.href={json.dumps(hotel_principal['url'])};"
+        barra_hotel = (
+            f'<div class="pegado" id="pegado" hidden>'
+            f'<span>Vuelo abierto en otra pestaña ✓</span>'
+            f'<a href="{url_hotel}" target="_blank" rel="nofollow sponsored noopener" '
+            f'data-umami-event="hotel-barra">'
+            f'Ahora el hotel · {html.escape(hotel_principal["nombre"])} →</a>'
+            f'</div>'
+            f'<script>document.getElementById("cta-vuelo")'
+            f'.addEventListener("click",function(){{{accion}}});</script>'
+        )
 
     dossier = destinos.utilizable(o.destino_iata)
     bloque_actividades = ""
@@ -147,8 +193,9 @@ def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing")
 
     pagina = PLANTILLA.format(
         estilo=ESTILO,
-        titulo_hotel=html.escape(titulo_hotel),
         bloque_actividades=bloque_actividades,
+        bloque_hotel_final=bloque_hotel_final,
+        barra_hotel=barra_hotel,
         destino=html.escape(o.destino),
         origen=html.escape(o.origen_nombre),
         fechas=html.escape(_fechas(o)),
@@ -162,7 +209,8 @@ def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing")
             "Enlaces de afiliado: si reservas a través de ellos puedo recibir una "
             "comisión, sin coste extra para ti."
             if any(e.get("configurado") for e in lista)
-            else "AVISO DE PRUEBA: enlace de Booking sin identificador de afiliado. "
+            else f"AVISO DE PRUEBA: enlace de {' y '.join(e['nombre'] for e in lista) or 'hotel'} "
+                 "sin identificador de afiliado. "
                  "No se recibirá comisión hasta configurar y validar el enlace real."
         ),
         comprobado=html.escape(o.comprobado),
@@ -171,8 +219,9 @@ def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing")
     ruta.write_text(pagina, encoding="utf-8")
 
     origen_img = carpeta / "feed.jpg"
-    if origen_img.exists():
-        shutil.copy2(origen_img, destino_dir / "feed.jpg")
+    destino_img = destino_dir / "feed.jpg"
+    if origen_img.exists() and origen_img.resolve() != destino_img.resolve():
+        shutil.copy2(origen_img, destino_img)
     return ruta
 
 
@@ -205,7 +254,7 @@ def _index_html(carpeta: Path, ofertas: list[dict]) -> str:
 :root{{--bg:#0a131a;--bg2:#112c36;--gold:#ffcd5c;--fg:#f6f8fa;--muted:#92a3af}}
 *{{box-sizing:border-box}}body{{margin:0;padding:24px 16px 48px;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}}
 main{{max-width:760px;margin:auto}}header{{padding:14px 0 24px}}header small{{color:var(--gold);font-weight:700;letter-spacing:1px}}h1{{font-size:clamp(28px,6vw,46px);margin:8px 0}}header p{{color:var(--muted)}}.item{{display:flex;gap:16px;padding:12px;margin:12px 0;border-radius:16px;background:rgba(255,255,255,.06);color:inherit;text-decoration:none;align-items:center}}.item:hover{{outline:1px solid var(--gold)}}.item img{{width:110px;height:110px;object-fit:cover;border-radius:12px}}.item b{{display:block;font-size:21px}}.item span,.item small{{display:block;color:var(--muted);margin-top:5px}}.item small{{color:var(--gold)}}.empty,.legal{{color:var(--muted);line-height:1.6}}.legal{{font-size:12px;margin-top:30px}}
-</style></head><body><main><header><small>ESCAPADAS DESDE MADRID</small><h1>Vuelos baratos + planes para el finde</h1><p>Ofertas publicadas en los últimos 7 días. Los precios pueden cambiar: compruébalos al abrir el enlace.</p></header><section>{cuerpo}</section><p class="legal">Los vuelos y alojamientos se reservan por separado. Los enlaces de Booking pueden ser de afiliado; si reservas, podemos recibir una comisión sin coste extra para ti.</p></main></body></html>'''
+</style></head><body><main><header><small>ESCAPADAS DESDE MADRID</small><h1>Vuelos baratos + planes para el finde</h1><p>Ofertas publicadas en los últimos 7 días. Los precios pueden cambiar: compruébalos al abrir el enlace.</p></header><section>{cuerpo}</section><p class="legal">Los vuelos y alojamientos se reservan por separado. Los enlaces de hotel pueden ser de afiliado; si reservas, podemos recibir una comisión sin coste extra para ti.</p></main></body></html>'''
 
 
 def montar_sitio(landings: list[Path], raiz: Path, retencion_dias: int = 7,

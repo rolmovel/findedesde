@@ -52,6 +52,15 @@ def ganchos(o: Oferta, cfg: Config) -> list[dict]:
     """
     salida = []
 
+    dossier = destinos.utilizable(o.destino_iata)
+    resumen = (dossier or {}).get("resumen") or ""
+    salida.append({
+        "id": "destino",
+        "etiqueta": "foto real",
+        "texto": (resumen if resumen else
+                  f"Esto es {o.destino} en {o.noches} noches."),
+    })
+
     if o.base_mediana and o.descuento >= 0.15:
         salida.append({
             "id": "comparativa",
@@ -102,15 +111,19 @@ def hashtags(o: Oferta, cfg: Config) -> str:
 def pie(o: Oferta, cfg: Config, gancho_id: str | None = None) -> str:
     gs = ganchos(o, cfg)
     g = next((x for x in gs if x["id"] == gancho_id), gs[0])
+    # Con gancho "destino" la foto vende: el precio y el ahorro van al final.
+    final_ahorro = g["id"] == "destino"
     lineas = [g["texto"], ""]
 
     lineas.append(f"📍 {o.destino}, {o.pais}" if o.pais else f"📍 {o.destino}")
     lineas.append(f"✈️ {o.origen} → {o.destino_iata} · ida y vuelta")
     lineas.append(f"🗓️ {_fechas(o)} · {o.noches} noches")
-    lineas.append(f"💶 {_e(o.total)} por persona")
+    if not final_ahorro:
+        lineas.append(f"💶 {_e(o.total)} por persona")
 
     # El descuento ya va en el gancho de comparación: no se repite
-    if g["id"] != "comparativa" and o.base_mediana and o.descuento >= 0.15:
+    if not final_ahorro and g["id"] != "comparativa" and \
+            o.base_mediana and o.descuento >= 0.15:
         lineas.append("")
         lineas.append(f"📉 Un {round(o.descuento * 100)}% por debajo de lo habitual "
                       f"en esta ruta ({_e(o.base_mediana)}).")
@@ -135,6 +148,14 @@ def pie(o: Oferta, cfg: Config, gancho_id: str | None = None) -> str:
             if a.get("titulo"):
                 lineas.append(f"· {a['titulo']} — {a.get('gancho', '')}".rstrip(" —"))
         lineas.append("El plan día a día, en la bio.")
+
+    if final_ahorro:
+        lineas.append("")
+        lineas.append(f"💶 Y el vuelo: {_e(o.total)} por persona, ida y vuelta.")
+        if o.base_mediana and o.descuento >= 0.15:
+            ahorro = o.base_mediana - o.total
+            lineas.append(f"📉 Un {round(o.descuento * 100)}% por debajo de lo habitual "
+                          f"en esta ruta ({_e(o.base_mediana)}): te ahorras {_e(ahorro)}.")
 
     lineas += [
         "",

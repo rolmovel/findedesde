@@ -7,7 +7,7 @@ import uuid
 from datetime import datetime
 from pathlib import Path
 
-from . import cards, destinos, hoteles, landing, reel, social
+from . import cards, destinos, fotos as fotos_mod, hoteles, landing, reel, social
 from .core import OUT, Oferta, Config
 
 
@@ -44,7 +44,8 @@ Generado el {ahora}.
 
 ## Instagram · reel automático
 1. Sube `reel.mp4` y selecciona `portada_reel.jpg` como miniatura.
-2. Añade música dentro de Instagram (biblioteca licenciada).
+2. El reel usa imágenes fijas y cortes directos; no hay zoom ni paneo.
+3. Añade música dentro de Instagram (biblioteca licenciada).
 3. Pie: `caption.txt`. Primer comentario: `hashtags.txt`.
 4. Story/carrusel alternativo: `feed.jpg` + `actividades.jpg`.
 
@@ -69,6 +70,10 @@ Instagram no permite enlaces en el pie, así que la oferta vive en `landing/`.
 ## Story
 `story.jpg`, con enlace a la página puente y la etiqueta de DM.
 
+## Guion y fotos
+`guion_reel.txt` describe escena a escena lo que sale en pantalla.
+Las fotos reales están en `reel/fotos/` y sus licencias en `CREDITOS_FOTOS.txt`.
+
 ## Checklist antes de publicar
 - [ ] Los ids de afiliado están puestos en `config.json` (mira `afiliados.txt`).
 - [ ] La página puente carga y los botones llevan a las fechas correctas.
@@ -76,6 +81,8 @@ Instagram no permite enlaces en el pie, así que la oferta vive en `landing/`.
 - [ ] El texto no promete un precio cerrado: siempre con hora de comprobación.
 - [ ] Vuelo y hotel se presentan como reservas separadas, nunca como paquete.
 - [ ] El dossier de actividades está revisado: nada de datos inventados.
+- [ ] Créditos de foto: revisa `CREDITOS_FOTOS.txt` y pega el crédito corto
+  en el pie o en el primer comentario si hay fotos de Commons.
 """
 
 
@@ -84,40 +91,141 @@ def _carpeta(o: Oferta, base: Path | None = None) -> Path:
     return raiz / datetime.now().strftime("%Y-%m-%d") / o.id
 
 
+def _escenas_foto(o: Oferta, dossier: dict | None,
+                  cfg: Config) -> list[tuple[str, str, str]]:
+    """(kicker, titular, pie) de cada escena sobre foto.
+
+    El nombre del destino nunca aparece aquí: la intriga es el gancho.
+    El resumen del dossier abre y los ganchos de actividades siguen;
+    la revelación (nombre + precio + ahorro) es la última escena.
+    """
+    resumen = (dossier or {}).get("resumen") or ""
+    escenas = [("Escapada de fin de semana",
+                resumen or "Esto está más cerca de lo que crees.",
+                f"{o.noches} noches · desde {cfg.origen_nombre}")]
+    acts = [a for a in (dossier or {}).get("actividades") or [] if a.get("titulo")]
+    for act in acts[:2]:
+        escenas.append(("", act.get("gancho") or act["titulo"], ""))
+    while len(escenas) < 3:
+        if len(escenas) == 1:
+            escenas.append(("El plan", f"{o.noches} noches bien aprovechadas",
+                            "itinerario día a día en el enlace de la bio"))
+        else:
+            escenas.append(("La pista", "lo sabrás en la última escena",
+                            "quédate hasta el final"))
+    return escenas
+
+
+def _escribir_guion(o: Oferta, carpeta: Path,
+                    escenas: list[tuple[str, str, str]]) -> None:
+    """guion_reel.txt: qué sale en cada escena y cuánto dura."""
+    frames = sorted((carpeta / "reel").glob("[0-9][0-9]_*.jpg"))
+    durs = reel.duraciones_escena(frames)
+    lineas = [
+        f"GUION DEL REEL · {o.destino} ({o.destino_iata})",
+        "=" * 46,
+        f"Total: ~{sum(durs):.0f} s · {len(frames)} escenas · 1080x1920 mudo",
+        "",
+    ]
+    t = 0.0
+    for (nombre, pantalla, nota), dur in zip(escenas, durs):
+        lineas.append(f"{t:04.1f}s – {t + dur:04.1f}s   {nombre}")
+        lineas.append(f"          en pantalla: {pantalla}")
+        if nota:
+            lineas.append(f"          nota: {nota}")
+        t += dur
+    lineas += [
+        "",
+        "Regla del formato: las fotos generan la intriga; el nombre del",
+        "destino, el precio y el ahorro se revelan en la última escena.",
+        "Música: añádela en Instagram. Pie: caption.txt.",
+        "",
+    ]
+    (carpeta / "guion_reel.txt").write_text("\n".join(lineas), encoding="utf-8")
+
+
 def exportar_kit(o: Oferta, cfg: Config, base: Path | None = None,
-                 gancho_id: str | None = None) -> Path:
+                 gancho_id: str | None = None, sin_fotos: bool = False) -> Path:
     carpeta = _carpeta(o, base)
     es_demo = str(o.comprobado).startswith("DEMO")
     if es_demo and base is None:
         carpeta = OUT / "prueba_demo" / datetime.now().strftime("%Y-%m-%d") / o.id
-    (carpeta / "reel").mkdir(parents=True, exist_ok=True)
+    reel_dir = carpeta / "reel"
+    reel_dir.mkdir(parents=True, exist_ok=True)
+    # Si la carpeta se regenera, los fotogramas de la vez anterior no se mezclan.
+    for viejo in reel_dir.glob("[0-9][0-9]_*.jpg"):
+        viejo.unlink()
+
+    dossier = destinos.utilizable(o.destino_iata)
+
+    # El gancho ahora es la foto real del destino; el ahorro va solo al final.
+    descargadas = []
+    if getattr(cfg, "fotos_auto", True) and not sin_fotos:
+        try:
+            descargadas = fotos_mod.obtener_para_kit(
+                o, reel_dir / "fotos", cfg, n=3, dossier=dossier)
+        except Exception as e:  # noqa: BLE001
+            print(f"  AVISO: sin fotos de {o.destino} ({e}); usando tarjetas.")
+    con_fotos = len(descargadas) >= 2
 
     ganchos = social.ganchos(o, cfg)
-    gancho = next((g for g in ganchos if g["id"] == gancho_id), ganchos[0])
+    if gancho_id:
+        gancho = next((g for g in ganchos if g["id"] == gancho_id), ganchos[0])
+    elif con_fotos:
+        gancho = next(g for g in ganchos if g["id"] == "destino")
+    else:
+        gancho = ganchos[0]
 
     feed = cards.tarjeta(o, cfg, h=1350)
     story = cards.tarjeta(o, cfg, h=1920)
-    hook = cards.portada(o, cfg, gancho["texto"])
     cta = cards.cierre(o, cfg)
 
     cards.guardar(feed, carpeta / "feed.jpg")
     cards.guardar(story, carpeta / "story.jpg")
     cards.guardar(story, carpeta / "telegram.jpg")
-    cards.guardar(hook, carpeta / "reel" / "01_hook.jpg")
-    cards.guardar(story, carpeta / "reel" / "02_oferta.jpg")
 
-    dossier = destinos.utilizable(o.destino_iata)
+    escenas_guion: list[tuple[str, str, str]] = []
+    _num = [0]
+
+    def _escena(img, sufijo: str, pantalla: str, nota: str = "") -> None:
+        _num[0] += 1
+        nombre = f"{_num[0]:02d}_{sufijo}.jpg"
+        cards.guardar(img, reel_dir / nombre)
+        escenas_guion.append((nombre, pantalla, nota))
+
+    if con_fotos:
+        textos = _escenas_foto(o, dossier, cfg)
+        for i, f in enumerate(descargadas):
+            kicker, titular, pie_f = textos[i]
+            _escena(cards.escena_foto(f.local, kicker, titular, pie_f, cfg),
+                    "foto", " — ".join(x for x in (titular, pie_f) if x),
+                    f"foto real: {f.autor} ({f.fuente}, {f.licencia})")
+        if len(descargadas) == 2 and dossier:
+            acts = cards.tarjeta_actividades(o, dossier, cfg, h=1920)
+            _escena(acts, "actividades", "QUÉ HACER (tarjeta)",
+                    "rellena el hueco entre las fotos y el cierre")
+        _escena(cta, "cta",
+                f"{o.total:.0f} € i/v · {round(o.descuento * 100)}% menos · bio",
+                "el ahorro solo aparece aquí")
+    else:
+        _escena(cards.portada(o, cfg, gancho["texto"]), "hook",
+                gancho["texto"], "gancho de texto (sin fotos disponibles)")
+        _escena(story, "oferta", f"{o.total:.0f} € ida y vuelta",
+                "tarjeta de la oferta")
+        if dossier:
+            acts = cards.tarjeta_actividades(o, dossier, cfg, h=1920)
+            _escena(acts, "actividades", "QUÉ HACER (tarjeta)")
+        _escena(cta, "cta", "Cómo lo pillas + enlace en bio")
+
     if dossier:
         acts_feed = cards.tarjeta_actividades(o, dossier, cfg, h=1350)
-        acts_story = cards.tarjeta_actividades(o, dossier, cfg, h=1920)
         cards.guardar(acts_feed, carpeta / "actividades.jpg")
-        cards.guardar(acts_story, carpeta / "reel" / "03_actividades.jpg")
         (carpeta / "destino.json").write_text(
             json.dumps(dossier, ensure_ascii=False, indent=2), encoding="utf-8")
         (carpeta / "actividades.txt").write_text(
             _texto_actividades(dossier), encoding="utf-8")
 
-    cards.guardar(cta, carpeta / "reel" / "04_cta.jpg")
+    _escribir_guion(o, carpeta, escenas_guion)
 
     (carpeta / "caption.txt").write_text(
         social.pie(o, cfg, gancho["id"]), encoding="utf-8")

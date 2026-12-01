@@ -70,6 +70,10 @@ class Config:
     pagina_salida: str = "docs"
     retencion_ofertas_dias: int = 7
     prueba: bool = False
+    redirige_hotel: bool = False
+    pexels_key: str = ""
+    unsplash_key: str = ""
+    fotos_auto: bool = True
 
     @staticmethod
     def cargar(ruta: Path | None = None) -> "Config":
@@ -87,6 +91,8 @@ class Config:
             ("origen", "VIAJES_ORIGEN"),
             ("telegram_token", "TELEGRAM_BOT_TOKEN"),
             ("telegram_chat", "TELEGRAM_CHAT_ID"),
+            ("pexels_key", "PEXELS_API_KEY"),
+            ("unsplash_key", "UNSPLASH_ACCESS_KEY"),
         ):
             if os.environ.get(env):
                 setattr(cfg, clave, os.environ[env])

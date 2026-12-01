@@ -17,11 +17,29 @@
   "pagina_salida": "docs",
   "retencion_ofertas_dias": 7,
   "subid_prefijo": "ig-",
+  "redirige_hotel": false,
   "afiliados": {
-    "vuelos": { "id": "", "plantilla": "", "activo": true },
-    "booking": { "id": "", "activo": true },
-    "hotellook": { "id": "", "activo": false },
-    "agoda": { "id": "", "activo": false },
-    "expedia": { "id": "", "activo": false }
-  }
+    "vuelos": {
+      "id": "",
+      "plantilla": "",
+      "activo": true
+    },
+    "booking": {
+      "id": "",
+      "activo": true
+    },
+    "hotellook": {
+      "id": "701564",
+      "activo": false
+    },
+    "agoda": {
+      "id": "",
+      "activo": false
+    },
+    "expedia": {
+      "id": "",
+      "activo": false
+    }
+  },
+  "unsplash_key": ""
 }

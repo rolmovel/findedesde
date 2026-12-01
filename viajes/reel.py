@@ -1,4 +1,8 @@
-"""Renderiza los fotogramas del kit en un reel MP4 vertical y mudo."""
+"""Renderiza fotogramas estáticos del kit en un reel MP4 vertical y mudo.
+
+Salida estándar Reels: 1080×1920 (9:16), H.264, 30 fps, píxel cuadrado,
+rec.709 y sin movimiento de cámara/zoom sobre las imágenes.
+"""
 from __future__ import annotations
 
 import subprocess
@@ -22,7 +26,15 @@ def ffmpeg_bin() -> str:
         ) from e
 
 
-def _resize_jpg(src: Path, dst: Path, size=(1080, 1920)) -> None:
+REEL_SIZE = (1080, 1920)
+
+
+def _resize_jpg(src: Path, dst: Path, size=REEL_SIZE) -> None:
+    """Adapta una imagen al canvas 9:16 sin añadir barras.
+
+    Las tarjetas 4:5 se rellenan a sangre. Las zonas de texto principales se
+    mantienen centradas; se recorta principalmente el fondo superior/inferior.
+    """
     with Image.open(src) as im:
         im = im.convert("RGB")
         ratio = max(size[0] / im.width, size[1] / im.height)
@@ -34,19 +46,28 @@ def _resize_jpg(src: Path, dst: Path, size=(1080, 1920)) -> None:
         nuevo.save(dst, "JPEG", quality=94, optimize=True)
 
 
-def renderizar(carpeta: Path, duraciones: tuple[float, ...] = (2.2, 2.8, 3.2, 2.2),
+def duraciones_escena(fotogramas: list[Path]) -> tuple[float, ...]:
+    """Ritmo por escena: las fotos aguantan ~2,5 s; el cierre, algo más."""
+    foto = any("_foto" in p.name for p in fotogramas)
+    if foto:
+        tabla = {3: (2.8, 3.0, 3.6),
+                 4: (2.4, 2.4, 2.6, 3.6),
+                 5: (2.2, 2.2, 2.4, 3.0, 2.8)}
+    else:
+        tabla = {3: (2.5, 3.5, 2.5),
+                 4: (2.2, 2.8, 3.2, 2.2)}
+    return tabla.get(len(fotogramas), tuple(3.0 for _ in fotogramas))
+
+
+def renderizar(carpeta: Path, duraciones: tuple[float, ...] | None = None,
                fps: int = 30) -> Path:
     reel_dir = carpeta / "reel"
-    nombres = ["01_hook.jpg", "02_oferta.jpg", "03_actividades.jpg", "04_cta.jpg"]
-    fuentes = [reel_dir / n for n in nombres]
-    if not all(p.is_file() for p in fuentes):
-        # Si no hay dossier de actividades, permite un reel de 3 escenas.
-        nombres = ["01_hook.jpg", "02_oferta.jpg", "04_cta.jpg"]
-        fuentes = [reel_dir / n for n in nombres]
-        duraciones = (2.5, 3.5, 2.5)
-    faltan = [p.name for p in fuentes if not p.is_file()]
-    if faltan:
-        raise ReelError("Faltan fotogramas: " + ", ".join(faltan))
+    # Cualquier fotograma numerado (01_*.jpg, 02_*.jpg…) entra en orden.
+    fuentes = sorted(p for p in reel_dir.glob("[0-9][0-9]_*.jpg") if p.is_file())
+    if not fuentes:
+        raise ReelError("No hay fotogramas en reel/ (01_hook.jpg, 01_foto.jpg, …)")
+    if duraciones is None:
+        duraciones = duraciones_escena(fuentes)
 
     tmp = reel_dir / "_render"
     tmp.mkdir(exist_ok=True)
@@ -56,40 +77,30 @@ def renderizar(carpeta: Path, duraciones: tuple[float, ...] = (2.2, 2.8, 3.2, 2.
         _resize_jpg(src, out)
         normalizadas.append(out)
 
-    total = sum(duraciones)
     entradas = []
     filtros = []
     for i, (src, dur) in enumerate(zip(normalizadas, duraciones)):
-        entradas += ["-loop", "1", "-t", str(dur), "-i", str(src)]
-        # zoom lento y sutil, manteniendo el formato de salida vertical
-        frames = max(1, round(dur * fps))
+        # Imágenes estáticas: loop de cada frame fijo; fps explícito para CFR.
+        entradas += ["-loop", "1", "-framerate", str(fps), "-t", str(dur), "-i", str(src)]
         filtros.append(
-            f"[{i}:v]fps={fps},scale=1200:2134,"
-            f"zoompan=z='min(zoom+0.0007,1.035)':d={frames}:"
-            f"s=1080x1920:fps={fps},trim=duration={dur},"
-            f"settb=AVTB,setpts=N/({fps}*TB),format=yuv420p[v{i}]"
+            f"[{i}:v]scale=1080:1920:flags=lanczos,setsar=1,"
+            f"fps={fps},trim=duration={dur},settb=AVTB,"
+            f"setpts=N/({fps}*TB),format=yuv420p[v{i}]"
         )
 
-    # Transición corta por fundido cruzado entre escenas.
-    anterior = "v0"
-    acumulado = duraciones[0]
-    for i in range(1, len(normalizadas)):
-        salida = f"x{i}"
-        offset = acumulado - 0.25 * i
-        filtros.append(
-            f"[{anterior}][v{i}]xfade=transition=fade:duration=0.25:offset={offset:.3f}[{salida}]"
-        )
-        anterior = salida
-        acumulado += duraciones[i]
-
+    # Concatenación por cortes directos, sin zoom ni transiciones animadas.
+    etiquetas = "".join(f"[v{i}]" for i in range(len(normalizadas)))
+    filtros.append(f"{etiquetas}concat=n={len(normalizadas)}:v=1:a=0,format=yuv420p[outv]")
     filtro = ";".join(filtros)
     destino = carpeta / "reel.mp4"
     destino.unlink(missing_ok=True)
     cmd = [ffmpeg_bin(), "-y", *entradas,
            "-filter_complex", filtro,
-           "-map", f"[{anterior}]", "-an", "-r", str(fps),
+           "-map", "[outv]", "-an", "-r", str(fps),
            "-c:v", "libx264", "-preset", "medium", "-crf", "21",
-           "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(destino)]
+           "-pix_fmt", "yuv420p", "-profile:v", "high", "-level:v", "4.1",
+           "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709",
+           "-color_trc", "bt709", "-movflags", "+faststart", str(destino)]
     proc = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
     if proc.returncode != 0:
         destino.unlink(missing_ok=True)
@@ -148,7 +159,9 @@ def ffmpeg_version() -> str:
     return proc.stdout.splitlines()[0] if proc.stdout else "ffmpeg"
 
 
-def duracion_estimada(usa_actividades: bool = True) -> float:
+def duracion_estimada(usa_actividades: bool = True, con_fotos: bool = False) -> float:
+    if con_fotos:
+        return sum((2.4, 2.4, 2.6, 3.6) if usa_actividades else (2.8, 3.0, 3.6))
     return sum((2.2, 2.8, 3.2, 2.2) if usa_actividades else (2.5, 3.5, 2.5))
 
 
@@ -187,7 +200,8 @@ def crear_readme_reel(carpeta: Path) -> None:
     (carpeta / "REEL.txt").write_text(
         "REEL LISTO PARA SUBIR\n"
         "====================\n\n"
-        "reel.mp4: 1080x1920, H.264, 30 fps, sin audio.\n"
+        "reel.mp4: 1080x1920 (9:16), H.264, 30 fps, sin audio.\n"
+        "Imágenes fijas con cortes directos entre escenas; no hay zoom ni paneo.\n"
         "portada_reel.jpg: usa esta miniatura al subirlo.\n\n"
         "Añade la música dentro de Instagram para usar su biblioteca licenciada.\n"
         "Pie: caption.txt. Hashtags: hashtags.txt.\n",

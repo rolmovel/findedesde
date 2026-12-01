@@ -15,13 +15,37 @@ vuelo barato  →  qué hacer en el destino  →  página puente  →  Booking
    el gancho        la razón para guardarlo      enlace en bio      comisión
 ```
 
-El vuelo es lo que engancha porque es un número imposible de ignorar. Las
-actividades son lo que hace que el post se guarde y se comparta, que es lo que
-mueve el alcance. Booking es el destino de monetización previsto; la comisión y
-atribución concreta quedan pendientes de aprobación y validación de la cuenta.
+El gancho ya no es el precio: es la intriga. El reel abre con fotos reales
+del destino y textos que no lo nombran; el nombre, el precio y el ahorro se
+revelan juntos en la última escena (y al final del pie). Las actividades son
+lo que hace que el post se guarde y se comparta. Booking es el destino de
+monetización previsto; la comisión y atribución concreta quedan pendientes de
+aprobación y validación de la cuenta.
 
 Solo hay una plataforma de hotel activa. Menos botones, menos dudas, y toda la
 atribución en un único sitio.
+
+## Fotos reales del destino
+
+Cada kit descarga fotos usables sin problemas de licencia en `reel/fotos/` y
+deja los créditos en `CREDITOS_FOTOS.txt`:
+
+- **Unsplash** (`UNSPLASH_ACCESS_KEY`, recomendada): calidad editorial, es de
+  donde sale el material de los reels de viajes. Uso libre, pero su API exige
+  crédito con enlace — `CREDITOS_FOTOS.txt` lo deja listo para pegar.
+  Clave gratis creando una app en unsplash.com/developers.
+- **Pexels** (`PEXELS_API_KEY` en `.env` o `pexels_key` en `config.json`):
+  uso libre, sin atribución obligatoria. Clave gratis en pexels.com/api.
+- **Wikimedia Commons** (sin clave, fallback): solo CC BY, CC BY-SA, CC0 y
+  dominio público — se descartan NC y ND. Crédito obligatorio en el pie o
+  primer comentario; más floja de calidad que las otras dos.
+
+El dossier de cada destino puede llevar `"fotos": [...]` con un término de
+búsqueda por escena (en inglés rinden mejor), para que la foto cuadre con el
+texto. Sin dossier se busca "ciudad país". Para revisar qué se descargaría
+sin generar el kit: `python -m viajes fotos --id BRS` o `--consulta "…"`.
+`--sin-fotos` en `kit`/`todo`/`publish`/`pagina`/`preparar` vuelve a las
+tarjetas de texto de antes.
 
 ## Arranque
 
@@ -45,10 +69,12 @@ El proceso de publicación día a día está en [GUIA_DIARIA.md](GUIA_DIARIA.md)
 | `kit` | Genera imágenes, textos y página puente para las N mejores ofertas |
 | `pagina` | Monta el sitio publicable en `docs/`: portada con la última oferta y archivo |
 | `destinos` | Lista, valida o crea los dossieres de actividades por destino |
+| `fotos` | Descarga y lista las fotos usables de un destino, con créditos |
 | `publish` | Genera el kit de la mejor oferta y lo envía al canal de Telegram |
 | `todo` | Escanea si hace falta y deja los kits listos |
 
-Opciones útiles: `--cantidad 3`, `--id RAK`, `--gancho comparativa`, `--demo`.
+Opciones útiles: `--cantidad 3`, `--id RAK`, `--gancho comparativa`, `--demo`,
+`--sin-fotos`.
 
 ## Automatización diaria
 

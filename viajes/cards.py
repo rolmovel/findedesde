@@ -238,8 +238,69 @@ def portada(o: Oferta, cfg: Config, titular: str) -> Image.Image:
     return img
 
 
+def _foto_portada(foto: Path, w: int = 1080, h: int = 1920) -> Image.Image:
+    """Foto real a sangre en 9:16, con veladura para que el texto se lea."""
+    with Image.open(foto) as im:
+        im = im.convert("RGB")
+        ratio = max(w / im.width, h / im.height)
+        im = im.resize((round(im.width * ratio), round(im.height * ratio)),
+                       Image.Resampling.LANCZOS)
+        x = (im.width - w) // 2
+        y = (im.height - h) // 2
+        base = im.crop((x, y, x + w, y + h)).convert("RGBA")
+
+    # Veladura inferior (texto) y un toque arriba (status bar de Instagram).
+    velo = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    dv = ImageDraw.Draw(velo)
+    for yy in range(h):
+        t = yy / (h - 1)
+        a_inf = int(215 * max(0.0, (t - 0.42) / 0.58) ** 1.4)
+        a_sup = int(90 * max(0.0, (0.16 - t) / 0.16))
+        dv.line([(0, yy), (w, yy)], fill=(5, 10, 14, min(255, a_inf + a_sup)))
+    return Image.alpha_composite(base, velo).convert("RGB")
+
+
+def escena_foto(foto: Path, kicker: str, titular: str, pie: str,
+                cfg: Config, h: int = 1920) -> Image.Image:
+    """Fotograma a sangre sobre foto real: la imagen es el gancho.
+
+    Nada de precio aquí: solo nombre, contexto y la promesa del plan.
+    """
+    W, H = 1080, h
+    img = _foto_portada(foto, W, H)
+    d = ImageDraw.Draw(img)
+
+    y = H - 640
+    if kicker:
+        f_k = fuente(30, True)
+        w_k = ancho(d, kicker.upper(), f_k) + 44
+        d.rounded_rectangle([(W - w_k) / 2, y, (W + w_k) / 2, y + 58],
+                            radius=29, outline=ACENTO, width=3)
+        d.text((W // 2, y + 29), kicker.upper(), font=f_k, fill=ACENTO, anchor="mm")
+        y += 92
+
+    f_t, tam = fuente(92, True), 92
+    lineas = envolver(d, titular, f_t, W - 140)
+    while len(lineas) * tam * 1.06 > 430 and tam > 40:
+        tam *= 0.93
+        f_t = fuente(tam, True)
+        lineas = envolver(d, titular, f_t, W - 140)
+    for linea in lineas:
+        d.text((W // 2, y), linea, font=f_t, fill=TEXTO, anchor="ma")
+        y += tam * 1.06
+
+    if pie:
+        y += 26
+        for linea in envolver(d, pie, fuente(36), W - 160):
+            d.text((W // 2, y), linea, font=fuente(36), fill=(225, 232, 238), anchor="ma")
+            y += 50
+
+    d.text((W // 2, H - 92), cfg.handle, font=fuente(34, True), fill=ACENTO, anchor="ma")
+    return img
+
+
 def cierre(o: Oferta, cfg: Config) -> Image.Image:
-    """Último fotograma: llamada a la acción hacia el DM."""
+    """Último fotograma: aquí y solo aquí va el mensaje del ahorro."""
     W, H = 1080, 1920
     img = _gradiente(W, H)
     d = ImageDraw.Draw(img)
@@ -263,12 +324,22 @@ def cierre(o: Oferta, cfg: Config) -> Image.Image:
                         outline=ACENTO, width=6)
     d.text((W // 2, 1145), "OFERTA COMPLETA EN LA BIO", font=fuente(48, True), fill=TEXTO, anchor="ma")
     d.text((W // 2, 1225), "toca el enlace de mi perfil", font=fuente(38, True), fill=ACENTO, anchor="ma")
-    d.text((W // 2, 1300), "vuelo + Booking + plan del finde",
+    d.text((W // 2, 1300), "vuelo + hotel + plan del finde",
            font=fuente(30), fill=APAGADO, anchor="ma")
 
-    d.text((W // 2, 1520), f"{o.destino} · {o.noches} noches", font=fuente(44, True), fill=ACENTO, anchor="ma")
-    d.text((W // 2, 1600), f"{_importe(o.total)} € ida y vuelta",
-           font=fuente(40), fill=TEXTO, anchor="ma")
+    # El cierre del arco: primero se revela el destino, después la cifra.
+    f_rev, tam_rev = _ajustar(d, o.destino.upper(), 76, W - 150)
+    d.text((W // 2, 1475), o.destino.upper(), font=f_rev, fill=ACENTO, anchor="ma")
+    d.text((W // 2, 1475 + tam_rev * 1.15), f"{o.noches} noches · ida y vuelta",
+           font=fuente(34), fill=TEXTO, anchor="ma")
+    d.text((W // 2, 1600), f"{_importe(o.total)} € por persona",
+           font=fuente(46, True), fill=TEXTO, anchor="ma")
+    if o.base_mediana and o.descuento >= 0.15:
+        ahorro = o.base_mediana - o.total
+        d.text((W // 2, 1648),
+               f"{round(o.descuento * 100)}% menos de lo normal: "
+               f"te ahorras {_importe(ahorro)} €",
+               font=fuente(34), fill=ACENTO, anchor="ma")
 
     d.text((W // 2, H - 190), cfg.handle, font=fuente(38, True), fill=TEXTO, anchor="ma")
     d.text((W // 2, H - 120), "precios comprobados a mano, no inventados",

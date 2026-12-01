@@ -27,6 +27,7 @@ ESQUELETO = {
     "actividades": [],
     "plan": [],
     "avisos": [],
+    "fotos": [],
 }
 
 
@@ -82,6 +83,10 @@ def esqueleto(o: Oferta) -> dict:
             {"dia": "domingo", "items": []},
         ],
         "avisos": [],
+        # Términos de búsqueda para las fotos del reel, uno por escena y
+        # en inglés (así responde mejor Commons y Pexels). Si está vacío,
+        # se busca "ciudad país".
+        "fotos": [],
     })
     return d
 

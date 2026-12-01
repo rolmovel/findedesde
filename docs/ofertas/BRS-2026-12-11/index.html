@@ -10,7 +10,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:linear-gradient(180deg,var(--fondo),var(--fondo2) 60%,var(--fondo));
  color:var(--texto);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
- min-height:100vh;padding:24px 18px 48px;display:flex;justify-content:center}
+ min-height:100vh;padding:24px 18px 96px;display:flex;justify-content:center}
 main{width:100%;max-width:420px}
 img.hero{width:100%;border-radius:16px;display:block;margin-bottom:22px}
 h1{font-size:30px;line-height:1.1;letter-spacing:-.5px;margin-bottom:6px}
@@ -36,6 +36,18 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apag
 .acts span{color:var(--apagado);font-size:14px;line-height:1.5}
 .plan{margin-top:12px;font-size:14px;color:var(--apagado);line-height:1.7}
 .plan b{color:var(--texto)}
+.paso{position:relative;margin-top:26px}
+.paso .cta{margin-top:0}
+.paso .cta+.cta{margin-top:14px}
+.num{position:absolute;top:-11px;left:14px;z-index:1;background:var(--acento);
+ color:#0c161c;font-size:11px;font-weight:800;letter-spacing:1.1px;
+ padding:4px 10px;border-radius:20px}
+.pegado{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--acento);
+ color:#0c161c;display:flex;justify-content:center;align-items:center;gap:12px;
+ flex-wrap:wrap;padding:13px 16px;font-size:15px;font-weight:600;
+ box-shadow:0 -4px 18px rgba(0,0,0,.45)}
+.pegado a{color:#0c161c;font-weight:800;text-decoration:underline;white-space:nowrap}
+.pegado[hidden]{display:none}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="cbfe44c9-efd6-499c-8f53-76c314d7ea6e"></script>
 </head>
@@ -46,12 +58,18 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apag
   <p class="sub">vie 11 dic → lun 14 dic · 3 noches · desde Madrid</p>
   <div class="precio"><b>40 €</b><span>ida y vuelta por persona</span></div>
 
-  <a class="cta principal" href="https://www.ryanair.com/es/es/trip/flights/select?adults=1&amp;teens=0&amp;children=0&amp;infants=0&amp;dateOut=2026-12-11&amp;dateIn=2026-12-14&amp;isConnectedFlight=false&amp;isReturn=true&amp;discount=0&amp;promoCode=&amp;originIata=MAD&amp;destinationIata=BRS" target="_blank" rel="nofollow sponsored noopener">
-    Ver el vuelo en Ryanair
-  </a>
-
-  <h2>Hotel en Booking para esas fechas</h2>
-  <a class="cta secundario" href="https://www.booking.com/searchresults.es.html?ss=Bristol&amp;checkin=2026-12-11&amp;checkout=2026-12-14&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=EUR&amp;aid=&amp;label=ig-mad-brs-1211" target="_blank" rel="nofollow sponsored noopener">Buscar en Booking</a>
+  <h2>Resérvalo en dos pasos</h2>
+  <div class="paso">
+    <span class="num">PASO 1 · VUELO</span>
+    <a class="cta principal" id="cta-vuelo" data-umami-event="vuelo"
+       href="https://www.ryanair.com/es/es/trip/flights/select?adults=1&amp;teens=0&amp;children=0&amp;infants=0&amp;dateOut=2026-12-11&amp;dateIn=2026-12-14&amp;isConnectedFlight=false&amp;isReturn=true&amp;discount=0&amp;promoCode=&amp;originIata=MAD&amp;destinationIata=BRS" target="_blank" rel="nofollow sponsored noopener">
+      Ver el vuelo en Ryanair
+    </a>
+  </div>
+  <div class="paso">
+    <span class="num">PASO 2 · HOTEL</span>
+    <a class="cta principal" href="https://www.booking.com/searchresults.es.html?ss=Bristol&amp;checkin=2026-12-11&amp;checkout=2026-12-14&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=EUR&amp;aid=&amp;label=ig-mad-brs-1211" target="_blank" rel="nofollow sponsored noopener" data-umami-event="hotel">Reservar hotel en Booking</a>
+  </div>
 
   <h2>Qué hacer en Bristol</h2><ul class="acts"><li><strong>Puente colgante de Clifton</strong><span>El símbolo de la ciudad, y se ve gratis desde los dos lados.</span></li>
 <li><strong>SS Great Britain</strong><span>El barco de Brunel, varado y visitable por dentro.</span></li>
@@ -59,6 +77,9 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apag
 <li><strong>Harbourside y M Shed</strong><span>Muelles, grúas y un museo gratuito sobre la ciudad portuaria.</span></li>
 <li><strong>Bristol Museum &amp; Art Gallery</strong><span>Planetario, dinosaurios y pintura victoriana en el mismo edificio.</span></li>
 <li><strong>Mercado de St Nicholas</strong><span>Puestos de comida desde 1745. Sigue oliendo a especias.</span></li></ul><h2>El plan</h2><div class="plan"><div><b>Viernes:</b> Llegada y traslado · Cena en King Street · Paseo por el puerto</div><div><b>Sábado:</b> Clifton y el puente · SS Great Britain · Comida en St Nicholas · Stokes Croft</div><div><b>Domingo:</b> Cabot Tower · Museo · Harbourside</div></div><div class="aviso">Se paga en libras, no en euros.<br>Enchufes tipo G: necesitas adaptador.<br>El aeropuerto está a unos 13 km; el bus Flyer llega al centro.<br>En diciembre llueve: lleva calzado impermeable de verdad.</div>
+
+  <h2>Solo te falta el hotel</h2>
+  <a class="cta principal" href="https://www.booking.com/searchresults.es.html?ss=Bristol&amp;checkin=2026-12-11&amp;checkout=2026-12-14&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=EUR&amp;aid=&amp;label=ig-mad-brs-1211" target="_blank" rel="nofollow sponsored noopener" data-umami-event="hotel-final">Reservar hotel en Booking</a>
 
   <p class="detalle">
     <strong>Ojo:</strong> el vuelo y el hotel se reservan por separado, cada uno en su
@@ -71,5 +92,6 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apag
     Vuelo comprobado el 01/12/2026 16:58. Los precios cambian, a veces en horas.
   </div>
 </main>
+<div class="pegado" id="pegado" hidden><span>Vuelo abierto en otra pestaña ✓</span><a href="https://www.booking.com/searchresults.es.html?ss=Bristol&amp;checkin=2026-12-11&amp;checkout=2026-12-14&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=EUR&amp;aid=&amp;label=ig-mad-brs-1211" target="_blank" rel="nofollow sponsored noopener" data-umami-event="hotel-barra">Ahora el hotel · Booking →</a></div><script>document.getElementById("cta-vuelo").addEventListener("click",function(){document.getElementById("pegado").hidden=false;});</script>
 </body>
 </html>
