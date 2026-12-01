@@ -1,0 +1,26 @@
+{
+  "iata": "XXX",
+  "ciudad": "Completar destino",
+  "pais": "",
+  "actualizado": "",
+  "fuentes": [],
+  "resumen": "",
+  "actividades": [
+    {
+      "titulo": "",
+      "gancho": "",
+      "zona": "",
+      "duracion": "",
+      "coste": "gratis | ticket | pago",
+      "cuando": "",
+      "nota": "",
+      "fuente": ""
+    }
+  ],
+  "plan": [
+    { "dia": "viernes", "items": [] },
+    { "dia": "sábado", "items": [] },
+    { "dia": "domingo", "items": [] }
+  ],
+  "avisos": []
+}

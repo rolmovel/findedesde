@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/
+out/
+# Generated Pages content: only publish docs/ after reviewing a real offer.
+/docs/*
+!/docs/.gitkeep
+data/fx.json
+data/historial.json
+# Local destination examples used during development; keep only the empty template.
+data/destinos/BRS.json
+data/destinos/RAK.json
+*.mp4
+

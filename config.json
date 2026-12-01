@@ -1,0 +1,27 @@
+{
+  "origen": "MAD",
+  "origen_nombre": "Madrid",
+  "semanas": 8,
+  "presupuesto_max": 140.0,
+  "noches_min": 2,
+  "hora_vuelta_min": "07:00",
+  "max_candidatos": 10,
+  "top": 5,
+  "descuento_min": 0.2,
+  "tipo_cambio_mad": 10.75,
+  "handle": "@findesdesdemadrid",
+  "cta": "Escríbeme DM y te paso el enlace",
+  "telegram_token": "",
+  "telegram_chat": "",
+  "dry_run": true,
+  "pagina_salida": "docs",
+  "retencion_ofertas_dias": 7,
+  "subid_prefijo": "ig-",
+  "afiliados": {
+    "vuelos": { "id": "", "plantilla": "", "activo": true },
+    "booking": { "id": "", "activo": true },
+    "hotellook": { "id": "", "activo": false },
+    "agoda": { "id": "", "activo": false },
+    "expedia": { "id": "", "activo": false }
+  }
+}

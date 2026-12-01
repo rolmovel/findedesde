@@ -1,0 +1,208 @@
+"""Publicación: exportación del kit (Telegram + Instagram) y envío a Telegram."""
+from __future__ import annotations
+
+import json
+import urllib.request
+import uuid
+from datetime import datetime
+from pathlib import Path
+
+from . import cards, destinos, hoteles, landing, reel, social
+from .core import OUT, Oferta, Config
+
+
+def _texto_actividades(d: dict) -> str:
+    """Ficha de actividades en texto, para copiar al pie o revisar."""
+    lineas = [f"QUÉ HACER EN {d['ciudad'].upper()}", "-" * 46]
+    for i, a in enumerate(d.get("actividades") or [], 1):
+        if not a.get("titulo"):
+            continue
+        lineas.append(f"{i}. {a['titulo']}")
+        if a.get("gancho"):
+            lineas.append(f"   {a['gancho']}")
+        detalle = " · ".join(x for x in (a.get("zona"), a.get("duracion"), a.get("coste")) if x)
+        if detalle:
+            lineas.append(f"   {detalle}")
+        if a.get("nota"):
+            lineas.append(f"   {a['nota']}")
+        lineas.append("")
+    for dia in d.get("plan") or []:
+        items = [i for i in (dia.get("items") or []) if i]
+        if items:
+            lineas.append(f"{dia['dia'].capitalize()}: " + " · ".join(items))
+    if d.get("avisos"):
+        lineas += ["", "AVISOS:"] + [f"· {a}" for a in d["avisos"]]
+    return "\n".join(lineas) + "\n"
+
+CABECERA_PUBLICAR = """# Kit de publicación · {destino}
+
+Generado el {ahora}.
+
+## Telegram
+1. `telegram.jpg` + texto de `telegram.txt` (o deja que el bot lo publique).
+2. Comprueba el enlace antes de enviar: `enlace.txt`.
+
+## Instagram · reel automático
+1. Sube `reel.mp4` y selecciona `portada_reel.jpg` como miniatura.
+2. Añade música dentro de Instagram (biblioteca licenciada).
+3. Pie: `caption.txt`. Primer comentario: `hashtags.txt`.
+4. Story/carrusel alternativo: `feed.jpg` + `actividades.jpg`.
+
+## Instagram · carrusel alternativo
+1. `feed.jpg` como portada.
+2. `actividades.jpg` como segunda página.
+3. `reel/04_cta.jpg` como cierre.
+4. Mismo pie y hashtags.
+
+## Página puente (el enlace de la bio)
+Instagram no permite enlaces en el pie, así que la oferta vive en `landing/`.
+
+1. Entra en netlify.com/drop y arrastra la carpeta `landing/` completa.
+2. Copia la URL que te da y pégala en la bio del perfil.
+3. Las siguientes actualizaciones hazlas **desde el panel de ese sitio**
+   (pestaña Deploys), no arrastrando otra vez en /drop: eso crea una URL nueva
+   cada vez y te rompe el enlace de la bio.
+4. O usa `python -m viajes pagina` y GitHub Pages: una URL fija para siempre.
+
+`afiliados.txt` lista los buscadores de hotel con sus enlaces ya fechados.
+
+## Story
+`story.jpg`, con enlace a la página puente y la etiqueta de DM.
+
+## Checklist antes de publicar
+- [ ] Los ids de afiliado están puestos en `config.json` (mira `afiliados.txt`).
+- [ ] La página puente carga y los botones llevan a las fechas correctas.
+- [ ] El precio sigue vivo (abre `enlace.txt` y compáralo).
+- [ ] El texto no promete un precio cerrado: siempre con hora de comprobación.
+- [ ] Vuelo y hotel se presentan como reservas separadas, nunca como paquete.
+- [ ] El dossier de actividades está revisado: nada de datos inventados.
+"""
+
+
+def _carpeta(o: Oferta, base: Path | None = None) -> Path:
+    raiz = base or OUT
+    return raiz / datetime.now().strftime("%Y-%m-%d") / o.id
+
+
+def exportar_kit(o: Oferta, cfg: Config, base: Path | None = None,
+                 gancho_id: str | None = None) -> Path:
+    carpeta = _carpeta(o, base)
+    es_demo = str(o.comprobado).startswith("DEMO")
+    if es_demo and base is None:
+        carpeta = OUT / "prueba_demo" / datetime.now().strftime("%Y-%m-%d") / o.id
+    (carpeta / "reel").mkdir(parents=True, exist_ok=True)
+
+    ganchos = social.ganchos(o, cfg)
+    gancho = next((g for g in ganchos if g["id"] == gancho_id), ganchos[0])
+
+    feed = cards.tarjeta(o, cfg, h=1350)
+    story = cards.tarjeta(o, cfg, h=1920)
+    hook = cards.portada(o, cfg, gancho["texto"])
+    cta = cards.cierre(o, cfg)
+
+    cards.guardar(feed, carpeta / "feed.jpg")
+    cards.guardar(story, carpeta / "story.jpg")
+    cards.guardar(story, carpeta / "telegram.jpg")
+    cards.guardar(hook, carpeta / "reel" / "01_hook.jpg")
+    cards.guardar(story, carpeta / "reel" / "02_oferta.jpg")
+
+    dossier = destinos.utilizable(o.destino_iata)
+    if dossier:
+        acts_feed = cards.tarjeta_actividades(o, dossier, cfg, h=1350)
+        acts_story = cards.tarjeta_actividades(o, dossier, cfg, h=1920)
+        cards.guardar(acts_feed, carpeta / "actividades.jpg")
+        cards.guardar(acts_story, carpeta / "reel" / "03_actividades.jpg")
+        (carpeta / "destino.json").write_text(
+            json.dumps(dossier, ensure_ascii=False, indent=2), encoding="utf-8")
+        (carpeta / "actividades.txt").write_text(
+            _texto_actividades(dossier), encoding="utf-8")
+
+    cards.guardar(cta, carpeta / "reel" / "04_cta.jpg")
+
+    (carpeta / "caption.txt").write_text(
+        social.pie(o, cfg, gancho["id"]), encoding="utf-8")
+    (carpeta / "hashtags.txt").write_text(
+        social.hashtags(o, cfg) + "\n", encoding="utf-8")
+    (carpeta / "dm.txt").write_text(social.dm(o, cfg) + "\n", encoding="utf-8")
+    (carpeta / "telegram.txt").write_text(social.telegram(o, cfg) + "\n", encoding="utf-8")
+    (carpeta / "ficha.txt").write_text(social.ficha(o, cfg) + "\n", encoding="utf-8")
+    (carpeta / "enlace.txt").write_text(o.enlace + "\n", encoding="utf-8")
+    (carpeta / "ganchos.json").write_text(
+        json.dumps(ganchos, ensure_ascii=False, indent=2), encoding="utf-8")
+    datos_oferta = o.a_dict()
+    datos_oferta["modo"] = "DEMO" if str(o.comprobado).startswith("DEMO") else "REAL"
+    datos_oferta["generada"] = datetime.now().date().isoformat()
+    (carpeta / "oferta.json").write_text(
+        json.dumps(datos_oferta, ensure_ascii=False, indent=2), encoding="utf-8")
+    linea = hoteles.enlaces(o, cfg)
+    url_vuelo, vuelo_afiliado = hoteles.vuelo(o, cfg)
+    texto_afiliados = "\n\n".join(
+        f"{e['nombre']} ({e['comision']})\n"
+        f"  {'OK' if e['configurado'] else 'SIN IDENTIFICADOR: configura el id antes de publicar'}\n"
+        f"  {e['url']}"
+        for e in linea
+    ) or "Sin plataformas de hotel configuradas."
+    texto_afiliados += (
+        f"\n\nVuelo\n  {'Red de afiliados' if vuelo_afiliado else 'Directo a la aerolínea (0% comisión)'}"
+        f"\n  {url_vuelo}"
+    )
+    (carpeta / "afiliados.txt").write_text(texto_afiliados + "\n", encoding="utf-8")
+
+    landing.escribir(o, cfg, carpeta)
+
+    (carpeta / "PUBLICAR.md").write_text(
+        CABECERA_PUBLICAR.format(destino=o.destino,
+                                 ahora=datetime.now().strftime("%d/%m/%Y %H:%M")),
+        encoding="utf-8")
+
+    try:
+        mp4 = reel.render_y_verificar(carpeta)
+        reel.crear_readme_reel(carpeta)
+        print(f"  Reel renderizado: {mp4.name} ({mp4.stat().st_size // 1024} KB)")
+    except reel.ReelError as e:
+        (carpeta / "REEL_PENDIENTE.txt").write_text(str(e) + "\n", encoding="utf-8")
+        print(f"  AVISO: no se pudo renderizar el reel: {e}")
+
+    return carpeta
+
+
+# --------------------------------------------------------------------------- #
+# Telegram
+# --------------------------------------------------------------------------- #
+def _multipart(campos: dict, archivos: dict) -> tuple[bytes, str]:
+    frontera = "----dsh" + uuid.uuid4().hex
+    cuerpo = bytearray()
+    for k, v in campos.items():
+        cuerpo += f"--{frontera}\r\n".encode()
+        cuerpo += f'Content-Disposition: form-data; name="{k}"\r\n\r\n'.encode()
+        cuerpo += f"{v}\r\n".encode()
+    for k, (nombre, datos, tipo) in archivos.items():
+        cuerpo += f"--{frontera}\r\n".encode()
+        cuerpo += (f'Content-Disposition: form-data; name="{k}"; '
+                   f'filename="{nombre}"\r\n').encode()
+        cuerpo += f"Content-Type: {tipo}\r\n\r\n".encode()
+        cuerpo += datos + b"\r\n"
+    cuerpo += f"--{frontera}--\r\n".encode()
+    return bytes(cuerpo), f"multipart/form-data; boundary={frontera}"
+
+
+def enviar_telegram(o: Oferta, cfg: Config, imagen: Path) -> dict:
+    """Publica la oferta en el canal. En dry-run solo escribe la previsualización."""
+    texto = social.telegram(o, cfg)
+
+    if cfg.dry_run or not cfg.telegram_token or not cfg.telegram_chat:
+        destino = OUT / "telegram_preview.txt"
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_text(
+            f"[DRY-RUN] canal={cfg.telegram_chat or '(sin configurar)'}\n"
+            f"[imagen] {imagen}\n\n{texto}\n", encoding="utf-8")
+        return {"ok": False, "dry_run": True, "vista_previa": str(destino)}
+
+    url = f"https://api.telegram.org/bot{cfg.telegram_token}/sendPhoto"
+    cuerpo, tipo = _multipart(
+        {"chat_id": cfg.telegram_chat, "caption": texto, "parse_mode": "HTML"},
+        {"photo": (imagen.name, imagen.read_bytes(), "image/jpeg")},
+    )
+    req = urllib.request.Request(url, data=cuerpo, headers={"Content-Type": tipo})
+    with urllib.request.urlopen(req, timeout=45) as r:
+        return json.loads(r.read().decode("utf-8"))
