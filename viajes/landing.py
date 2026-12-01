@@ -200,6 +200,7 @@ def _index_html(carpeta: Path, ofertas: list[dict]) -> str:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Escapadas desde Madrid · ofertas recientes</title>
 <meta name="description" content="Vuelos baratos desde Madrid y actividades para escapadas de fin de semana.">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="cbfe44c9-efd6-499c-8f53-76c314d7ea6e"></script>
 <style>
 :root{{--bg:#0a131a;--bg2:#112c36;--gold:#ffcd5c;--fg:#f6f8fa;--muted:#92a3af}}
 *{{box-sizing:border-box}}body{{margin:0;padding:24px 16px 48px;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}}
@@ -259,6 +260,9 @@ def montar_sitio(landings: list[Path], raiz: Path, retencion_dias: int = 7,
         vigente = dentro_ventana and vuelo_no_caducado
         pagina = carpeta / "index.html"
         contenido = pagina.read_text(encoding="utf-8")
+        tracking = '<script defer src="https://cloud.umami.is/script.js" data-website-id="cbfe44c9-efd6-499c-8f53-76c314d7ea6e"></script>'
+        if "cloud.umami.is/script.js" not in contenido:
+            contenido = contenido.replace("</head>", tracking + "\n</head>", 1)
         aviso_id = 'id="estado-oferta"'
         if aviso_id not in contenido:
             bloque = ('<div id="estado-oferta" class="aviso estado">'
