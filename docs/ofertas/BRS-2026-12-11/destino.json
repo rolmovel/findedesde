@@ -1,0 +1,105 @@
+{
+  "iata": "BRS",
+  "ciudad": "Bristol",
+  "pais": "Reino Unido",
+  "actualizado": "2026-12-01",
+  "resumen": "Ciudad de barco, puente y paredes pintadas. Se hace andando y sin prisa.",
+  "actividades": [
+    {
+      "titulo": "Puente colgante de Clifton",
+      "gancho": "El símbolo de la ciudad, y se ve gratis desde los dos lados.",
+      "zona": "Clifton",
+      "duracion": "1 h",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "El mirador del lado de Leigh Woods da la foto."
+    },
+    {
+      "titulo": "SS Great Britain",
+      "gancho": "El barco de Brunel, varado y visitable por dentro.",
+      "zona": "Harbourside",
+      "duracion": "2 h",
+      "coste": "ticket",
+      "cuando": "mañana",
+      "nota": "Entrada aparte. Es el plan de lluvia más seguro de la ciudad."
+    },
+    {
+      "titulo": "Arte urbano en Stokes Croft",
+      "gancho": "Banksy empezó por aquí. Las paredes cambian cada temporada.",
+      "zona": "Stokes Croft",
+      "duracion": "1-2 h",
+      "coste": "gratis",
+      "cuando": "tarde",
+      "nota": "Mejor con luz. Por la noche la zona tiene otro ánimo."
+    },
+    {
+      "titulo": "Harbourside y M Shed",
+      "gancho": "Muelles, grúas y un museo gratuito sobre la ciudad portuaria.",
+      "zona": "Harbourside",
+      "duracion": "1-2 h",
+      "coste": "gratis",
+      "cuando": "tarde",
+      "nota": "M Shed no cobra entrada; las exposiciones temporales a veces sí."
+    },
+    {
+      "titulo": "Bristol Museum & Art Gallery",
+      "gancho": "Planetario, dinosaurios y pintura victoriana en el mismo edificio.",
+      "zona": "Centro",
+      "duracion": "1-2 h",
+      "coste": "gratis",
+      "cuando": "tarde",
+      "nota": "Entrada libre, donación sugerida."
+    },
+    {
+      "titulo": "Mercado de St Nicholas",
+      "gancho": "Puestos de comida desde 1745. Sigue oliendo a especias.",
+      "zona": "Centro",
+      "duracion": "1 h",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "Cierra algunos días entre semana; el fin de semana está a tope."
+    },
+    {
+      "titulo": "Cabot Tower y Brandon Hill",
+      "gancho": "La mejor vista de la ciudad y no cuesta nada subir.",
+      "zona": "Brandon Hill",
+      "duracion": "45 min",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "La escalera es estrecha; no apta para carritos."
+    }
+  ],
+  "plan": [
+    {
+      "dia": "viernes",
+      "items": [
+        "Llegada y traslado",
+        "Cena en King Street",
+        "Paseo por el puerto"
+      ]
+    },
+    {
+      "dia": "sábado",
+      "items": [
+        "Clifton y el puente",
+        "SS Great Britain",
+        "Comida en St Nicholas",
+        "Stokes Croft"
+      ]
+    },
+    {
+      "dia": "domingo",
+      "items": [
+        "Cabot Tower",
+        "Museo",
+        "Harbourside"
+      ]
+    }
+  ],
+  "avisos": [
+    "Se paga en libras, no en euros.",
+    "Enchufes tipo G: necesitas adaptador.",
+    "El aeropuerto está a unos 13 km; el bus Flyer llega al centro.",
+    "En diciembre llueve: lleva calzado impermeable de verdad."
+  ]
+}

@@ -4,9 +4,8 @@ __pycache__/
 .venv/
 venv/
 out/
-# Generated Pages content: only publish docs/ after reviewing a real offer.
-/docs/*
-!/docs/.gitkeep
+# Generated reels and local run outputs are excluded; docs/ is intentionally tracked for GitHub Pages.
+/docs/*.tmp
 data/fx.json
 data/historial.json
 # Local destination examples used during development; keep only the empty template.
