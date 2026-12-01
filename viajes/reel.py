@@ -62,10 +62,12 @@ def renderizar(carpeta: Path, duraciones: tuple[float, ...] = (2.2, 2.8, 3.2, 2.
     for i, (src, dur) in enumerate(zip(normalizadas, duraciones)):
         entradas += ["-loop", "1", "-t", str(dur), "-i", str(src)]
         # zoom lento y sutil, manteniendo el formato de salida vertical
+        frames = max(1, round(dur * fps))
         filtros.append(
-            f"[{i}:v]scale=1200:2134,"
-            f"zoompan=z='min(zoom+0.0007,1.035)':d={max(1, round(dur*fps))}:"
-            f"s=1080x1920:fps={fps},trim=duration={dur},setpts=PTS-STARTPTS[v{i}]"
+            f"[{i}:v]fps={fps},scale=1200:2134,"
+            f"zoompan=z='min(zoom+0.0007,1.035)':d={frames}:"
+            f"s=1080x1920:fps={fps},trim=duration={dur},"
+            f"settb=AVTB,setpts=N/({fps}*TB),format=yuv420p[v{i}]"
         )
 
     # Transición corta por fundido cruzado entre escenas.
@@ -82,6 +84,7 @@ def renderizar(carpeta: Path, duraciones: tuple[float, ...] = (2.2, 2.8, 3.2, 2.
 
     filtro = ";".join(filtros)
     destino = carpeta / "reel.mp4"
+    destino.unlink(missing_ok=True)
     cmd = [ffmpeg_bin(), "-y", *entradas,
            "-filter_complex", filtro,
            "-map", f"[{anterior}]", "-an", "-r", str(fps),
@@ -89,6 +92,7 @@ def renderizar(carpeta: Path, duraciones: tuple[float, ...] = (2.2, 2.8, 3.2, 2.
            "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(destino)]
     proc = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
     if proc.returncode != 0:
+        destino.unlink(missing_ok=True)
         raise ReelError("ffmpeg falló: " + (proc.stderr[-1800:] if proc.stderr else "error desconocido"))
 
     portada = carpeta / "portada_reel.jpg"

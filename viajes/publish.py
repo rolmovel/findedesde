@@ -158,8 +158,10 @@ def exportar_kit(o: Oferta, cfg: Config, base: Path | None = None,
     try:
         mp4 = reel.render_y_verificar(carpeta)
         reel.crear_readme_reel(carpeta)
+        (carpeta / "REEL_PENDIENTE.txt").unlink(missing_ok=True)
         print(f"  Reel renderizado: {mp4.name} ({mp4.stat().st_size // 1024} KB)")
     except reel.ReelError as e:
+        (carpeta / "reel.mp4").unlink(missing_ok=True)
         (carpeta / "REEL_PENDIENTE.txt").write_text(str(e) + "\n", encoding="utf-8")
         print(f"  AVISO: no se pudo renderizar el reel: {e}")
 
