@@ -190,10 +190,19 @@ def cmd_preparar(cfg: Config, args) -> int:
     print("\n" + tabla(ofertas[: min(args.limite, 10)]))
     if args.demo:
         seleccion = ofertas[0]
+    elif getattr(args, "id", None):
+        seleccion = next((o for o in ofertas if o.destino_iata == args.id.upper()), None)
+        if seleccion is None:
+            print(f"El destino {args.id.upper()} no está entre las ofertas de hoy.")
+            return 1
     else:
         seleccion = None
         while seleccion is None:
-            respuesta = input("\nElige destino IATA para preparar (o Q para salir): ").strip().upper()
+            try:
+                respuesta = input("\nElige destino IATA para preparar (o Q para salir): ").strip().upper()
+            except EOFError:
+                print("\nNo hay consola interactiva. Vuelve a ejecutar con --id BRS (o el IATA elegido).")
+                return 2
             if respuesta in {"Q", "SALIR"}:
                 print("Cancelado; no se ha creado la carpeta diaria.")
                 return 0
@@ -349,6 +358,7 @@ def main(argv: list[str] | None = None) -> int:
 
     prep = sub.add_parser("preparar", help="escanea y prepara oferta, reel y Pages")
     prep.add_argument("--demo", action="store_true", help="genera datos ficticios locales, no publicables")
+    prep.add_argument("--id", help="IATA elegido, p. ej. BRS")
     prep.add_argument("--limite", type=int, default=8)
     prep.set_defaults(fn=cmd_preparar)
 
