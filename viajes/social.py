@@ -138,6 +138,8 @@ def pie(o: Oferta, cfg: Config, gancho_id: str | None = None) -> str:
 
     lineas += [
         "",
+        "🔗 Oferta completa (vuelo + hotel + plan): toca el enlace de mi perfil.",
+        "",
         "⚠️ Tarifa básica: solo mochila de 40x20x25. La maleta de 10 kg se paga aparte, "
         "por trayecto, y puede duplicar el precio.",
         f"🕒 Precio comprobado el {o.comprobado}. Vuelvo a mirarlo antes de que reserves.",

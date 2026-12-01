@@ -232,8 +232,9 @@ def portada(o: Oferta, cfg: Config, titular: str) -> Image.Image:
         y += tam * 1.08
 
     f_pie = fuente(34)
-    d.text((W // 2, H - 190), cfg.handle, font=fuente(38, True), fill=ACENTO, anchor="ma")
-    d.text((W // 2, H - 120), "desliza para ver el precio", font=f_pie, fill=APAGADO, anchor="ma")
+    d.text((W // 2, H - 230), cfg.handle, font=fuente(38, True), fill=ACENTO, anchor="ma")
+    d.text((W // 2, H - 160), "oferta completa: enlace en mi perfil", font=f_pie, fill=TEXTO, anchor="ma")
+    d.text((W // 2, H - 105), "desliza para ver el precio", font=fuente(28), fill=APAGADO, anchor="ma")
     return img
 
 
@@ -258,11 +259,12 @@ def cierre(o: Oferta, cfg: Config) -> Image.Image:
         d.text((290, y + 45), texto, font=fuente(46, True), fill=TEXTO, anchor="lm")
         y += 150
 
-    d.rounded_rectangle([110, 1100, W - 110, 1330], radius=40,
+    d.rounded_rectangle([90, 1080, W - 90, 1370], radius=40,
                         outline=ACENTO, width=6)
-    d.text((W // 2, 1170), "Vuelo y hotel, en la bio", font=fuente(52, True), fill=TEXTO, anchor="ma")
-    d.text((W // 2, 1250), "los dos enlaces, con las fechas ya puestas",
-           font=fuente(32), fill=APAGADO, anchor="ma")
+    d.text((W // 2, 1145), "OFERTA COMPLETA EN LA BIO", font=fuente(48, True), fill=TEXTO, anchor="ma")
+    d.text((W // 2, 1225), "toca el enlace de mi perfil", font=fuente(38, True), fill=ACENTO, anchor="ma")
+    d.text((W // 2, 1300), "vuelo + Booking + plan del finde",
+           font=fuente(30), fill=APAGADO, anchor="ma")
 
     d.text((W // 2, 1520), f"{o.destino} · {o.noches} noches", font=fuente(44, True), fill=ACENTO, anchor="ma")
     d.text((W // 2, 1600), f"{_importe(o.total)} € ida y vuelta",
