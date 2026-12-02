@@ -1,0 +1,90 @@
+{
+  "iata": "LPA",
+  "ciudad": "Gran Canaria",
+  "pais": "España",
+  "actualizado": "2026-12-02",
+  "resumen": "Qué hacer en Gran Canaria en un fin de semana: playa, casco histórico y cumbre volcánica a 25 grados en diciembre.",
+  "actividades": [
+    {
+      "titulo": "Playa de Las Canteras",
+      "gancho": "3 km de arena dorada protegidos por una barra de lava: en diciembre se baña la gente del barrio.",
+      "zona": "Las Palmas",
+      "duracion": "medio día",
+      "coste": "gratis",
+      "cuando": "todo el día, mejor al atardecer",
+      "nota": "El paseo marítimo entero está lleno de terrazas para comer frente al mar.",
+      "foto": "Las Canteras beach Gran Canaria"
+    },
+    {
+      "titulo": "Vegueta y la Catedral",
+      "gancho": "El barrio donde Colón hizo escala antes de cruzar el Atlántico: calles de 500 años y balcones canarios.",
+      "zona": "Las Palmas (casco viejo)",
+      "duracion": "2-3 horas",
+      "coste": "gratis",
+      "cuando": "por la mañana",
+      "nota": "La Casa de Colón y la subida a la torre de la Catedral son de ticket.",
+      "foto": "Vegueta Las Palmas old town"
+    },
+    {
+      "titulo": "Dunas de Maspalomas",
+      "gancho": "Un desierto en miniatura que acaba en el mar: la foto más famosa de la isla.",
+      "zona": "sur de la isla",
+      "duracion": "medio día",
+      "coste": "gratis",
+      "cuando": "atardecer",
+      "nota": "Al lado está el charco y el faro; se puede enlazar con Puerto de Mogán.",
+      "foto": "Maspalomas dunes Gran Canaria"
+    },
+    {
+      "titulo": "Roque Nublo y Tejeda",
+      "gancho": "El monolito sagrado de los aborígenes a 1.800 m; si el día está claro se ve el Teide enfrente.",
+      "zona": "cumbre",
+      "duracion": "medio día con carretera",
+      "coste": "gratis",
+      "cuando": "por la mañana",
+      "nota": "La ruta a pie desde la carretera es corta (aprox. 30-40 min por trayecto). Tejeda es uno de los pueblos más bonitos de España.",
+      "foto": "Roque Nublo Gran Canaria"
+    },
+    {
+      "titulo": "Puerto de Mogán",
+      "gancho": "Le llaman la Venecia de Canarias: canales, buganvillas y un puerto pequeño para comer pescado.",
+      "zona": "suroeste de la isla",
+      "duracion": "medio día",
+      "coste": "gratis",
+      "cuando": "mediodía y tarde",
+      "nota": "Combina perfecto con Maspalomas el mismo día.",
+      "foto": "Puerto de Mogan Gran Canaria"
+    }
+  ],
+  "plan": [
+    {
+      "dia": "viernes",
+      "items": [
+        "Llegada al mediodía y guagua o coche a Las Palmas",
+        "Tarde en la playa de Las Canteras",
+        "Cena por el paseo o en Vegueta"
+      ]
+    },
+    {
+      "dia": "sábado",
+      "items": [
+        "Sur: Dunas de Maspalomas y el faro",
+        "Comida y tarde en Puerto de Mogán"
+      ]
+    },
+    {
+      "dia": "domingo",
+      "items": [
+        "Cumbre: Roque Nublo y el pueblo de Tejeda",
+        "Vuelta a Las Palmas para pasear por Vegueta",
+        "Noche temprana: el vuelo de vuelta sale a primera hora"
+      ]
+    }
+  ],
+  "avisos": [
+    "Euro y enchufe europeo: no hace falta adaptador ni cambio de moneda.",
+    "El aeropuerto está entre Las Palmas y el sur (unos 25 km a cada zona); hay guagua directa de Global y taxis.",
+    "Para la cumbre y el sur lo más cómodo es un coche de alquiler un día; en diciembre arriba puede hacer fresco, lleva una capa.",
+    "La vuelta sale muy temprano el lunes: deja previsto el traslado al aeropuerto la noche anterior."
+  ]
+}

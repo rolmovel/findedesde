@@ -1,0 +1,35 @@
+FOTOS DE LA OFERTA · créditos y licencias
+==============================================
+
+Unsplash: la API exige atribuir — pega el crédito corto en el pie
+o en el primer comentario.
+Pexels: uso libre, atribución no obligatoria (se agradece).
+Wikimedia Commons: crédito obligatorio para CC BY / CC BY-SA.
+
+1. act_1.jpg
+   Autor: Bengt Nyman from Vaxholm, Sweden
+   Fuente: commons · Licencia: CC BY 2.0
+   Ficha: https://commons.wikimedia.org/wiki/File:Playa_de_Las_Canteras_EM1B4701_(32576753035).jpg
+
+2. act_2.jpg
+   Autor: Bengt Nyman
+   Fuente: commons · Licencia: CC BY-SA 4.0
+   Ficha: https://commons.wikimedia.org/wiki/File:Old_Town_Vegueta_2016_12.jpg
+
+3. act_3.jpg
+   Autor: Marc Ryckaert (MJJR)
+   Fuente: commons · Licencia: CC BY 3.0
+   Ficha: https://commons.wikimedia.org/wiki/File:GC_Dunas_de_Maspalomas_R01.jpg
+
+4. act_4.jpg
+   Autor: H. Zell
+   Fuente: commons · Licencia: CC BY-SA 3.0
+   Ficha: https://commons.wikimedia.org/wiki/File:Roque_Nublo_-_Gran_Canaria.JPG
+
+5. act_5.jpg
+   Autor: Marc Ryckaert (MJJR)
+   Fuente: commons · Licencia: CC BY 3.0
+   Ficha: https://commons.wikimedia.org/wiki/File:GC_Puerto_de_Mogan_R01.jpg
+
+Crédito corto para pegar:
+Fotos: Bengt Nyman from Vaxholm, Sweden, Bengt Nyman, Marc Ryckaert (MJJR), H. Zell (commons)
