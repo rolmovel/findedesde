@@ -171,40 +171,16 @@ def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing",
             f'Elige el <strong>{html.escape(tramos)}</strong>.</p>'
         )
 
-    # No redirigir automáticamente: Vueling puede enviar algunos móviles a su
-    # home m.vueling.com y descartar allí los parámetros de búsqueda. La página
-    # conserva el enlace oficial y deja a mano los datos para completar la ruta.
+    # Redirigir en silencio al enlace oficial, igual que el salto intermedio
+    # de las demás compañías.
     url_vuelo_html = html.escape(enlace_vuelo, quote=True)
-    detalle_ida = (f"{o.origen} → {o.destino_iata} · {DIAS[a.weekday()]} "
-                   f"{a.day} {MESES[a.month - 1]} · {o.hora_ida} · {o.vuelo_ida}")
-    detalle_vuelta = (f"{o.destino_iata} → {o.origen} · {DIAS[b.weekday()]} "
-                      f"{b.day} {MESES[b.month - 1]} · {o.hora_vuelta} · {o.vuelo_vuelta}")
+    url_vuelo_js = json.dumps(enlace_vuelo)
     (destino_dir / "vuelo.html").write_text(
         '<!doctype html><html lang="es"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        f'<title>Vuelo {html.escape(o.origen)}–{html.escape(o.destino_iata)}</title>'
-        '<style>body{font:16px/1.5 system-ui,sans-serif;max-width:540px;margin:0 auto;'
-        'padding:32px 20px;color:#17252c}h1{font-size:27px}.leg{padding:14px 16px;'
-        'margin:12px 0;border:1px solid #d5dde0;border-radius:12px}.leg b{display:block}'
-        '.note{padding:14px;background:#fff5d9;border-radius:10px}.cta{display:block;'
-        'padding:15px;background:#ffcd5c;color:#17252c;text-align:center;'
-        'text-decoration:none;font-weight:700;border-radius:12px;margin:20px 0}</style>'
+        f'<meta http-equiv="refresh" content="0;url={url_vuelo_html}">'
         '</head><body>'
-        f'<h1>Vuelo {html.escape(o.origen)} → {html.escape(o.destino_iata)}</h1>'
-        f'<p>{html.escape(o.aerolinea)} · {o.noches} noches · {o.total:.2f} € '
-        'ida y vuelta (precio a comprobar)</p>'
-        '<p>Prueba primero el enlace oficial. Si Vueling te lleva a su página '
-        'principal móvil y muestra MAD, vuelve aquí: esa versión no conserva '
-        'los datos de la búsqueda.</p>'
-        f'<a class="cta" href="{url_vuelo_html}" target="_blank" '
-        f'rel="nofollow sponsored noopener">Abrir búsqueda en {html.escape(o.aerolinea)}</a>'
-        f'<section class="leg"><b>Ida · {html.escape(o.vuelo_ida)}</b>'
-        f'{html.escape(detalle_ida)}</section>'
-        f'<section class="leg"><b>Vuelta · {html.escape(o.vuelo_vuelta)}</b>'
-        f'{html.escape(detalle_vuelta)}</section>'
-        '<p class="note">Si el enlace abre la home, inicia una búsqueda de ida y '
-        'vuelta e introduce estos aeropuertos y fechas. En resultados, elige los '
-        'números de vuelo indicados; horarios y precio pueden cambiar.</p>'
+        f'<script>location.replace({url_vuelo_js})</script>'
         '</body></html>',
         encoding="utf-8",
     )
