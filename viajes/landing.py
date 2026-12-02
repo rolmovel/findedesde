@@ -92,6 +92,7 @@ PLANTILLA = """<!doctype html>
        href="{enlace_vuelo}" target="_blank" rel="nofollow sponsored noopener">
       {texto_vuelo}
     </a>
+    {nota_vuelos}
   </div>
   <div class="paso">
     <span class="num">PASO 2 · HOTEL</span>
@@ -152,6 +153,23 @@ def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing",
         bloque_hotel_final = f"<h2>Solo te falta el hotel</h2>\n  {repetidos}"
 
     enlace_vuelo, _es_afiliado = hoteles.vuelo(o, cfg)
+
+    # Las aerolíneas no enlazan a un vuelo ya elegido: el enlace rellena la
+    # búsqueda y el usuario aún tiene que escoger el vuelo en la lista.
+    # Decirle cuál es evita que busque a ciegas.
+    nota_vuelos = ""
+    if o.vuelo_ida or o.vuelo_vuelta:
+        a = date.fromisoformat(o.fecha_ida)
+        b = date.fromisoformat(o.fecha_vuelta)
+        tramos = (f"{o.vuelo_ida} ({DIAS[a.weekday()]} {a.day} "
+                  f"{MESES[a.month - 1]}, {o.hora_ida})")
+        if o.vuelo_vuelta:
+            tramos += (f" de ida y el {o.vuelo_vuelta} ({DIAS[b.weekday()]} "
+                       f"{b.day} {MESES[b.month - 1]}, {o.hora_vuelta}) de vuelta")
+        nota_vuelos = (
+            f'<p class="detalle" style="margin-top:12px">'
+            f'Elige el <strong>{html.escape(tramos)}</strong>.</p>'
+        )
 
     # Barra fija que aparece tras abrir el vuelo: al volver de la pestaña de la
     # aerolínea, la página empuja hacia el hotel (que es lo que da comisión).
@@ -233,6 +251,7 @@ def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing",
         noches=o.noches,
         precio=f"{o.total:.0f}",
         enlace_vuelo=html.escape(enlace_vuelo, quote=True),
+        nota_vuelos=nota_vuelos,
         texto_vuelo=("Ver el vuelo y comparar" if _es_afiliado
                      else f"Ver el vuelo en {html.escape(o.aerolinea)}"),
         botones_hotel="\n  ".join(botones),
