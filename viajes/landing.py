@@ -89,7 +89,7 @@ PLANTILLA = """<!doctype html>
   <div class="paso">
     <span class="num">PASO 1 · VUELO {origen_iata} → {destino_iata}</span>
     <a class="cta principal" id="cta-vuelo" data-umami-event="vuelo"
-       href="{enlace_vuelo}" target="_blank" rel="nofollow sponsored noopener">
+       href="vuelo.html" target="_blank" rel="noopener">
       {texto_vuelo}
     </a>
     {nota_vuelos}
@@ -170,6 +170,25 @@ def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing",
             f'<p class="detalle" style="margin-top:12px">'
             f'Elige el <strong>{html.escape(tramos)}</strong>.</p>'
         )
+
+    # Página intermedia de redirección: si el seguidor tiene instalada la app
+    # de la aerolínea, el enlace directo a tickets.vueling.com / ryanair.com lo
+    # abre la app (App Links / Universal Links) y se pierde la búsqueda. Las
+    # redirecciones por JS desde nuestro dominio no disparan ese salto.
+    url_js = json.dumps(enlace_vuelo)
+    (destino_dir / "vuelo.html").write_text(
+        '<!doctype html><html lang="es"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        f'<title>Abriendo {html.escape(o.aerolinea)}…</title>'
+        f'<meta http-equiv="refresh" content="0;url={html.escape(enlace_vuelo, quote=True)}">'
+        '</head><body style="font-family:sans-serif;text-align:center;padding:60px 24px">'
+        f'<p>Abriendo {html.escape(o.aerolinea)}…</p>'
+        f'<p><a href="{html.escape(enlace_vuelo, quote=True)}">'
+        'Pulsa aquí si no se abre solo</a></p>'
+        f'<script>location.replace({url_js})</script>'
+        '</body></html>',
+        encoding="utf-8",
+    )
 
     # Barra fija que aparece tras abrir el vuelo: al volver de la pestaña de la
     # aerolínea, la página empuja hacia el hotel (que es lo que da comisión).
