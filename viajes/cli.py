@@ -393,7 +393,7 @@ def main(argv: list[str] | None = None) -> int:
     k.add_argument("--cantidad", type=int, default=1)
     k.add_argument("--gancho", help="id del gancho a usar")
     k.add_argument("--sin-fotos", action="store_true",
-                   help="no descarga fotos reales; usa las tarjetas")
+                   help="no descarga las miniaturas de actividades de la landing")
     k.set_defaults(fn=cmd_kit)
 
     pub = sub.add_parser("publish", help="genera el kit y publica en Telegram")

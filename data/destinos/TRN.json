@@ -1,0 +1,101 @@
+{
+  "iata": "TRN",
+  "ciudad": "Turín",
+  "pais": "Italia",
+  "actualizado": "2026-12-02",
+  "resumen": "Elegante, cafetera y con los Alpes al fondo. Museos de primer nivel y aperitivo a las siete.",
+  "actividades": [
+    {
+      "titulo": "Mole Antonelliana y Museo del Cine",
+      "gancho": "El icono de la ciudad: el ascensor sube por el interior de la cúpula.",
+      "zona": "Centro",
+      "duracion": "2 h",
+      "coste": "ticket",
+      "cuando": "tarde",
+      "nota": "Desde arriba, atardecer con los Alpes de fondo.",
+      "foto": "Mole Antonelliana Turin"
+    },
+    {
+      "titulo": "Museo Egizio",
+      "gancho": "La mayor colección egipcia fuera de El Cairo.",
+      "zona": "Centro",
+      "duracion": "2-3 h",
+      "coste": "ticket",
+      "cuando": "mañana",
+      "nota": "Mejor con hora reservada; los lunes suele abrir solo por la mañana.",
+      "foto": "Egyptian Museum Turin"
+    },
+    {
+      "titulo": "Quadrilatero Romano",
+      "gancho": "Calles peatonales, talleres y bares: aquí se hace el aperitivo.",
+      "zona": "Quadrilatero",
+      "duracion": "1-2 h",
+      "coste": "gratis",
+      "cuando": "tarde",
+      "nota": "El vermut nació en Turín: pedirlo aquí es casi obligatorio.",
+      "foto": "Quadrilatero Romano Turin"
+    },
+    {
+      "titulo": "Mercato di Porta Palazzo",
+      "gancho": "El mercado al aire libre más grande de Europa.",
+      "zona": "Porta Palazzo",
+      "duracion": "1-2 h",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "El sábado está a tope; entre semana cierra al mediodía.",
+      "foto": "Porta Palazzo market Turin"
+    },
+    {
+      "titulo": "Parco del Valentino y Borgo Medievale",
+      "gancho": "El Po, un castillo y una aldea medieval de cuento junto al río.",
+      "zona": "Valentino",
+      "duracion": "2 h",
+      "coste": "gratis",
+      "cuando": "tarde",
+      "nota": "El Borgo es una recreación del s. XIX; el castillo se visita aparte.",
+      "foto": "Borgo Medievale Turin"
+    },
+    {
+      "titulo": "Piazza Castello y Palazzo Reale",
+      "gancho": "El corazón saboyano: soportales, palacio y las residencias reales.",
+      "zona": "Centro",
+      "duracion": "1-2 h",
+      "coste": "ticket",
+      "cuando": "mañana",
+      "nota": "El Palazzo Reale cierra los lunes.",
+      "foto": "Piazza Castello Turin"
+    },
+    {
+      "titulo": "Bicerin en un café histórico",
+      "gancho": "Café, chocolate y nata en copa: el ritual turinés desde 1763.",
+      "zona": "Centro",
+      "duracion": "45 min",
+      "coste": "pago",
+      "cuando": "mañana",
+      "nota": "Caffè Al Bicerin es el original; los findes hay cola.",
+      "foto": "bicerin Turin"
+    }
+  ],
+  "plan": [
+    {
+      "dia": "viernes",
+      "items": ["Llegada sobre las 20:00", "cena y aperitivo en el Quadrilatero"]
+    },
+    {
+      "dia": "sábado",
+      "items": ["Museo Egizio por la mañana", "Porta Palazzo si madrugas", "Mole Antonelliana al atardecer"]
+    },
+    {
+      "dia": "domingo",
+      "items": ["Piazza Castello y Palazzo Reale", "Parco del Valentino y Borgo Medievale", "bicerin de despedida"]
+    },
+    {
+      "dia": "lunes",
+      "items": ["Vuelta a las 09:45: sal con tiempo para el aeropuerto"]
+    }
+  ],
+  "avisos": [
+    "El aeropuerto (TRN) está a unos 16 km del centro: el bus tarda unos 40 min hasta Porta Nuova.",
+    "Varios museos cierran los lunes o solo abren por la mañana: la vuelta es el lunes temprano, deja los museos para el fin de semana."
+  ]
+}

@@ -27,7 +27,6 @@ ESQUELETO = {
     "actividades": [],
     "plan": [],
     "avisos": [],
-    "fotos": [],
 }
 
 
@@ -74,6 +73,10 @@ def esqueleto(o: Oferta) -> dict:
                 "coste": "gratis",
                 "cuando": "todo el día",
                 "nota": "",
+                # Término de búsqueda de la miniatura de la página puente,
+                # en inglés (así responde mejor Commons, Pexels y Unsplash).
+                # Si está vacío se busca "título + ciudad".
+                "foto": "",
             }
             for _ in range(MIN_ACTIVIDADES)
         ],
@@ -83,10 +86,6 @@ def esqueleto(o: Oferta) -> dict:
             {"dia": "domingo", "items": []},
         ],
         "avisos": [],
-        # Términos de búsqueda para las fotos del reel, uno por escena y
-        # en inglés (así responde mejor Commons y Pexels). Si está vacío,
-        # se busca "ciudad país".
-        "fotos": [],
     })
     return d
 

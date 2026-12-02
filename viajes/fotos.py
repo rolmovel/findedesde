@@ -1,14 +1,17 @@
-"""Fotos reales del destino para el reel, con licencia usable.
+"""Fotos reales del destino para la página puente, con licencia usable.
 
-El nuevo gancho es la imagen, así que la fuente importa tanto como la foto:
+Las miniaturas acompañan a cada actividad de "qué hacer" en la landing,
+así que la fuente importa tanto como la foto:
 
 - Pexels (PEXELS_API_KEY): uso libre incluso comercial, sin atribución
-  obligatoria. Es la fuente preferida por calidad y por formato vertical.
+  obligatoria. Es la fuente preferida por calidad.
+- Unsplash (UNSPLASH_ACCESS_KEY): calidad editorial; exige crédito con
+  enlace, que se escribe en CREDITOS_FOTOS.txt y en la propia página.
 - Wikimedia Commons (sin clave): solo se aceptan CC BY, CC BY-SA, CC0 y
   dominio público. La atribución es obligatoria: se escribe en
-  CREDITOS_FOTOS.txt para pegarla en el pie o en el primer comentario.
+  CREDITOS_FOTOS.txt y bajo la lista de actividades.
 
-Se descartan CC-NC y CC-ND: el reel promociona una oferta y no admite
+Se descartan CC-NC y CC-ND: la página promociona una oferta y no admite
 derivados restringidos.
 """
 from __future__ import annotations
@@ -237,7 +240,7 @@ def descargar(fotos: list[Foto], carpeta: Path, n: int = 3) -> list[Foto]:
 
 def texto_creditos(fotos: list[Foto]) -> str:
     lineas = [
-        "FOTOS DEL REEL · créditos y licencias",
+        "FOTOS DE LA OFERTA · créditos y licencias",
         "=" * 46,
         "",
         "Unsplash: la API exige atribuir — pega el crédito corto en el pie",
@@ -356,16 +359,133 @@ def obtener(consulta: str, carpeta: Path, clave_pexels: str = "",
     return fotos
 
 
-def obtener_para_kit(o, carpeta_fotos: Path, cfg, n: int = 3,
-                     dossier: dict | None = None) -> list[Foto]:
-    """Fotos del destino de la oferta + fichero de créditos en el kit."""
-    consulta = consulta_destino(o.destino, o.pais)
-    extras = tuple(q for q in ((dossier or {}).get("fotos") or []) if q)
-    fotos = obtener(consulta, carpeta_fotos,
-                    clave_pexels=getattr(cfg, "pexels_key", ""),
-                    clave_unsplash=getattr(cfg, "unsplash_key", ""),
-                    n=n, consultas_extra=extras,
-                    consulta_stock=(dossier or {}).get("ciudad") or o.destino)
-    (carpeta_fotos.parent.parent / "CREDITOS_FOTOS.txt").write_text(
+_CODIGO_LUGAR = re.compile(r"\(([A-Z]{2,4})\)")
+
+# Commons desambigua homónimos con códigos de región entre paréntesis:
+# "Bristol_(QC)" es Bristol, Quebec — no Bristol, Reino Unido.
+_ALIAS_PAIS = {
+    "reino unido": {"uk", "gb", "england", "wales", "scotland", "britain"},
+    "espana": {"es", "esp"},
+    "spain": {"es", "esp"},
+    "estados unidos": {"us", "usa"},
+    "francia": {"fr"},
+    "portugal": {"pt"},
+    "italia": {"it"},
+    "alemania": {"de"},
+    "irlanda": {"ie"},
+    "marruecos": {"ma"},
+}
+
+
+def _otro_lugar(f: Foto, ciudad: str, pais: str) -> bool:
+    """True si el fichero de Commons parece ser de otro sitio homónimo."""
+    if f.fuente != "commons" or not f.pagina:
+        return False
+    titulo = urllib.parse.unquote(f.pagina.rsplit("/", 1)[-1])
+    permitidos = _ALIAS_PAIS.get(pais.lower(), set()) | {
+        t for t in re.split(r"\W+", f"{ciudad} {pais}".lower()) if t
+    }
+    return any(code.lower() not in permitidos
+               for code in _CODIGO_LUGAR.findall(titulo))
+
+
+_STOP = {"de", "del", "la", "el", "en", "y", "the", "of", "a", "al", "e"}
+
+
+def _tokens(texto: str) -> set[str]:
+    return {t for t in re.split(r"\W+", texto.lower()) if len(t) > 1} - _STOP
+
+
+def _titulo_relevante(f: Foto, tokens: set[str]) -> bool:
+    """El nombre del fichero de Commons debe contener algún token del lugar.
+
+    Las búsquedas de Commons casan por texto libre y devuelven cualquier
+    archivo que mencione la ciudad (un coche en Bristol, una señal de otro
+    Bristol). Pedir un token del término en el título recorta bastante el
+    ruido; en stock no aplica (no hay título consultable).
+    """
+    if f.fuente != "commons" or not f.pagina or not tokens:
+        return True
+    titulo = urllib.parse.unquote(f.pagina.rsplit("/", 1)[-1]).lower()
+    return any(t in titulo for t in tokens)
+
+
+def _descargar_miniatura(f: Foto, destino: Path, ancho: int) -> bool:
+    """Descarga una foto y la guarda reducida a `ancho` px de ancho."""
+    try:
+        ua = UA_BOT if f.fuente == "commons" else UA
+        req = urllib.request.Request(f.url, headers={"User-Agent": ua})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            datos = r.read()
+        if len(datos) < 10_000:
+            return False
+        tmp = destino.with_suffix(".bin")
+        tmp.write_bytes(datos)
+        with Image.open(tmp) as im:
+            im = im.convert("RGB")
+            if im.width > ancho:
+                alto = round(im.height * ancho / im.width)
+                im = im.resize((ancho, alto), Image.Resampling.LANCZOS)
+            im.save(destino, "JPEG", quality=82, optimize=True)
+        tmp.unlink(missing_ok=True)
+        return True
+    except Exception:  # noqa: BLE001
+        tmp = destino.with_suffix(".bin")
+        tmp.unlink(missing_ok=True)
+        destino.unlink(missing_ok=True)
+        return False
+
+
+def miniaturas_actividades(dossier: dict, carpeta: Path, cfg,
+                           n: int = 6, ancho: int = 520) -> dict[int, Foto]:
+    """Una miniatura por actividad, para la sección "qué hacer" de la landing.
+
+    Devuelve {índice de la actividad en la lista: Foto}. El término de
+    búsqueda es `foto` de la actividad si el dossier lo trae; si no,
+    "título + ciudad". Todo es mejor-esfuerzo: si una actividad no tiene
+    foto usable, simplemente no aparece en el diccionario.
+    """
+    acts = [a for a in (dossier or {}).get("actividades") or []
+            if a.get("titulo")][:n]
+    ciudad = (dossier or {}).get("ciudad") or ""
+    pais = (dossier or {}).get("pais") or ""
+    clave_unsplash = getattr(cfg, "unsplash_key", "")
+    clave_pexels = getattr(cfg, "pexels_key", "")
+    carpeta.mkdir(parents=True, exist_ok=True)
+    for vieja in carpeta.glob("act_*.jpg"):
+        vieja.unlink(missing_ok=True)
+    salida: dict[int, Foto] = {}
+    for i, act in enumerate(acts):
+        termino = (act.get("foto") or "").strip() or f'{act["titulo"]} {ciudad}'
+        usadas = {f.url for f in salida.values()}
+
+        def _pick(res: list[Foto], tokens: set[str]) -> Foto | None:
+            return next((x for x in res
+                         if x.url not in usadas
+                         and not _otro_lugar(x, ciudad, pais)
+                         and _titulo_relevante(x, tokens)), None)
+
+        # Solo se aceptan archivos cuyo título cuadre con el lugar de
+        # interés: una foto genérica de la ciudad al lado del nombre de la
+        # actividad confunde más que ayuda.
+        res = _buscar(termino, termino, clave_unsplash, clave_pexels, 4)
+        f = _pick(res, _tokens(termino) - _tokens(f"{ciudad} {pais}"))
+        if not f:
+            continue
+        destino = carpeta / f"act_{i + 1}.jpg"
+        if _descargar_miniatura(f, destino, ancho):
+            f.local = destino
+            salida[i] = f
+    return salida
+
+
+def creditos_landing(miniaturas: dict[int, Foto], carpeta: Path) -> str:
+    """Crédito corto para la landing + CREDITOS_FOTOS.txt con el detalle."""
+    fotos = list(miniaturas.values())
+    if not fotos:
+        return ""
+    (carpeta / "CREDITOS_FOTOS.txt").write_text(
         texto_creditos(fotos), encoding="utf-8")
-    return fotos
+    autores = ", ".join(dict.fromkeys(f.autor for f in fotos))
+    fuentes = ", ".join(dict.fromkeys(f.fuente for f in fotos))
+    return f"Fotos: {autores} ({fuentes})"

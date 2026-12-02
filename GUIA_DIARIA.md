@@ -206,9 +206,7 @@ escritos.
 
 | Día | Qué |
 |---|---|
-| Lunes | No se publica. Se revisa lo de la semana y se preparan los kits |
-| Martes a jueves | 1 reel al día. Es cuando la gente planea el finde |
-| Viernes | Oferta de última hora: mucha gente decide ese día |
+| Lunes a viernes | 1 oferta al día, con su página puente en `docs/ofertas/` |
 | Sábado | Story con la oferta que mejor funcionó |
 | Domingo | Nada, o repaso de métricas |
 

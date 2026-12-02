@@ -7,7 +7,7 @@ import uuid
 from datetime import datetime
 from pathlib import Path
 
-from . import cards, destinos, fotos as fotos_mod, hoteles, landing, reel, social
+from . import cards, destinos, hoteles, landing, reel, social
 from .core import OUT, Oferta, Config
 
 
@@ -70,9 +70,8 @@ Instagram no permite enlaces en el pie, así que la oferta vive en `landing/`.
 ## Story
 `story.jpg`, con enlace a la página puente y la etiqueta de DM.
 
-## Guion y fotos
+## Guion
 `guion_reel.txt` describe escena a escena lo que sale en pantalla.
-Las fotos reales están en `reel/fotos/` y sus licencias en `CREDITOS_FOTOS.txt`.
 
 ## Checklist antes de publicar
 - [ ] Los ids de afiliado están puestos en `config.json` (mira `afiliados.txt`).
@@ -81,39 +80,14 @@ Las fotos reales están en `reel/fotos/` y sus licencias en `CREDITOS_FOTOS.txt`
 - [ ] El texto no promete un precio cerrado: siempre con hora de comprobación.
 - [ ] Vuelo y hotel se presentan como reservas separadas, nunca como paquete.
 - [ ] El dossier de actividades está revisado: nada de datos inventados.
-- [ ] Créditos de foto: revisa `CREDITOS_FOTOS.txt` y pega el crédito corto
-  en el pie o en el primer comentario si hay fotos de Commons.
+- [ ] Si la página puente lleva fotos de Commons, revisa
+  `landing/CREDITOS_FOTOS.txt`: el crédito ya va en la propia página.
 """
 
 
 def _carpeta(o: Oferta, base: Path | None = None) -> Path:
     raiz = base or OUT
     return raiz / datetime.now().strftime("%Y-%m-%d") / o.id
-
-
-def _escenas_foto(o: Oferta, dossier: dict | None,
-                  cfg: Config) -> list[tuple[str, str, str]]:
-    """(kicker, titular, pie) de cada escena sobre foto.
-
-    El nombre del destino nunca aparece aquí: la intriga es el gancho.
-    El resumen del dossier abre y los ganchos de actividades siguen;
-    la revelación (nombre + precio + ahorro) es la última escena.
-    """
-    resumen = (dossier or {}).get("resumen") or ""
-    escenas = [("Escapada de fin de semana",
-                resumen or "Esto está más cerca de lo que crees.",
-                f"{o.noches} noches · desde {cfg.origen_nombre}")]
-    acts = [a for a in (dossier or {}).get("actividades") or [] if a.get("titulo")]
-    for act in acts[:2]:
-        escenas.append(("", act.get("gancho") or act["titulo"], ""))
-    while len(escenas) < 3:
-        if len(escenas) == 1:
-            escenas.append(("El plan", f"{o.noches} noches bien aprovechadas",
-                            "itinerario día a día en el enlace de la bio"))
-        else:
-            escenas.append(("La pista", "lo sabrás en la última escena",
-                            "quédate hasta el final"))
-    return escenas
 
 
 def _escribir_guion(o: Oferta, carpeta: Path,
@@ -136,8 +110,8 @@ def _escribir_guion(o: Oferta, carpeta: Path,
         t += dur
     lineas += [
         "",
-        "Regla del formato: las fotos generan la intriga; el nombre del",
-        "destino, el precio y el ahorro se revelan en la última escena.",
+        "Regla del formato: el gancho abre, la oferta se enseña en la",
+        "segunda escena y el cierre repite el paso a paso hacia la bio.",
         "Música: añádela en Instagram. Pie: caption.txt.",
         "",
     ]
@@ -158,23 +132,8 @@ def exportar_kit(o: Oferta, cfg: Config, base: Path | None = None,
 
     dossier = destinos.utilizable(o.destino_iata)
 
-    # El gancho ahora es la foto real del destino; el ahorro va solo al final.
-    descargadas = []
-    if getattr(cfg, "fotos_auto", True) and not sin_fotos:
-        try:
-            descargadas = fotos_mod.obtener_para_kit(
-                o, reel_dir / "fotos", cfg, n=3, dossier=dossier)
-        except Exception as e:  # noqa: BLE001
-            print(f"  AVISO: sin fotos de {o.destino} ({e}); usando tarjetas.")
-    con_fotos = len(descargadas) >= 2
-
     ganchos = social.ganchos(o, cfg)
-    if gancho_id:
-        gancho = next((g for g in ganchos if g["id"] == gancho_id), ganchos[0])
-    elif con_fotos:
-        gancho = next(g for g in ganchos if g["id"] == "destino")
-    else:
-        gancho = ganchos[0]
+    gancho = next((g for g in ganchos if g["id"] == gancho_id), ganchos[0])
 
     feed = cards.tarjeta(o, cfg, h=1350)
     story = cards.tarjeta(o, cfg, h=1920)
@@ -193,29 +152,14 @@ def exportar_kit(o: Oferta, cfg: Config, base: Path | None = None,
         cards.guardar(img, reel_dir / nombre)
         escenas_guion.append((nombre, pantalla, nota))
 
-    if con_fotos:
-        textos = _escenas_foto(o, dossier, cfg)
-        for i, f in enumerate(descargadas):
-            kicker, titular, pie_f = textos[i]
-            _escena(cards.escena_foto(f.local, kicker, titular, pie_f, cfg),
-                    "foto", " — ".join(x for x in (titular, pie_f) if x),
-                    f"foto real: {f.autor} ({f.fuente}, {f.licencia})")
-        if len(descargadas) == 2 and dossier:
-            acts = cards.tarjeta_actividades(o, dossier, cfg, h=1920)
-            _escena(acts, "actividades", "QUÉ HACER (tarjeta)",
-                    "rellena el hueco entre las fotos y el cierre")
-        _escena(cta, "cta",
-                f"{o.total:.0f} € i/v · {round(o.descuento * 100)}% menos · bio",
-                "el ahorro solo aparece aquí")
-    else:
-        _escena(cards.portada(o, cfg, gancho["texto"]), "hook",
-                gancho["texto"], "gancho de texto (sin fotos disponibles)")
-        _escena(story, "oferta", f"{o.total:.0f} € ida y vuelta",
-                "tarjeta de la oferta")
-        if dossier:
-            acts = cards.tarjeta_actividades(o, dossier, cfg, h=1920)
-            _escena(acts, "actividades", "QUÉ HACER (tarjeta)")
-        _escena(cta, "cta", "Cómo lo pillas + enlace en bio")
+    _escena(cards.portada(o, cfg, gancho["texto"]), "hook",
+            gancho["texto"], "gancho de texto")
+    _escena(story, "oferta", f"{o.total:.0f} € ida y vuelta",
+            "tarjeta de la oferta")
+    if dossier:
+        acts = cards.tarjeta_actividades(o, dossier, cfg, h=1920)
+        _escena(acts, "actividades", "QUÉ HACER (tarjeta)")
+    _escena(cta, "cta", "Cómo lo pillas + enlace en bio")
 
     if dossier:
         acts_feed = cards.tarjeta_actividades(o, dossier, cfg, h=1350)
@@ -256,7 +200,7 @@ def exportar_kit(o: Oferta, cfg: Config, base: Path | None = None,
     )
     (carpeta / "afiliados.txt").write_text(texto_afiliados + "\n", encoding="utf-8")
 
-    landing.escribir(o, cfg, carpeta)
+    landing.escribir(o, cfg, carpeta, sin_fotos=sin_fotos)
 
     (carpeta / "PUBLICAR.md").write_text(
         CABECERA_PUBLICAR.format(destino=o.destino,

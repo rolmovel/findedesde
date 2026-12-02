@@ -47,15 +47,9 @@ def _resize_jpg(src: Path, dst: Path, size=REEL_SIZE) -> None:
 
 
 def duraciones_escena(fotogramas: list[Path]) -> tuple[float, ...]:
-    """Ritmo por escena: las fotos aguantan ~2,5 s; el cierre, algo más."""
-    foto = any("_foto" in p.name for p in fotogramas)
-    if foto:
-        tabla = {3: (2.8, 3.0, 3.6),
-                 4: (2.4, 2.4, 2.6, 3.6),
-                 5: (2.2, 2.2, 2.4, 3.0, 2.8)}
-    else:
-        tabla = {3: (2.5, 3.5, 2.5),
-                 4: (2.2, 2.8, 3.2, 2.2)}
+    """Ritmo por escena: la oferta aguanta más; gancho y cierre, más rápidos."""
+    tabla = {3: (2.5, 3.5, 2.5),
+             4: (2.2, 2.8, 3.2, 2.2)}
     return tabla.get(len(fotogramas), tuple(3.0 for _ in fotogramas))
 
 
@@ -159,9 +153,7 @@ def ffmpeg_version() -> str:
     return proc.stdout.splitlines()[0] if proc.stdout else "ffmpeg"
 
 
-def duracion_estimada(usa_actividades: bool = True, con_fotos: bool = False) -> float:
-    if con_fotos:
-        return sum((2.4, 2.4, 2.6, 3.6) if usa_actividades else (2.8, 3.0, 3.6))
+def duracion_estimada(usa_actividades: bool = True) -> float:
     return sum((2.2, 2.8, 3.2, 2.2) if usa_actividades else (2.5, 3.5, 2.5))
 
 

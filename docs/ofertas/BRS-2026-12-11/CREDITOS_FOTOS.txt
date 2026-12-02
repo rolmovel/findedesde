@@ -1,0 +1,40 @@
+FOTOS DE LA OFERTA · créditos y licencias
+==============================================
+
+Unsplash: la API exige atribuir — pega el crédito corto en el pie
+o en el primer comentario.
+Pexels: uso libre, atribución no obligatoria (se agradece).
+Wikimedia Commons: crédito obligatorio para CC BY / CC BY-SA.
+
+1. act_1.jpg
+   Autor: mattbuck (category)
+   Fuente: commons · Licencia: CC BY-SA 3.0
+   Ficha: https://commons.wikimedia.org/wiki/File:Bristol_MMB_%C2%ABB7_Clifton_Suspension_Bridge.jpg
+
+2. act_2.jpg
+   Autor: Dietmar Rabich
+   Fuente: commons · Licencia: CC BY-SA 4.0
+   Ficha: https://commons.wikimedia.org/wiki/File:Bristol_(UK),_Brunel%27s_ss_Great_Britain_--_2013_--_1606.jpg
+
+3. act_3.jpg
+   Autor: Neil Owen
+   Fuente: commons · Licencia: CC BY-SA 2.0
+   Ficha: https://commons.wikimedia.org/wiki/File:The_face_of_Stokes_Croft_-_geograph.org.uk_-_8302455.jpg
+
+4. act_4.jpg
+   Autor: Geof Sheppard
+   Fuente: commons · Licencia: CC BY-SA 4.0
+   Ficha: https://commons.wikimedia.org/wiki/File:Bristol_Harbourside_2015_-_Bristol_9554_(A954SAE).JPG
+
+5. act_5.jpg
+   Autor: Anthony O'Neil
+   Fuente: commons · Licencia: CC BY-SA 2.0
+   Ficha: https://commons.wikimedia.org/wiki/File:Bristol_Museum_%5E_Art_Gallery_-_geograph.org.uk_-_6743620.jpg
+
+6. act_6.jpg
+   Autor: Anthony O'Neil
+   Fuente: commons · Licencia: CC BY-SA 2.0
+   Ficha: https://commons.wikimedia.org/wiki/File:High_Street_entrance_to_St_Nicholas_Market,_Bristol_-_geograph.org.uk_-_2236196.jpg
+
+Crédito corto para pegar:
+Fotos: mattbuck (category), Dietmar Rabich, Neil Owen, Geof Sheppard, Anthony O'Neil (commons)

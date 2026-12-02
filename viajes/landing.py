@@ -11,7 +11,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 import json
 
-from . import destinos, hoteles
+from . import destinos, fotos as fotos_mod, hoteles
 from .core import DIAS, MESES, Config, Oferta
 
 ESTILO = """
@@ -39,10 +39,14 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apag
 .aviso{background:rgba(255,255,255,.05);border-left:3px solid var(--acento);
  padding:14px 16px;border-radius:8px;font-size:13px;line-height:1.55;color:var(--apagado);margin-top:26px}
 .acts{list-style:none;margin-top:8px}
-.acts li{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.acts li{display:flex;gap:13px;align-items:flex-start;
+ padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08)}
 .acts li:last-child{border-bottom:0}
+.acts img{width:76px;height:76px;object-fit:cover;border-radius:12px;flex:none}
+.acts .txt{flex:1;min-width:0}
 .acts strong{display:block;font-size:15.5px;margin-bottom:3px}
 .acts span{color:var(--apagado);font-size:14px;line-height:1.5}
+.creditos{color:var(--apagado);font-size:11.5px;line-height:1.5;margin-top:10px}
 .plan{margin-top:12px;font-size:14px;color:var(--apagado);line-height:1.7}
 .plan b{color:var(--texto)}
 .paso{position:relative;margin-top:26px}
@@ -124,7 +128,8 @@ def _boton_hotel(e: dict, evento: str) -> str:
     )
 
 
-def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing") -> Path:
+def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing",
+             sin_fotos: bool = False) -> Path:
     destino_dir = (carpeta / subcarpeta) if subcarpeta else carpeta
     destino_dir.mkdir(parents=True, exist_ok=True)
 
@@ -167,12 +172,28 @@ def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing")
     dossier = destinos.utilizable(o.destino_iata)
     bloque_actividades = ""
     if dossier:
-        entradas = "\n".join(
-            f'<li><strong>{html.escape(a["titulo"])}</strong>'
-            f'<span>{html.escape(a.get("gancho", ""))}</span></li>'
-            for a in (dossier.get("actividades") or [])[:6]
-            if a.get("titulo")
-        )
+        # Miniatura por actividad (mejor esfuerzo): si alguna no sale,
+        # esa entrada simplemente se queda sin imagen.
+        minis: dict = {}
+        if getattr(cfg, "fotos_auto", True) and not sin_fotos:
+            try:
+                minis = fotos_mod.miniaturas_actividades(
+                    dossier, destino_dir / "fotos", cfg, n=6)
+            except Exception:  # noqa: BLE001
+                minis = {}
+        acts = [a for a in (dossier.get("actividades") or []) if a.get("titulo")][:6]
+        filas = []
+        for i, a in enumerate(acts):
+            foto = minis.get(i)
+            img = (f'<img src="fotos/{foto.local.name}" '
+                   f'alt="{html.escape(a["titulo"], quote=True)}" loading="lazy">'
+                   if foto and foto.local else "")
+            filas.append(
+                f'<li>{img}<div class="txt"><strong>{html.escape(a["titulo"])}</strong>'
+                f'<span>{html.escape(a.get("gancho", ""))}</span></div></li>'
+            )
+        entradas = "\n".join(filas)
+        creditos = fotos_mod.creditos_landing(minis, destino_dir)
         plan = ""
         for dia in dossier.get("plan") or []:
             items = [i for i in (dia.get("items") or []) if i]
@@ -187,6 +208,7 @@ def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing")
         bloque_actividades = (
             f'<h2>Qué hacer en {html.escape(dossier["ciudad"])}</h2>'
             f'<ul class="acts">{entradas}</ul>'
+            + (f'<p class="creditos">{html.escape(creditos)}</p>' if creditos else "")
             + (f'<h2>El plan</h2><div class="plan">{plan}</div>' if plan else "")
             + avisos
         )
@@ -233,45 +255,64 @@ def _fecha_oferta(carpeta: Path) -> date | None:
         return None
 
 
-def _index_html(carpeta: Path, ofertas: list[dict]) -> str:
+def _index_html(carpeta: Path, semana: list[dict]) -> str:
+    """Portada: un hueco por día laborable de la semana.
+
+    Los días con oferta generada la muestran activa; los demás quedan
+    con un interrogante hasta que se publique la suya.
+    """
     lista = []
-    for item in ofertas:
-        lista.append(
-            f'<a class="item" href="ofertas/{html.escape(item["id"], quote=True)}/">'
-            f'<img src="ofertas/{html.escape(item["id"], quote=True)}/feed.jpg" '
-            f'alt="{html.escape(item["destino"])}">'
-            f'<div><b>{html.escape(item["destino"])}</b>'
-            f'<span>{html.escape(item["fechas"])} · desde {item["precio"]:.0f} € ida y vuelta</span>'
-            f'<small>{html.escape(item["estado"])}</small></div></a>'
-        )
-    cuerpo = "".join(lista) or '<p class="empty">Estamos buscando las próximas escapadas. Vuelve pronto.</p>'
+    for item in semana:
+        dia = item["dia"]
+        oferta = item.get("oferta")
+        if oferta:
+            lista.append(
+                f'<a class="item" href="ofertas/{html.escape(oferta["id"], quote=True)}/">'
+                f'<img src="ofertas/{html.escape(oferta["id"], quote=True)}/feed.jpg" '
+                f'alt="{html.escape(oferta["destino"])}">'
+                f'<div><b>{html.escape(oferta["destino"])}</b>'
+                f'<span>{html.escape(oferta["fechas"])} · desde {oferta["precio"]:.0f} € ida y vuelta</span>'
+                f'<small>{dia} · {html.escape(oferta["estado"])}</small></div></a>'
+            )
+        else:
+            lista.append(
+                f'<div class="item pendiente"><span class="interrogante">?</span>'
+                f'<div><b>{dia}</b>'
+                f'<span>La oferta se publica ese día</span></div></div>'
+            )
+    cuerpo = "".join(lista)
     return f'''<!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Escapadas desde Madrid · ofertas recientes</title>
-<meta name="description" content="Vuelos baratos desde Madrid y actividades para escapadas de fin de semana.">
+<title>Escapadas desde Madrid · ofertas de la semana</title>
+<meta name="description" content="Vuelos baratos desde Madrid y actividades para escapadas de fin de semana. Una oferta nueva de lunes a viernes.">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="cbfe44c9-efd6-499c-8f53-76c314d7ea6e"></script>
 <style>
 :root{{--bg:#0a131a;--bg2:#112c36;--gold:#ffcd5c;--fg:#f6f8fa;--muted:#92a3af}}
 *{{box-sizing:border-box}}body{{margin:0;padding:24px 16px 48px;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}}
-main{{max-width:760px;margin:auto}}header{{padding:14px 0 24px}}header small{{color:var(--gold);font-weight:700;letter-spacing:1px}}h1{{font-size:clamp(28px,6vw,46px);margin:8px 0}}header p{{color:var(--muted)}}.item{{display:flex;gap:16px;padding:12px;margin:12px 0;border-radius:16px;background:rgba(255,255,255,.06);color:inherit;text-decoration:none;align-items:center}}.item:hover{{outline:1px solid var(--gold)}}.item img{{width:110px;height:110px;object-fit:cover;border-radius:12px}}.item b{{display:block;font-size:21px}}.item span,.item small{{display:block;color:var(--muted);margin-top:5px}}.item small{{color:var(--gold)}}.empty,.legal{{color:var(--muted);line-height:1.6}}.legal{{font-size:12px;margin-top:30px}}
-</style></head><body><main><header><small>ESCAPADAS DESDE MADRID</small><h1>Vuelos baratos + planes para el finde</h1><p>Ofertas publicadas en los últimos 7 días. Los precios pueden cambiar: compruébalos al abrir el enlace.</p></header><section>{cuerpo}</section><p class="legal">Los vuelos y alojamientos se reservan por separado. Los enlaces de hotel pueden ser de afiliado; si reservas, podemos recibir una comisión sin coste extra para ti.</p></main></body></html>'''
+main{{max-width:760px;margin:auto}}header{{padding:14px 0 24px}}header small{{color:var(--gold);font-weight:700;letter-spacing:1px}}h1{{font-size:clamp(28px,6vw,46px);margin:8px 0}}header p{{color:var(--muted)}}.item{{display:flex;gap:16px;padding:12px;margin:12px 0;border-radius:16px;background:rgba(255,255,255,.06);color:inherit;text-decoration:none;align-items:center}}a.item:hover{{outline:1px solid var(--gold)}}.item img{{width:110px;height:110px;object-fit:cover;border-radius:12px}}.item b{{display:block;font-size:21px}}.item span,.item small{{display:block;color:var(--muted);margin-top:5px}}.item small{{color:var(--gold)}}.pendiente{{opacity:.55}}.interrogante{{width:110px;height:110px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:800;color:var(--gold);background:rgba(255,255,255,.05);border:1.5px dashed rgba(255,255,255,.18)}}.legal{{color:var(--muted);line-height:1.6;font-size:12px;margin-top:30px}}
+</style></head><body><main><header><small>ESCAPADAS DESDE MADRID</small><h1>Vuelos baratos + planes para el finde</h1><p>Una oferta nueva de lunes a viernes. Los precios pueden cambiar: compruébalos al abrir el enlace.</p></header><section>{cuerpo}</section><p class="legal">Los vuelos y alojamientos se reservan por separado. Los enlaces de hotel pueden ser de afiliado; si reservas, podemos recibir una comisión sin coste extra para ti.</p></main></body></html>'''
 
 
 def montar_sitio(landings: list[Path], raiz: Path, retencion_dias: int = 7,
                  hoy: date | None = None) -> Path:
-    """Monta Pages: landing estable, archivo por oferta e índice de últimos N días.
+    """Monta Pages: landing estable, archivo por oferta y tablero de la semana.
 
-    Las páginas individuales nunca se borran. Solo el índice oculta ofertas
-    antiguas y las marca como caducadas cuando alguien entra a un enlace viejo.
+    La portada muestra un hueco por día laborable (lunes a viernes): activo
+    si ese día se generó oferta, con interrogante si todavía no. Las páginas
+    individuales nunca se borran; solo cambia su aviso de vigencia cuando
+    alguien entra a un enlace viejo.
     """
     hoy = hoy or date.today()
     raiz.mkdir(parents=True, exist_ok=True)
     (raiz / ".nojekyll").write_text("", encoding="utf-8")
 
-    # Copia ofertas proporcionadas sin borrar el archivo anterior.
+    # Copia ofertas proporcionadas sin borrar el archivo anterior. La carpeta
+    # de la oferta se recrea entera para que no queden ficheros obsoletos
+    # de una generación anterior (p. ej. miniaturas ya no usadas).
     for carpeta in landings:
         destino = raiz / "ofertas" / carpeta.parent.name
-        destino.mkdir(parents=True, exist_ok=True)
+        if destino.exists():
+            shutil.rmtree(destino)
         shutil.copytree(carpeta, destino, dirs_exist_ok=True)
         meta_src = carpeta.parent / "oferta.json"
         if meta_src.exists():
@@ -280,8 +321,15 @@ def montar_sitio(landings: list[Path], raiz: Path, retencion_dias: int = 7,
         if ficha_src.exists():
             shutil.copy2(ficha_src, destino / "destino.json")
 
+    # La portada es el tablero de la semana laborable actual: un hueco por
+    # día, activo si ese día se generó una oferta, interrogante si no.
+    lunes = hoy - timedelta(days=hoy.weekday())
+    semana = [
+        {"dia": nombre, "fecha": lunes + timedelta(days=i), "oferta": None}
+        for i, nombre in enumerate(("Lunes", "Martes", "Miércoles", "Jueves", "Viernes"))
+    ]
+
     # Mantener/crear todas las páginas individuales y cambiar su banner según fecha.
-    registros = []
     ofertas_dir = raiz / "ofertas"
     for carpeta in sorted(ofertas_dir.iterdir()) if ofertas_dir.exists() else []:
         if not carpeta.is_dir() or not (carpeta / "index.html").exists():
@@ -330,16 +378,19 @@ def montar_sitio(landings: list[Path], raiz: Path, retencion_dias: int = 7,
         if not vigente:
             contenido = contenido.replace('</main>', enlace_caducada + '</main>')
         pagina.write_text(contenido, encoding="utf-8")
-        if vigente and meta.get("modo") != "DEMO" and not str(meta.get("comprobado", "")).startswith("DEMO"):
-            registros.append({
-                "id": carpeta.name,
-                "destino": destino,
-                "precio": float(meta.get("total", 0)),
-                "fechas": f"{meta.get('fecha_ida', '')} → {meta.get('fecha_vuelta', '')}",
-                "estado": "Oferta reciente",
-            })
+        if meta.get("modo") == "DEMO" or str(meta.get("comprobado", "")).startswith("DEMO"):
+            continue
+        for slot in semana:
+            if slot["fecha"] == generada:
+                slot["oferta"] = {
+                    "id": carpeta.name,
+                    "destino": destino,
+                    "precio": float(meta.get("total", 0)),
+                    "fechas": f"{meta.get('fecha_ida', '')} → {meta.get('fecha_vuelta', '')}",
+                    "estado": "Oferta reciente" if vigente else "Oferta caducada",
+                }
+                break
 
-    # Orden más reciente primero. La portada es índice fijo, no cambia su URL.
-    registros.sort(key=lambda x: x["id"], reverse=True)
-    (raiz / "index.html").write_text(_index_html(raiz, registros), encoding="utf-8")
+    # La portada es índice fijo: no cambia su URL con cada oferta nueva.
+    (raiz / "index.html").write_text(_index_html(raiz, semana), encoding="utf-8")
     return raiz

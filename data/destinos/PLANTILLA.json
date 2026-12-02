@@ -5,7 +5,6 @@
   "actualizado": "",
   "fuentes": [],
   "resumen": "",
-  "fotos": ["termino de busqueda en ingles para la escena 1", "escena 2", "escena 3"],
   "actividades": [
     {
       "titulo": "",
@@ -15,7 +14,8 @@
       "coste": "gratis | ticket | pago",
       "cuando": "",
       "nota": "",
-      "fuente": ""
+      "fuente": "",
+      "foto": "termino de busqueda en ingles para la miniatura (opcional)"
     }
   ],
   "plan": [

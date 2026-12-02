@@ -12,7 +12,8 @@
       "duracion": "1 h",
       "coste": "gratis",
       "cuando": "mañana",
-      "nota": "El mirador del lado de Leigh Woods da la foto."
+      "nota": "El mirador del lado de Leigh Woods da la foto.",
+      "foto": "Clifton Suspension Bridge"
     },
     {
       "titulo": "SS Great Britain",
@@ -21,7 +22,8 @@
       "duracion": "2 h",
       "coste": "ticket",
       "cuando": "mañana",
-      "nota": "Entrada aparte. Es el plan de lluvia más seguro de la ciudad."
+      "nota": "Entrada aparte. Es el plan de lluvia más seguro de la ciudad.",
+      "foto": "SS Great Britain Bristol"
     },
     {
       "titulo": "Arte urbano en Stokes Croft",
@@ -30,7 +32,8 @@
       "duracion": "1-2 h",
       "coste": "gratis",
       "cuando": "tarde",
-      "nota": "Mejor con luz. Por la noche la zona tiene otro ánimo."
+      "nota": "Mejor con luz. Por la noche la zona tiene otro ánimo.",
+      "foto": "Stokes Croft street art Bristol"
     },
     {
       "titulo": "Harbourside y M Shed",
@@ -39,7 +42,8 @@
       "duracion": "1-2 h",
       "coste": "gratis",
       "cuando": "tarde",
-      "nota": "M Shed no cobra entrada; las exposiciones temporales a veces sí."
+      "nota": "M Shed no cobra entrada; las exposiciones temporales a veces sí.",
+      "foto": "Bristol Harbourside"
     },
     {
       "titulo": "Bristol Museum & Art Gallery",
@@ -48,7 +52,8 @@
       "duracion": "1-2 h",
       "coste": "gratis",
       "cuando": "tarde",
-      "nota": "Entrada libre, donación sugerida."
+      "nota": "Entrada libre, donación sugerida.",
+      "foto": "Bristol Museum and Art Gallery"
     },
     {
       "titulo": "Mercado de St Nicholas",
@@ -57,7 +62,8 @@
       "duracion": "1 h",
       "coste": "gratis",
       "cuando": "mañana",
-      "nota": "Cierra algunos días entre semana; el fin de semana está a tope."
+      "nota": "Cierra algunos días entre semana; el fin de semana está a tope.",
+      "foto": "St Nicholas Market Bristol"
     },
     {
       "titulo": "Cabot Tower y Brandon Hill",
@@ -66,7 +72,8 @@
       "duracion": "45 min",
       "coste": "gratis",
       "cuando": "mañana",
-      "nota": "La escalera es estrecha; no apta para carritos."
+      "nota": "La escalera es estrecha; no apta para carritos.",
+      "foto": "Cabot Tower Brandon Hill Bristol"
     }
   ],
   "plan": [

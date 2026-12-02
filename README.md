@@ -15,37 +15,38 @@ vuelo barato  →  qué hacer en el destino  →  página puente  →  Booking
    el gancho        la razón para guardarlo      enlace en bio      comisión
 ```
 
-El gancho ya no es el precio: es la intriga. El reel abre con fotos reales
-del destino y textos que no lo nombran; el nombre, el precio y el ahorro se
-revelan juntos en la última escena (y al final del pie). Las actividades son
-lo que hace que el post se guarde y se comparta. Booking es el destino de
-monetización previsto; la comisión y atribución concreta quedan pendientes de
-aprobación y validación de la cuenta.
+El reel son tarjetas de texto: el gancho abre, la oferta se enseña en la
+segunda escena y el cierre lleva a la bio. Las actividades son lo que hace
+que el post se guarde y se comparta; en la página puente llevan una foto
+pequeña del lugar de interés. Booking es el destino de monetización previsto;
+la comisión y atribución concreta quedan pendientes de aprobación y validación
+de la cuenta.
 
 Solo hay una plataforma de hotel activa. Menos botones, menos dudas, y toda la
 atribución en un único sitio.
 
-## Fotos reales del destino
+## Fotos del lugar de interés
 
-Cada kit descarga fotos usables sin problemas de licencia en `reel/fotos/` y
-deja los créditos en `CREDITOS_FOTOS.txt`:
+Cada actividad de la sección "qué hacer" de la página puente intenta llevar
+una foto pequeña del lugar, descargada en `landing/fotos/` con sus créditos
+en `landing/CREDITOS_FOTOS.txt` (también van impresos bajo la lista):
 
-- **Unsplash** (`UNSPLASH_ACCESS_KEY`, recomendada): calidad editorial, es de
-  donde sale el material de los reels de viajes. Uso libre, pero su API exige
-  crédito con enlace — `CREDITOS_FOTOS.txt` lo deja listo para pegar.
+- **Unsplash** (`UNSPLASH_ACCESS_KEY`, recomendada): calidad editorial.
+  Uso libre, pero su API exige crédito con enlace.
   Clave gratis creando una app en unsplash.com/developers.
 - **Pexels** (`PEXELS_API_KEY` en `.env` o `pexels_key` en `config.json`):
   uso libre, sin atribución obligatoria. Clave gratis en pexels.com/api.
 - **Wikimedia Commons** (sin clave, fallback): solo CC BY, CC BY-SA, CC0 y
-  dominio público — se descartan NC y ND. Crédito obligatorio en el pie o
-  primer comentario; más floja de calidad que las otras dos.
+  dominio público — se descartan NC y ND. Crédito obligatorio, ya incluido
+  en la página.
 
-El dossier de cada destino puede llevar `"fotos": [...]` con un término de
-búsqueda por escena (en inglés rinden mejor), para que la foto cuadre con el
-texto. Sin dossier se busca "ciudad país". Para revisar qué se descargaría
-sin generar el kit: `python -m viajes fotos --id BRS` o `--consulta "…"`.
-`--sin-fotos` en `kit`/`todo`/`publish`/`pagina`/`preparar` vuelve a las
-tarjetas de texto de antes.
+El dossier puede llevar `"foto"` por actividad con el término de búsqueda
+(en inglés rinde mejor); si no, se busca "título + ciudad". Es mejor
+esfuerzo: si una actividad no encuentra foto usable, sale sin imagen.
+Para revisar qué se descargaría sin generar el kit:
+`python -m viajes fotos --id BRS` o `--consulta "…"`.
+`--sin-fotos` en `kit`/`todo`/`publish`/`pagina`/`preparar` se salta la
+descarga de miniaturas.
 
 ## Arranque
 
@@ -84,9 +85,10 @@ python -m viajes preparar         # tarifas actuales, elige oferta, genera carpe
 ```
 
 La carpeta final de cada oferta queda en `out/YYYY-MM-DD/DESTINO-FECHA/` e incluye
-`reel.mp4` vertical, portada, pie/hashtags, post, actividades y landing. El sitio
-`docs/` mantiene URL de portada estable y páginas por oferta; el índice enseña solo
-los últimos 7 días y las páginas antiguas muestran caducidad.
+`reel.mp4` vertical, portada, pie/hashtags, post, actividades y landing. Se publica
+una oferta de lunes a viernes: el sitio `docs/` mantiene URL de portada estable y
+una página por oferta; el índice enseña solo los últimos 7 días y las páginas
+antiguas muestran caducidad.
 
 La automatización **no sube a Instagram ni hace `git push`**. Después de revisar
 el precio, actualiza el Pages así:
@@ -109,7 +111,7 @@ out/2026-12-01/BRS-2026-12-11/
 ├── story.jpg          1080x1920  story
 ├── telegram.jpg       1080x1920  imagen del canal
 ├── actividades.jpg    1080x1350  qué hacer en el destino
-├── landing/           página puente: index.html + feed.jpg
+├── landing/           página puente: index.html + feed.jpg + fotos/
 ├── reel/
 │   ├── 01_hook.jpg    gancho a pantalla completa
 │   ├── 02_oferta.jpg  la ficha con el precio
@@ -253,12 +255,13 @@ $env:VIAJES_DRY_RUN     = "0"
 ## Publicar solo
 
 ```powershell
-schtasks /Create /SC DAILY /ST 07:30 /TN "Escapas" ^
+schtasks /Create /SC WEEKLY /D MON,TUE,WED,THU,FRI /ST 07:30 /TN "Escapas" ^
   /TR "powershell -ExecutionPolicy Bypass -File %CD%\scripts\nightly.ps1" /F
 ```
 
-El script hace `scan` y `publish`. Con `dry_run` activo solo deja los ficheros:
-útil las primeras semanas para revisar antes de automatizar.
+El script hace `scan` y `publish`. Se publica una oferta de lunes a viernes; con
+`dry_run` activo solo deja los ficheros: útil las primeras semanas para revisar
+antes de automatizar.
 
 ## Decisiones y límites (leer antes de confiar)
 
