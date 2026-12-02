@@ -52,6 +52,7 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apag
  box-shadow:0 -4px 18px rgba(0,0,0,.45)}
 .pegado a{color:#0c161c;font-weight:800;text-decoration:underline;white-space:nowrap}
 .pegado[hidden]{display:none}
+.regreso{display:none;background:var(--acento);color:#0c161c;border-radius:14px;padding:16px 18px;font-size:16px;font-weight:700;line-height:1.45;margin:26px 0 4px}.regreso small{display:block;font-weight:500;font-size:13.5px;margin-top:5px;opacity:.75}.de-vuelta .regreso{display:block}.de-vuelta img.hero{display:none}.de-vuelta .desde,.de-vuelta h1,.de-vuelta .sub,.de-vuelta .precio{opacity:.55}.de-vuelta .paso-vuelo{opacity:.35}.de-vuelta .paso-vuelo .cta{padding:12px;font-size:14px;font-weight:600}.de-vuelta .paso-hotel .cta{box-shadow:0 0 0 2.5px rgba(255,255,255,.85),0 6px 22px rgba(255,205,92,.35)}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="cbfe44c9-efd6-499c-8f53-76c314d7ea6e"></script>
 </head>
@@ -63,15 +64,18 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apag
   <div class="precio"><b>60 €</b><span>ida y vuelta por persona</span></div>
 
   <h2>Resérvalo en dos pasos</h2>
-  <div class="paso">
+  <div class="paso paso-vuelo">
     <span class="num">PASO 1 · VUELO</span>
     <a class="cta principal" id="cta-vuelo" data-umami-event="vuelo"
        href="https://www.ryanair.com/es/es/trip/flights/select?adults=1&amp;teens=0&amp;children=0&amp;infants=0&amp;dateOut=2026-12-11&amp;dateIn=2026-12-14&amp;isConnectedFlight=false&amp;isReturn=true&amp;discount=0&amp;promoCode=&amp;originIata=MAD&amp;destinationIata=TRN" target="_blank" rel="nofollow sponsored noopener">
-      Ver el vuelo en Ryanair
+      Ver el vuelo en Ryanair · luego el hotel aquí
     </a>
     <p class="detalle" style="margin-top:12px">Elige el <strong>FR5897 (vie 11 dic, 18:20) de ida y el FR5898 (lun 14 dic, 09:45) de vuelta</strong>.</p>
   </div>
-  <div class="paso">
+  <div class="regreso">¿Ya tienes el vuelo? Solo te falta el hotel en Turín
+    <small>Para las mismas fechas, del paso 2 aquí abajo ↓</small>
+  </div>
+  <div class="paso paso-hotel">
     <span class="num">PASO 2 · HOTEL</span>
     <a class="cta principal" href="https://www.booking.com/searchresults.es.html?ss=Tur%C3%ADn&amp;checkin=2026-12-11&amp;checkout=2026-12-14&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=EUR&amp;aid=&amp;label=ig-mad-trn-1211" target="_blank" rel="nofollow sponsored noopener" data-umami-event="hotel">Reservar hotel en Booking</a>
   </div>
@@ -98,5 +102,6 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apag
   </div>
 </main>
 <div class="pegado" id="pegado" hidden><span>Vuelo abierto en otra pestaña ✓</span><a href="https://www.booking.com/searchresults.es.html?ss=Tur%C3%ADn&amp;checkin=2026-12-11&amp;checkout=2026-12-14&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=EUR&amp;aid=&amp;label=ig-mad-trn-1211" target="_blank" rel="nofollow sponsored noopener" data-umami-event="hotel-barra">Ahora el hotel · Booking →</a></div><script>document.getElementById("cta-vuelo").addEventListener("click",function(){document.getElementById("pegado").hidden=false;});</script>
+<script>document.getElementById("cta-vuelo").addEventListener("click",function(){try{sessionStorage.setItem("vuelo-visto","1")}catch(e){}});document.addEventListener("visibilitychange",function(){if(!document.hidden){try{if(sessionStorage.getItem("vuelo-visto")==="1")document.body.classList.add("de-vuelta")}catch(e){}}});</script>
 </body>
 </html>

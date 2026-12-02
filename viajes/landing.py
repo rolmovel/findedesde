@@ -66,6 +66,16 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apag
  font-weight:800;letter-spacing:1.1px;text-transform:uppercase;
  padding:7px 14px;border-radius:20px;margin:0 0 14px}
 .desde b{margin-left:2px}
+.regreso{display:none;background:var(--acento);color:#0c161c;border-radius:14px;
+ padding:16px 18px;font-size:16px;font-weight:700;line-height:1.45;margin:26px 0 4px}
+.regreso small{display:block;font-weight:500;font-size:13.5px;margin-top:5px;opacity:.75}
+.de-vuelta .regreso{display:block}
+.de-vuelta img.hero{display:none}
+.de-vuelta .desde,.de-vuelta h1,.de-vuelta .sub,.de-vuelta .precio{opacity:.55}
+.de-vuelta img.hero~.desde{margin-top:0}
+.de-vuelta .paso-vuelo{opacity:.35}
+.de-vuelta .paso-vuelo .cta{padding:12px;font-size:14px;font-weight:600}
+.de-vuelta .paso-hotel .cta{box-shadow:0 0 0 2.5px rgba(255,255,255,.85),0 6px 22px rgba(255,205,92,.35)}
 """
 
 PLANTILLA = """<!doctype html>
@@ -86,7 +96,7 @@ PLANTILLA = """<!doctype html>
   <div class="precio"><b>{precio} €</b><span>ida y vuelta por persona</span></div>
 
   <h2>Resérvalo en dos pasos</h2>
-  <div class="paso">
+  <div class="paso paso-vuelo">
     <span class="num">PASO 1 · VUELO {origen_iata} → {destino_iata}</span>
     <a class="cta principal" id="cta-vuelo" data-umami-event="vuelo"
        href="vuelo.html" target="_blank" rel="noopener">
@@ -94,7 +104,10 @@ PLANTILLA = """<!doctype html>
     </a>
     {nota_vuelos}
   </div>
-  <div class="paso">
+  <div class="regreso">¿Ya tienes el vuelo? Solo te falta el hotel en {destino}
+    <small>Para las mismas fechas, del paso 2 aquí abajo ↓</small>
+  </div>
+  <div class="paso paso-hotel">
     <span class="num">PASO 2 · HOTEL</span>
     {botones_hotel}
   </div>
@@ -114,6 +127,7 @@ PLANTILLA = """<!doctype html>
     Vuelo comprobado el {comprobado}. Los precios cambian, a veces en horas.
   </div>
 </main>
+{script_regreso}
 {barra_hotel}
 </body>
 </html>
@@ -207,6 +221,23 @@ def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing",
             f'.addEventListener("click",function(){{{accion}}});</script>'
         )
 
+    # Al volver a la pestaña tras abrir el vuelo, la página se transforma:
+    # el vuelo pasa a segundo plano y el hotel toma el protagonismo. Es el
+    # único momento de atención garantizada en móvil, donde una pestaña
+    # abierta en segundo plano es invisible.
+    script_regreso = ""
+    if lista:
+        script_regreso = (
+            "<script>"
+            'document.getElementById("cta-vuelo").addEventListener("click",function(){'
+            'try{sessionStorage.setItem("vuelo-visto","1")}catch(e){}});'
+            'document.addEventListener("visibilitychange",function(){'
+            "if(!document.hidden){"
+            'try{if(sessionStorage.getItem("vuelo-visto")==="1")'
+            'document.body.classList.add("de-vuelta")}catch(e){}}});'
+            "</script>"
+        )
+
     dossier = destinos.utilizable(o.destino_iata)
     bloque_actividades = ""
     if dossier:
@@ -266,8 +297,9 @@ def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing",
         precio=f"{o.total:.0f}",
         enlace_vuelo=html.escape(enlace_vuelo, quote=True),
         nota_vuelos=nota_vuelos,
-        texto_vuelo=("Ver el vuelo y comparar" if _es_afiliado
-                     else f"Ver el vuelo en {html.escape(o.aerolinea)}"),
+        script_regreso=script_regreso,
+        texto_vuelo=("Ver el vuelo y comparar · luego el hotel aquí" if _es_afiliado
+                     else f"Ver el vuelo en {html.escape(o.aerolinea)} · luego el hotel aquí"),
         botones_hotel="\n  ".join(botones),
         comprobado=html.escape(o.comprobado),
     )

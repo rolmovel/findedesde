@@ -57,6 +57,7 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apag
  font-weight:800;letter-spacing:1.1px;text-transform:uppercase;
  padding:7px 14px;border-radius:20px;margin:0 0 14px}
 .desde b{margin-left:2px}
+.regreso{display:none;background:var(--acento);color:#0c161c;border-radius:14px;padding:16px 18px;font-size:16px;font-weight:700;line-height:1.45;margin:26px 0 4px}.regreso small{display:block;font-weight:500;font-size:13.5px;margin-top:5px;opacity:.75}.de-vuelta .regreso{display:block}.de-vuelta img.hero{display:none}.de-vuelta .desde,.de-vuelta h1,.de-vuelta .sub,.de-vuelta .precio{opacity:.55}.de-vuelta .paso-vuelo{opacity:.35}.de-vuelta .paso-vuelo .cta{padding:12px;font-size:14px;font-weight:600}.de-vuelta .paso-hotel .cta{box-shadow:0 0 0 2.5px rgba(255,255,255,.85),0 6px 22px rgba(255,205,92,.35)}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="cbfe44c9-efd6-499c-8f53-76c314d7ea6e"></script>
 </head>
@@ -69,15 +70,18 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apag
   <div class="precio"><b>83 €</b><span>ida y vuelta por persona</span></div>
 
   <h2>Resérvalo en dos pasos</h2>
-  <div class="paso">
+  <div class="paso paso-vuelo">
     <span class="num">PASO 1 · VUELO GRX → LPA</span>
     <a class="cta principal" id="cta-vuelo" data-umami-event="vuelo"
        href="vuelo.html" target="_blank" rel="noopener">
-      Ver el vuelo en Vueling
+      Ver el vuelo en Vueling · luego el hotel aquí
     </a>
     <p class="detalle" style="margin-top:12px">Elige el <strong>VY3166 (vie 11 dic, 12:00) de ida y el VY3167 (lun 14 dic, 07:10) de vuelta</strong>.</p>
   </div>
-  <div class="paso">
+  <div class="regreso">¿Ya tienes el vuelo? Solo te falta el hotel en Gran Canaria
+    <small>Para las mismas fechas, del paso 2 aquí abajo ↓</small>
+  </div>
+  <div class="paso paso-hotel">
     <span class="num">PASO 2 · HOTEL</span>
     <a class="cta principal" href="https://www.booking.com/searchresults.es.html?ss=Gran+Canaria&amp;checkin=2026-12-11&amp;checkout=2026-12-14&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=EUR&amp;aid=&amp;label=ig-grx-lpa-1211" target="_blank" rel="nofollow sponsored noopener" data-umami-event="hotel">Reservar hotel en Booking</a>
   </div>
@@ -103,5 +107,6 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apag
   </div>
 </main>
 <div class="pegado" id="pegado" hidden><span>Vuelo abierto en otra pestaña ✓</span><a href="https://www.booking.com/searchresults.es.html?ss=Gran+Canaria&amp;checkin=2026-12-11&amp;checkout=2026-12-14&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=EUR&amp;aid=&amp;label=ig-grx-lpa-1211" target="_blank" rel="nofollow sponsored noopener" data-umami-event="hotel-barra">Ahora el hotel · Booking →</a></div><script>document.getElementById("cta-vuelo").addEventListener("click",function(){document.getElementById("pegado").hidden=false;});</script>
+<script>document.getElementById("cta-vuelo").addEventListener("click",function(){try{sessionStorage.setItem("vuelo-visto","1")}catch(e){}});document.addEventListener("visibilitychange",function(){if(!document.hidden){try{if(sessionStorage.getItem("vuelo-visto")==="1")document.body.classList.add("de-vuelta")}catch(e){}}});</script>
 </body>
 </html>
