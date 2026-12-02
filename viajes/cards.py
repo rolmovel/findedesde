@@ -146,7 +146,7 @@ def tarjeta(o: Oferta, cfg: Config, h: int = 1350) -> Image.Image:
     f_et = fuente(30 * fs, True)
     d.text((72, y), "VIAJE ESTRELLA", font=f_et, fill=ACENTO, anchor="la")
     f_sub = fuente(30 * fs)
-    d.text((W - 72, y + 4 * fs), f"desde {cfg.origen_nombre}", font=f_sub, fill=APAGADO, anchor="ra")
+    d.text((W - 72, y + 4 * fs), f"desde {o.origen_nombre}", font=f_sub, fill=APAGADO, anchor="ra")
 
     # Destino
     y = 150 * sy
@@ -192,7 +192,7 @@ def tarjeta(o: Oferta, cfg: Config, h: int = 1350) -> Image.Image:
     _centrado(d, y, detalle, f_det, TEXTO)
 
     y = 1062 * sy
-    noches = f"{o.noches} noches · vuelo directo"
+    noches = f"{o.noches} noches · vuelo directo · {o.aerolinea}"
     _centrado(d, y, noches, fuente(32 * fs), APAGADO)
 
     # Insignia de ahorro

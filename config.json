@@ -1,6 +1,12 @@
 {
   "origen": "MAD",
   "origen_nombre": "Madrid",
+  "origenes": "ES",
+  "aerolineas": [
+    "ryanair",
+    "vueling"
+  ],
+  "origenes_vueling": "ES",
   "semanas": 8,
   "presupuesto_max": 140.0,
   "noches_min": 2,
@@ -9,7 +15,7 @@
   "top": 5,
   "descuento_min": 0.2,
   "tipo_cambio_mad": 10.75,
-  "handle": "@findesdesdemadrid",
+  "handle": "@findesdesde",
   "cta": "Escríbeme DM y te paso el enlace",
   "telegram_token": "",
   "telegram_chat": "",
@@ -41,5 +47,6 @@
       "activo": false
     }
   },
-  "unsplash_key": ""
+  "unsplash_key": "",
+  "pagina_claim": "FINDESDESDE"
 }

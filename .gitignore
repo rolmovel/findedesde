@@ -13,3 +13,5 @@ data/destinos/BRS.json
 data/destinos/RAK.json
 *.mp4
 
+data/cache/
+data/aeropuertos_es.json

@@ -116,7 +116,8 @@ def pie(o: Oferta, cfg: Config, gancho_id: str | None = None) -> str:
     lineas = [g["texto"], ""]
 
     lineas.append(f"📍 {o.destino}, {o.pais}" if o.pais else f"📍 {o.destino}")
-    lineas.append(f"✈️ {o.origen} → {o.destino_iata} · ida y vuelta")
+    lineas.append(f"✈️ {o.origen_nombre} ({o.origen}) → {o.destino_iata} · "
+                  f"{o.aerolinea} · ida y vuelta")
     lineas.append(f"🗓️ {_fechas(o)} · {o.noches} noches")
     if not final_ahorro:
         lineas.append(f"💶 {_e(o.total)} por persona")
@@ -181,7 +182,8 @@ def dm(o: Oferta, cfg: Config) -> str:
     lineas = [
         f"¡Hola! Aquí tienes lo de {o.destino} 👇",
         "",
-        f"✈️ {o.origen} → {o.destino_iata}, ida y vuelta",
+        f"✈️ {o.origen_nombre} ({o.origen}) → {o.destino_iata}, "
+        f"{o.aerolinea}, ida y vuelta",
         f"📅 Salida {DIAS[a.weekday()]} {a.day} {MESES[a.month - 1]} a las {o.hora_ida}",
         f"    Vuelta {DIAS[b.weekday()]} {b.day} {MESES[b.month - 1]} a las {o.hora_vuelta}",
         f"🌙 {o.noches} noches",
@@ -229,7 +231,7 @@ def telegram(o: Oferta, cfg: Config) -> str:
     """Versión corta para el canal (límite de pie de foto: 1024)."""
     partes = [
         f"<b>{o.destino}</b> · {o.noches} noches",
-        f"✈️ {o.origen} → {o.destino_iata}",
+        f"✈️ Sale de <b>{o.origen_nombre} ({o.origen})</b> · {o.aerolinea}",
         f"🗓️ {_fechas(o)}",
         f"💶 <b>{_imp(o.total)} €</b> ida y vuelta",
     ]
@@ -255,6 +257,7 @@ def ficha(o: Oferta, cfg: Config) -> str:
     lineas = [
         f"FICHA · {o.destino} ({o.destino_iata})",
         "-" * 46,
+        f"Ruta   : {o.origen_nombre} ({o.origen}) → {o.destino_iata} · {o.aerolinea}",
         f"Ida    : {o.fecha_ida} {o.hora_ida}  {o.vuelo_ida}  {o.precio_ida:.2f} €",
         f"Vuelta : {o.fecha_vuelta} {o.hora_vuelta}  {o.vuelo_vuelta}  {o.precio_vuelta:.2f} €",
         f"Total  : {o.total:.2f} € por persona · {o.noches} noches",

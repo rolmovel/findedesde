@@ -39,24 +39,43 @@ def oferta_demo(cfg: Config) -> Oferta:
 # --------------------------------------------------------------------------- #
 # Presentación
 # --------------------------------------------------------------------------- #
+def _coincide(o: Oferta, patron: str) -> bool:
+    """Acepta id completa (MAD-BRS-2026-12-11), ruta (MAD-BRS) o destino (BRS)."""
+    p = patron.strip().upper()
+    return p in (o.id.upper(), f"{o.origen}-{o.destino_iata}", o.destino_iata)
+
+
 def tabla(ofertas: list[Oferta]) -> str:
     if not ofertas:
         return "Sin ofertas que cumplan los filtros."
-    cab = f"{'DESTINO':<16}{'FECHAS':<24}{'NOC':>4}{'TOTAL':>9}{'BASE':>8}{'DTO':>7}{'SCORE':>7}"
+    cab = (f"{'RUTA':<10}{'DESTINO':<16}{'FECHAS':<24}{'NOC':>4}"
+           f"{'TOTAL':>9}{'BASE':>8}{'DTO':>7}{'SCORE':>7}  AEROLÍNEA")
     lineas = [cab, "-" * len(cab)]
     for o in ofertas:
+        ruta = f"{o.origen}-{o.destino_iata}"
         fechas = f"{o.fecha_ida[5:]} → {o.fecha_vuelta[5:]}"
         base = f"{o.base_mediana:.0f}" if o.base_mediana else "—"
         dto = f"{round(o.descuento * 100)}%" if o.descuento else "—"
         nombre = f"{o.destino} ({o.destino_iata})"
-        lineas.append(f"{nombre[:15]:<16}{fechas:<24}{o.noches:>4}"
-                      f"{o.total:>8.0f}€{base:>8}{dto:>7}{o.score:>7.0f}")
+        lineas.append(f"{ruta[:9]:<10}{nombre[:15]:<16}{fechas:<24}{o.noches:>4}"
+                      f"{o.total:>8.0f}€{base:>8}{dto:>7}{o.score:>7.0f}  {o.aerolinea}")
     return "\n".join(lineas)
 
 
 # --------------------------------------------------------------------------- #
 # Comandos
 # --------------------------------------------------------------------------- #
+def _portada(cfg: Config) -> tuple[str, str]:
+    """(claim, titulo) de la portada del sitio según los orígenes configurados."""
+    claim = cfg.pagina_claim or (
+        f"ESCAPADAS DESDE {cfg.origen_nombre.upper()}"
+        if not getattr(cfg, "origenes", "")
+        else "ESCAPADAS DESDE TODA ESPAÑA"
+    )
+    titulo = cfg.pagina_titulo or "Vuelos baratos + planes para el finde"
+    return claim, titulo
+
+
 def cmd_scan(cfg: Config, args) -> int:
     ofertas = escanear(cfg)
     if args.limite:
@@ -88,7 +107,7 @@ def cmd_kit(cfg: Config, args) -> int:
     if not ofertas:
         return 1
     if getattr(args, "id", None):
-        ofertas = [o for o in ofertas if o.id == args.id or o.destino_iata == args.id]
+        ofertas = [o for o in ofertas if _coincide(o, args.id)]
         if not ofertas:
             print(f"No encuentro la oferta {args.id}")
             return 1
@@ -147,7 +166,7 @@ def cmd_pagina(cfg: Config, args) -> int:
     if not ofertas:
         return 1
     if getattr(args, "id", None):
-        ofertas = [o for o in ofertas if o.id == args.id or o.destino_iata == args.id]
+        ofertas = [o for o in ofertas if _coincide(o, args.id)]
         if not ofertas:
             print(f"No encuentro la oferta {args.id}")
             return 1
@@ -162,9 +181,11 @@ def cmd_pagina(cfg: Config, args) -> int:
     raiz = Path(cfg.pagina_salida)
     if not raiz.is_absolute():
         raiz = RAIZ / raiz
+    claim, titulo = _portada(cfg)
     sitio = landing.montar_sitio(
         generadas, raiz,
         retencion_dias=cfg.retencion_ofertas_dias,
+        claim=claim, titulo=titulo,
     )
 
     print(f"\nSitio montado en {sitio}")
@@ -181,7 +202,7 @@ def cmd_preparar(cfg: Config, args) -> int:
         print("MODO DEMO: los precios/fechas son ficticios de prueba; no publiques ni reserves.")
         ofertas = [oferta_demo(cfg)]
     else:
-        print("Buscando tarifas actuales de viernes a lunes desde Madrid…")
+        print("Buscando tarifas actuales de viernes a lunes…")
         ofertas = escanear(cfg)
         if ofertas:
             guardar_json(OUT / "ofertas.json", [o.a_dict() for o in ofertas])
@@ -195,22 +216,22 @@ def cmd_preparar(cfg: Config, args) -> int:
     if args.demo:
         seleccion = ofertas[0]
     elif getattr(args, "id", None):
-        seleccion = next((o for o in ofertas if o.destino_iata == args.id.upper()), None)
+        seleccion = next((o for o in ofertas if _coincide(o, args.id)), None)
         if seleccion is None:
-            print(f"El destino {args.id.upper()} no está entre las ofertas de hoy.")
+            print(f"{args.id.upper()} no está entre las ofertas de hoy.")
             return 1
     else:
         seleccion = None
         while seleccion is None:
             try:
-                respuesta = input("\nElige destino IATA para preparar (o Q para salir): ").strip().upper()
+                respuesta = input("\nElige ruta o destino (MAD-BRS o BRS; Q para salir): ").strip().upper()
             except EOFError:
-                print("\nNo hay consola interactiva. Vuelve a ejecutar con --id BRS (o el IATA elegido).")
+                print("\nNo hay consola interactiva. Vuelve a ejecutar con --id BRS o --id MAD-BRS.")
                 return 2
             if respuesta in {"Q", "SALIR"}:
                 print("Cancelado; no se ha creado la carpeta diaria.")
                 return 0
-            seleccion = next((o for o in ofertas if o.destino_iata == respuesta), None)
+            seleccion = next((o for o in ofertas if _coincide(o, respuesta)), None)
             if seleccion is None:
                 print("Código no encontrado en la lista, prueba otra vez.")
 
@@ -231,16 +252,19 @@ def cmd_preparar(cfg: Config, args) -> int:
     demo_dir = OUT / "prueba_demo" / datetime.now().strftime("%Y-%m-%d")
     demo_dir.mkdir(parents=True, exist_ok=True)
     # La salida demo no contamina el sitio real: genera un preview aislado.
+    claim, titulo = _portada(cfg)
     if args.demo:
         sitio = landing.montar_sitio(
             [kit_dir / "landing"], demo_dir / "site_preview",
             retencion_dias=cfg.retencion_ofertas_dias,
+            claim=claim, titulo=titulo,
         )
         destino = demo_dir / "publicacion_hoy"
     else:
         sitio = landing.montar_sitio(
             [kit_dir / "landing"], RAIZ / cfg.pagina_salida,
             retencion_dias=cfg.retencion_ofertas_dias,
+            claim=claim, titulo=titulo,
         )
         destino = OUT / "publicacion_hoy"
     destino.mkdir(parents=True, exist_ok=True)
@@ -389,7 +413,7 @@ def main(argv: list[str] | None = None) -> int:
     k = sub.add_parser("kit", help="genera el kit de publicación (Telegram + Instagram)")
     k.add_argument("--demo", action="store_true", help="usa la oferta de ejemplo")
     k.add_argument("--archivo", help="json de ofertas alternativo")
-    k.add_argument("--id", help="destino o id concreto (p. ej. RAK)")
+    k.add_argument("--id", help="destino, ruta o id (p. ej. RAK, MAD-RAK o MAD-RAK-2026-12-11)")
     k.add_argument("--cantidad", type=int, default=1)
     k.add_argument("--gancho", help="id del gancho a usar")
     k.add_argument("--sin-fotos", action="store_true",
@@ -422,7 +446,7 @@ def main(argv: list[str] | None = None) -> int:
 
     prep = sub.add_parser("preparar", help="escanea y prepara oferta, reel y Pages")
     prep.add_argument("--demo", action="store_true", help="genera datos ficticios locales, no publicables")
-    prep.add_argument("--id", help="IATA elegido, p. ej. BRS")
+    prep.add_argument("--id", help="destino o ruta elegida, p. ej. BRS o MAD-BRS")
     prep.add_argument("--limite", type=int, default=8)
     prep.add_argument("--sin-fotos", action="store_true")
     prep.set_defaults(fn=cmd_preparar)

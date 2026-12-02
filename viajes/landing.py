@@ -61,6 +61,11 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apag
  box-shadow:0 -4px 18px rgba(0,0,0,.45)}
 .pegado a{color:#0c161c;font-weight:800;text-decoration:underline;white-space:nowrap}
 .pegado[hidden]{display:none}
+.desde{display:inline-block;background:rgba(255,205,92,.14);
+ border:1px solid rgba(255,205,92,.55);color:var(--acento);font-size:13px;
+ font-weight:800;letter-spacing:1.1px;text-transform:uppercase;
+ padding:7px 14px;border-radius:20px;margin:0 0 14px}
+.desde b{margin-left:2px}
 """
 
 PLANTILLA = """<!doctype html>
@@ -68,20 +73,21 @@ PLANTILLA = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{destino} · {precio} € ida y vuelta</title>
-<meta name="description" content="{destino}, {noches} noches desde {precio} €. Vuelo y hotel para las mismas fechas.">
+<title>{destino} desde {origen} · {precio} € ida y vuelta</title>
+<meta name="description" content="{destino}, {noches} noches saliendo de {origen} ({origen_iata}) desde {precio} €. Vuelo y hotel para las mismas fechas.">
 <style>{estilo}</style>
 </head>
 <body>
 <main>
-  <img class="hero" src="feed.jpg" alt="{destino}, {noches} noches desde {precio} €">
+  <img class="hero" src="feed.jpg" alt="{destino}, {noches} noches desde {precio} € saliendo de {origen}">
+  <div class="desde">✈ Sale de <b>{origen} · {origen_iata}</b></div>
   <h1>{destino}</h1>
-  <p class="sub">{fechas} · {noches} noches · desde {origen}</p>
+  <p class="sub">{fechas} · {noches} noches · {aerolinea}</p>
   <div class="precio"><b>{precio} €</b><span>ida y vuelta por persona</span></div>
 
   <h2>Resérvalo en dos pasos</h2>
   <div class="paso">
-    <span class="num">PASO 1 · VUELO</span>
+    <span class="num">PASO 1 · VUELO {origen_iata} → {destino_iata}</span>
     <a class="cta principal" id="cta-vuelo" data-umami-event="vuelo"
        href="{enlace_vuelo}" target="_blank" rel="nofollow sponsored noopener">
       {texto_vuelo}
@@ -102,7 +108,7 @@ PLANTILLA = """<!doctype html>
   </p>
 
   <div class="aviso">
-    {aviso_afiliado}
+    Enlaces de afiliado: si reservas a través de ellos puedo recibir una comisión, sin coste extra para ti.
     <br><br>
     Vuelo comprobado el {comprobado}. Los precios cambian, a veces en horas.
   </div>
@@ -220,21 +226,16 @@ def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing",
         barra_hotel=barra_hotel,
         destino=html.escape(o.destino),
         origen=html.escape(o.origen_nombre),
+        origen_iata=html.escape(o.origen),
+        destino_iata=html.escape(o.destino_iata),
+        aerolinea=html.escape(o.aerolinea),
         fechas=html.escape(_fechas(o)),
         noches=o.noches,
         precio=f"{o.total:.0f}",
         enlace_vuelo=html.escape(enlace_vuelo, quote=True),
         texto_vuelo=("Ver el vuelo y comparar" if _es_afiliado
-                     else "Ver el vuelo en Ryanair"),
+                     else f"Ver el vuelo en {html.escape(o.aerolinea)}"),
         botones_hotel="\n  ".join(botones),
-        aviso_afiliado=(
-            "Enlaces de afiliado: si reservas a través de ellos puedo recibir una "
-            "comisión, sin coste extra para ti."
-            if any(e.get("configurado") for e in lista)
-            else f"AVISO DE PRUEBA: enlace de {' y '.join(e['nombre'] for e in lista) or 'hotel'} "
-                 "sin identificador de afiliado. "
-                 "No se recibirá comisión hasta configurar y validar el enlace real."
-        ),
         comprobado=html.escape(o.comprobado),
     )
     ruta = destino_dir / "index.html"
@@ -255,24 +256,33 @@ def _fecha_oferta(carpeta: Path) -> date | None:
         return None
 
 
-def _index_html(carpeta: Path, semana: list[dict]) -> str:
+def _index_html(carpeta: Path, semana: list[dict],
+                claim: str = "ESCAPADAS DESDE TODA ESPAÑA",
+                titulo: str = "Vuelos baratos + planes para el finde") -> str:
     """Portada: un hueco por día laborable de la semana.
 
     Los días con oferta generada la muestran activa; los demás quedan
-    con un interrogante hasta que se publique la suya.
+    con un interrogante hasta que se publique la suya. Cada tarjeta
+    marca el aeropuerto de salida: es lo primero que mira el usuario.
     """
     lista = []
     for item in semana:
         dia = item["dia"]
         oferta = item.get("oferta")
         if oferta:
+            salida = oferta.get("origen_nombre") or oferta.get("origen") or ""
+            ruta = (f'{oferta["origen"]} → {oferta["destino_iata"]}'
+                    if oferta.get("origen") and oferta.get("destino_iata") else "")
+            aerolinea = f' · {oferta["aerolinea"]}' if oferta.get("aerolinea") else ""
             lista.append(
                 f'<a class="item" href="ofertas/{html.escape(oferta["id"], quote=True)}/">'
                 f'<img src="ofertas/{html.escape(oferta["id"], quote=True)}/feed.jpg" '
                 f'alt="{html.escape(oferta["destino"])}">'
-                f'<div><b>{html.escape(oferta["destino"])}</b>'
-                f'<span>{html.escape(oferta["fechas"])} · desde {oferta["precio"]:.0f} € ida y vuelta</span>'
-                f'<small>{dia} · {html.escape(oferta["estado"])}</small></div></a>'
+                f'<div><span class="salida">SALE DE {html.escape(salida).upper()}</span>'
+                f'<b>{html.escape(oferta["destino"])}'
+                f' <em class="iata">{html.escape(ruta)}</em></b>'
+                f'<span>{html.escape(oferta["fechas"])} · desde {oferta["precio"]:.0f} € ida y vuelta{aerolinea}</span>'
+                f'<small>{dia}{(" · " + html.escape(oferta["estado"])) if oferta["estado"] else ""}</small></div></a>'
             )
         else:
             lista.append(
@@ -283,18 +293,20 @@ def _index_html(carpeta: Path, semana: list[dict]) -> str:
     cuerpo = "".join(lista)
     return f'''<!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Escapadas desde Madrid · ofertas de la semana</title>
-<meta name="description" content="Vuelos baratos desde Madrid y actividades para escapadas de fin de semana. Una oferta nueva de lunes a viernes.">
+<title>{html.escape(claim.title())} · ofertas de la semana</title>
+<meta name="description" content="Vuelos baratos desde aeropuertos de España y actividades para escapadas de fin de semana. Una oferta nueva de lunes a viernes.">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="cbfe44c9-efd6-499c-8f53-76c314d7ea6e"></script>
 <style>
 :root{{--bg:#0a131a;--bg2:#112c36;--gold:#ffcd5c;--fg:#f6f8fa;--muted:#92a3af}}
 *{{box-sizing:border-box}}body{{margin:0;padding:24px 16px 48px;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}}
-main{{max-width:760px;margin:auto}}header{{padding:14px 0 24px}}header small{{color:var(--gold);font-weight:700;letter-spacing:1px}}h1{{font-size:clamp(28px,6vw,46px);margin:8px 0}}header p{{color:var(--muted)}}.item{{display:flex;gap:16px;padding:12px;margin:12px 0;border-radius:16px;background:rgba(255,255,255,.06);color:inherit;text-decoration:none;align-items:center}}a.item:hover{{outline:1px solid var(--gold)}}.item img{{width:110px;height:110px;object-fit:cover;border-radius:12px}}.item b{{display:block;font-size:21px}}.item span,.item small{{display:block;color:var(--muted);margin-top:5px}}.item small{{color:var(--gold)}}.pendiente{{opacity:.55}}.interrogante{{width:110px;height:110px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:800;color:var(--gold);background:rgba(255,255,255,.05);border:1.5px dashed rgba(255,255,255,.18)}}.legal{{color:var(--muted);line-height:1.6;font-size:12px;margin-top:30px}}
-</style></head><body><main><header><small>ESCAPADAS DESDE MADRID</small><h1>Vuelos baratos + planes para el finde</h1><p>Una oferta nueva de lunes a viernes. Los precios pueden cambiar: compruébalos al abrir el enlace.</p></header><section>{cuerpo}</section><p class="legal">Los vuelos y alojamientos se reservan por separado. Los enlaces de hotel pueden ser de afiliado; si reservas, podemos recibir una comisión sin coste extra para ti.</p></main></body></html>'''
+main{{max-width:760px;margin:auto}}header{{padding:14px 0 24px}}header small{{color:var(--gold);font-weight:700;letter-spacing:1px}}h1{{font-size:clamp(28px,6vw,46px);margin:8px 0}}header p{{color:var(--muted)}}.item{{display:flex;gap:16px;padding:12px;margin:12px 0;border-radius:16px;background:rgba(255,255,255,.06);color:inherit;text-decoration:none;align-items:center}}a.item:hover{{outline:1px solid var(--gold)}}.item img{{width:110px;height:110px;object-fit:cover;border-radius:12px}}.item b{{display:block;font-size:21px;margin-top:2px}}.item .iata{{font-style:normal;color:var(--muted);font-size:14px;font-weight:400}}.item span,.item small{{display:block;color:var(--muted);margin-top:5px}}.item small{{color:var(--gold)}}.salida{{display:inline-block;color:var(--gold);font-size:11.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;background:rgba(255,205,92,.12);border:1px solid rgba(255,205,92,.4);padding:3px 10px;border-radius:12px}}.pendiente{{opacity:.55}}.interrogante{{width:110px;height:110px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:800;color:var(--gold);background:rgba(255,255,255,.05);border:1.5px dashed rgba(255,255,255,.18)}}.legal{{color:var(--muted);line-height:1.6;font-size:12px;margin-top:30px}}
+</style></head><body><main><header><small>{html.escape(claim)}</small><h1>{html.escape(titulo)}</h1><p>Una oferta nueva de lunes a viernes. Los precios pueden cambiar: compruébalos al abrir el enlace.</p></header><section>{cuerpo}</section><p class="legal">Los vuelos y alojamientos se reservan por separado. Los enlaces de hotel pueden ser de afiliado; si reservas, podemos recibir una comisión sin coste extra para ti.</p></main></body></html>'''
 
 
 def montar_sitio(landings: list[Path], raiz: Path, retencion_dias: int = 7,
-                 hoy: date | None = None) -> Path:
+                 hoy: date | None = None,
+                 claim: str = "ESCAPADAS DESDE TODA ESPAÑA",
+                 titulo: str = "Vuelos baratos + planes para el finde") -> Path:
     """Monta Pages: landing estable, archivo por oferta y tablero de la semana.
 
     La portada muestra un hueco por día laborable (lunes a viernes): activo
@@ -385,12 +397,17 @@ def montar_sitio(landings: list[Path], raiz: Path, retencion_dias: int = 7,
                 slot["oferta"] = {
                     "id": carpeta.name,
                     "destino": destino,
+                    "destino_iata": meta.get("destino_iata", ""),
+                    "origen": meta.get("origen", ""),
+                    "origen_nombre": meta.get("origen_nombre", ""),
+                    "aerolinea": meta.get("aerolinea", ""),
                     "precio": float(meta.get("total", 0)),
                     "fechas": f"{meta.get('fecha_ida', '')} → {meta.get('fecha_vuelta', '')}",
-                    "estado": "Oferta reciente" if vigente else "Oferta caducada",
+                    "estado": "" if vigente else "Oferta caducada",
                 }
                 break
 
     # La portada es índice fijo: no cambia su URL con cada oferta nueva.
-    (raiz / "index.html").write_text(_index_html(raiz, semana), encoding="utf-8")
+    (raiz / "index.html").write_text(
+        _index_html(raiz, semana, claim=claim, titulo=titulo), encoding="utf-8")
     return raiz

@@ -7,8 +7,6 @@ from __future__ import annotations
 import json
 import statistics
 import time
-import urllib.error
-import urllib.parse
 import urllib.request
 from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, timedelta
@@ -52,6 +50,9 @@ def fecha_corta(d: date) -> str:
 class Config:
     origen: str = "MAD"
     origen_nombre: str = "Madrid"
+    origenes: object = ""       # "", "ES" o ["MAD", "BCN", ...]
+    aerolineas: list = field(default_factory=list)
+    origenes_vueling: object = ""   # subconjunto opcional para Vueling
     semanas: int = 8
     presupuesto_max: float = 140.0
     noches_min: int = 2
@@ -60,7 +61,7 @@ class Config:
     top: int = 5
     descuento_min: float = 0.20
     tipo_cambio_mad: float = 10.75
-    handle: str = "@findesdesdemadrid"
+    handle: str = "@findesdesde"
     cta: str = "Escríbeme DM y te paso el enlace"
     telegram_token: str = ""
     telegram_chat: str = ""
@@ -68,6 +69,8 @@ class Config:
     afiliados: dict = field(default_factory=dict)
     subid_prefijo: str = ""
     pagina_salida: str = "docs"
+    pagina_claim: str = ""          # titular pequeño de la portada (opcional)
+    pagina_titulo: str = ""         # h1 de la portada (opcional)
     retencion_ofertas_dias: int = 7
     prueba: bool = False
     redirige_hotel: bool = False
@@ -96,6 +99,9 @@ class Config:
         ):
             if os.environ.get(env):
                 setattr(cfg, clave, os.environ[env])
+        if os.environ.get("VIAJES_ORIGEN"):
+            # Un único origen por entorno acota aunque config diga "ES"
+            cfg.origenes = ""
         if os.environ.get("VIAJES_DRY_RUN", "").lower() in ("0", "false", "no"):
             cfg.dry_run = False
         return cfg
@@ -155,56 +161,15 @@ def tipo_cambio_mad(cfg: Config) -> float:
 
 
 # --------------------------------------------------------------------------- #
-# Ryanair
+# Tarifas: la implementación por aerolínea vive en viajes/aerolineas.py
+# (se importa dentro de escanear para no crear un ciclo de módulos).
 # --------------------------------------------------------------------------- #
-def tarifas_salida(origen: str, dia: date, mercado: str = "es-es") -> list[dict]:
-    """Tarifa más barata por destino para un día concreto."""
-    params = {
-        "departureAirportIataCode": origen,
-        "outboundDepartureDateFrom": dia.isoformat(),
-        "outboundDepartureDateTo": dia.isoformat(),
-        "market": mercado,
-        "adultPaxCount": 1,
-        "searchMode": "ALL",
-    }
-    url = f"{RYANAIR_FARES}?{urllib.parse.urlencode(params)}"
-    datos = _get_json(url)
-    salida = []
-    for fila in datos.get("fares") or []:
-        o = fila.get("outbound") or {}
-        a = o.get("arrivalAirport") or {}
-        p = (fila.get("summary") or {}).get("price") or o.get("price") or {}
-        if not a.get("iataCode") or p.get("value") is None:
-            continue
-        salida.append({
-            "destino_iata": a["iataCode"],
-            "destino": a.get("name") or a["iataCode"],
-            "pais": a.get("countryName") or "",
-            "fecha": (o.get("departureDate") or "")[:10],
-            "hora": (o.get("departureDate") or "")[11:16],
-            "vuelo": o.get("flightNumber") or "",
-            "precio": float(p["value"]),
-            "moneda": p.get("currencyCode") or "EUR",
-        })
-    return salida
-
-
 def a_euros(precio: float, moneda: str, cfg: Config) -> float:
     if moneda == "EUR":
         return precio
     if moneda == "MAD":
         return precio / tipo_cambio_mad(cfg)
     return precio
-
-
-def enlace(origen: str, destino: str, ida: date, vuelta: date, adultos: int = 1) -> str:
-    q = urllib.parse.urlencode({
-        "adults": adultos, "teens": 0, "children": 0, "infants": 0,
-        "dateOut": ida.isoformat(), "dateIn": vuelta.isoformat(),
-        "isConnectedFlight": "false", "isReturn": "true", "discount": 0,
-        "promoCode": "", "originIata": origen, "destinationIata": destino,
-    })
-    return f"https://www.ryanair.com/es/es/trip/flights/select?{q}"
 
 
 # --------------------------------------------------------------------------- #
@@ -255,10 +220,11 @@ class Oferta:
     nota_puente: str = ""
     enlace: str = ""
     comprobado: str = ""
+    aerolinea: str = "Ryanair"
 
     @property
     def id(self) -> str:
-        return f"{self.destino_iata}-{self.fecha_ida}"
+        return f"{self.origen}-{self.destino_iata}-{self.fecha_ida}"
 
     def moneda(self, valor: float) -> str:
         return f"{valor:,.0f} €".replace(",", ".")
@@ -316,97 +282,111 @@ def puntuar(o: Oferta, cfg: Config) -> float:
 # Escaneo
 # --------------------------------------------------------------------------- #
 def escanear(cfg: Config, verbose: bool = True) -> list[Oferta]:
+    from . import aerolineas
+
     hoy = date.today()
     viernes = proximos_viernes(hoy, cfg.semanas)
     log = print if verbose else (lambda *a, **k: None)
 
-    log(f"Origen {cfg.origen} · {len(viernes)} findes · hoy {hoy}")
+    provs = aerolineas.proveedores(cfg, log)
+    origenes = aerolineas.origenes_escaneo(cfg, provs, log)
+    log(f"{len(origenes)} origenes · {[p.nombre for p in provs]} · "
+        f"{len(viernes)} findes · hoy {hoy}")
 
-    # 1) Salidas de todos los viernes
-    observaciones: dict[str, list[float]] = {}
-    idas: list[dict] = []
-    for v in viernes:
-        try:
-            filas = tarifas_salida(cfg.origen, v)
-        except Exception as e:  # noqa: BLE001
-            log(f"  aviso: {v} -> {e}")
-            continue
-        log(f"  {fecha_corta(v)}: {len(filas)} destinos")
-        for f in filas:
-            f["precio_eur"] = a_euros(f["precio"], f["moneda"], cfg)
-            f["viernes"] = v
-            idas.append(f)
-            observaciones.setdefault(f["destino_iata"], []).append(f["precio_eur"])
-        time.sleep(0.35)
-
-    if not idas:
-        return []
-
-    # 2) Línea base por ruta (mediana de lo visto en el horizonte)
-    def base(dest: str) -> float | None:
-        vals = observaciones.get(dest, [])
-        return statistics.median(vals) if len(vals) >= 3 else None
-
-    # 3) Candidatos: lo más barato respecto a su propia línea base
-    candidatos = []
-    for f in idas:
-        b = base(f["destino_iata"])
-        ratio = (f["precio_eur"] / b) if b else 1.0
-        if f["precio_eur"] > cfg.presupuesto_max * 0.6:
-            continue
-        candidatos.append((ratio, f))
-    candidatos.sort(key=lambda x: (x[0], x[1]["precio_eur"]))
-    candidatos = candidatos[: cfg.max_candidatos]
-
-    # 4) Vuelta: domingo y lunes; se queda la mejor
     ofertas: list[Oferta] = []
-    for _, f in candidatos:
-        v = f["viernes"]
-        opciones = [(v + timedelta(days=2), 2), (v + timedelta(days=3), 3)]
-        for fecha_vuelta, noches in opciones:
-            if noches < cfg.noches_min:
-                continue
-            try:
-                vueltas = tarifas_salida(f["destino_iata"], fecha_vuelta)
-            except Exception:  # noqa: BLE001
-                continue
-            time.sleep(0.3)
-            propias = [x for x in vueltas if x["destino_iata"] == cfg.origen]
-            if not propias:
-                continue
-            r = min(propias, key=lambda x: x["precio"])
-            total = round(f["precio_eur"] + a_euros(r["precio"], r["moneda"], cfg), 2)
-            if total > cfg.presupuesto_max:
-                continue
-            b = base(f["destino_iata"])
-            desc = round(1 - total / (b * 1.9), 3) if b else 0.0
-            of = Oferta(
-                origen=cfg.origen,
-                origen_nombre=cfg.origen_nombre,
-                destino_iata=f["destino_iata"],
-                destino=f["destino"],
-                pais=f["pais"],
-                fecha_ida=v.isoformat(),
-                hora_ida=f["hora"],
-                vuelo_ida=f["vuelo"],
-                precio_ida=round(f["precio_eur"], 2),
-                fecha_vuelta=fecha_vuelta.isoformat(),
-                hora_vuelta=r["hora"],
-                vuelo_vuelta=r["vuelo"],
-                precio_vuelta=round(a_euros(r["precio"], r["moneda"], cfg), 2),
-                noches=noches,
-                total=total,
-                base_mediana=round(b * 1.9, 0) if b else None,
-                descuento=desc,
-                enlace=enlace(cfg.origen, f["destino_iata"], v, fecha_vuelta),
-                comprobado=datetime.now().strftime("%d/%m/%Y %H:%M"),
-            )
-            pu, nota = puente(v)
-            of.es_puente, of.nota_puente = pu, nota
-            of.score = puntuar(of, cfg)
-            ofertas.append(of)
+    for iata, nombre in origenes.items():
+        ofertas += _escanear_origen(cfg, iata, nombre, viernes, provs, aerolineas, log)
+    return sorted(ofertas, key=lambda x: -x.score)
 
-    # 5) Deduplicar por destino (nos quedamos con la mejor) y ordenar
+
+def _escanear_origen(cfg: Config, origen: str, origen_nombre: str,
+                     viernes: list[date], provs: list, aerolineas, log) -> list[Oferta]:
+    """Toda la lógica de oferta para un único aeropuerto de salida."""
+    ofertas: list[Oferta] = []
+
+    for prov in provs:
+        if origen not in aerolineas.origenes_para(cfg, prov, {origen: origen_nombre}):
+            continue
+        # 1) Salidas de todos los viernes
+        try:
+            idas, bases_prov = prov.tarifas(origen, viernes, cfg, log)
+        except aerolineas.AerolineaError as e:
+            log(f"  {origen} · {prov.nombre}: {e}")
+            continue
+        except Exception as e:  # noqa: BLE001
+            log(f"  {origen} · {prov.nombre}: {e}")
+            continue
+        if not idas:
+            continue
+        observaciones: dict[str, list[float]] = {}
+        for f in idas:
+            f["precio_eur"] = a_euros(f["precio"], f["moneda"], cfg)
+            observaciones.setdefault(f["destino_iata"], []).append(f["precio_eur"])
+
+        # 2) Línea base por ruta: mediana de lo visto en el horizonte, con
+        #    la mediana real del calendario como apoyo si faltan muestras.
+        def base(dest: str) -> float | None:
+            vals = observaciones.get(dest, [])
+            if len(vals) >= 3:
+                return statistics.median(vals)
+            return bases_prov.get(dest)
+
+        # 3) Candidatos: lo más barato respecto a su propia línea base
+        candidatos = []
+        for f in idas:
+            b = base(f["destino_iata"])
+            ratio = (f["precio_eur"] / b) if b else 1.0
+            if f["precio_eur"] > cfg.presupuesto_max * 0.6:
+                continue
+            candidatos.append((ratio, f))
+        candidatos.sort(key=lambda x: (x[0], x[1]["precio_eur"]))
+        candidatos = candidatos[: cfg.max_candidatos]
+
+        # 4) Vuelta: domingo y lunes; se queda la mejor
+        for _, f in candidatos:
+            v = date.fromisoformat(f["fecha"])
+            opciones = [(v + timedelta(days=2), 2), (v + timedelta(days=3), 3)]
+            for fecha_vuelta, noches in opciones:
+                if noches < cfg.noches_min:
+                    continue
+                r = prov.tarifa_vuelta(f["destino_iata"], origen, fecha_vuelta, cfg)
+                if not r:
+                    continue
+                total = round(f["precio_eur"] + a_euros(r["precio"], r["moneda"], cfg), 2)
+                if total > cfg.presupuesto_max:
+                    continue
+                b = base(f["destino_iata"])
+                desc = round(1 - total / (b * 1.9), 3) if b else 0.0
+                of = Oferta(
+                    origen=origen,
+                    origen_nombre=origen_nombre,
+                    destino_iata=f["destino_iata"],
+                    destino=f["destino"],
+                    pais=f["pais"],
+                    fecha_ida=v.isoformat(),
+                    hora_ida=f["hora"],
+                    vuelo_ida=f["vuelo"],
+                    precio_ida=round(f["precio_eur"], 2),
+                    fecha_vuelta=fecha_vuelta.isoformat(),
+                    hora_vuelta=r["hora"],
+                    vuelo_vuelta=r["vuelo"],
+                    precio_vuelta=round(a_euros(r["precio"], r["moneda"], cfg), 2),
+                    noches=noches,
+                    total=total,
+                    base_mediana=round(b * 1.9, 0) if b else None,
+                    descuento=desc,
+                    enlace=prov.enlace(origen, f["destino_iata"], v, fecha_vuelta,
+                                       f["vuelo"], r["vuelo"]),
+                    comprobado=datetime.now().strftime("%d/%m/%Y %H:%M"),
+                    aerolinea=prov.nombre,
+                )
+                pu, nota = puente(v)
+                of.es_puente, of.nota_puente = pu, nota
+                of.score = puntuar(of, cfg)
+                ofertas.append(of)
+
+    # 5) Deduplicar por destino dentro del origen (mejor score, sea cual
+    #    sea la aerolínea) y ordenar
     mejores: dict[str, Oferta] = {}
     for o in ofertas:
         # Si hay línea base y el total no mejora lo habitual, no es una oferta
@@ -424,7 +404,9 @@ def registrar_historial(ofertas: list[Oferta]) -> None:
     ahora = datetime.now().isoformat(timespec="seconds")
     for o in ofertas:
         hist.append({
+            "origen": o.origen,
             "destino": o.destino_iata,
+            "aerolinea": o.aerolinea,
             "ida": o.fecha_ida,
             "vuelta": o.fecha_vuelta,
             "total": o.total,

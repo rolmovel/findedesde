@@ -1,9 +1,10 @@
 # Recomendador de escapadas de fin de semana
 
-Busca vuelos baratos de viernes a lunes desde tu ciudad, los puntúa contra su
-precio habitual y genera el **kit de publicación**: la pieza para Telegram y todo
-el contenido soporte para Instagram (post, story, fotogramas de reel, pie,
-hashtags, respuesta de DM y página puente con los enlaces).
+Busca vuelos baratos de viernes a lunes desde **cualquier aeropuerto de España**
+(Ryanair y Vueling), los puntúa contra su precio habitual y genera el **kit de
+publicación**: la pieza para Telegram y todo el contenido soporte para Instagram
+(post, story, fotogramas de reel, pie, hashtags, respuesta de DM y página puente
+con los enlaces).
 
 No es un agregador: es una cadena de montaje que convierte tarifas en contenido
 listo para publicar y en clics que sí pagan.
@@ -51,7 +52,7 @@ descarga de miniaturas.
 ## Arranque
 
 ```powershell
-python -m viajes scan          # barre los próximos 8 findes desde MAD
+python -m viajes scan          # barre los próximos 8 findes desde toda España
 python -m viajes kit --demo    # genera un kit con la oferta de ejemplo
 python -m viajes kit           # kit de la mejor oferta encontrada
 python -m viajes publish       # kit + envío a Telegram (o previsualización)
@@ -66,7 +67,7 @@ El proceso de publicación día a día está en [GUIA_DIARIA.md](GUIA_DIARIA.md)
 
 | Comando | Qué hace |
 |---|---|
-| `scan` | Consulta la API de Ryanair, calcula la línea base por ruta, puntúa y guarda `out/ofertas.json` |
+| `scan` | Consulta las aerolíneas activas por cada origen, calcula la línea base por ruta, puntúa y guarda `out/ofertas.json` |
 | `kit` | Genera imágenes, textos y página puente para las N mejores ofertas |
 | `pagina` | Monta el sitio publicable en `docs/`: portada con la última oferta y archivo |
 | `destinos` | Lista, valida o crea los dossieres de actividades por destino |
@@ -188,7 +189,11 @@ los avisos que nadie pone (moneda, enchufe, distancia al aeropuerto).
 
 | Campo | Para qué |
 |---|---|
-| `origen` / `origen_nombre` | Aeropuerto y ciudad de salida |
+| `origenes` | `""` usa solo `origen`; `"ES"` barre todos los aeropuertos de España que cubran las aerolíneas activas; `["MAD","BCN",...]` lista explícita |
+| `aerolineas` | `["ryanair","vueling"]`. Vueling requiere `curl-cffi` (`requirements.txt`) |
+| `origenes_vueling` | Subconjunto opcional donde buscar Vueling (`"ES"` o lista). Es la fuente lenta: toda España son ~1.500 llamadas la primera pasada del día |
+| `origen` / `origen_nombre` | Aeropuerto y ciudad de salida cuando `origenes` está vacío |
+| `pagina_claim` / `pagina_titulo` | Titular y h1 de la portada del sitio (opcional) |
 | `semanas` | Cuántos findes mirar hacia delante |
 | `presupuesto_max` | Techo de ida y vuelta por persona |
 | `descuento_min` | Descuento mínimo frente a la línea base para considerarlo oferta |
@@ -277,8 +282,12 @@ antes de automatizar.
 - **Pasar de "vuelo barato" a "hotel" pierde gente.** Es un cambio de intención en
   mitad del embudo. La página puente existe justo para eso: una sola pantalla, dos
   botones, cero fricción.
-- **Solo Ryanair.** Su API pública no requiere clave. Vueling y easyJet tienen
-  endpoints parecidos: es la ampliación más rentable.
+- **Ryanair y Vueling.** Ryanair tiene API pública sin clave. Vueling
+  (`apiw.vueling.com`) exige `curl_cffi` para imitar la huella TLS de Chrome; su
+  calendario por ruta cubre ~11 meses por llamada, así que además da una línea
+  base real por ruta. Los calendarios se cachean el mismo día en
+  `data/cache/vueling/`. **easyJet no está**: su API está tras Akamai y exige una
+  sesión de navegador real (403 incluso con huella de Chrome).
 - **Sin precios de hotel.** Booking responde 202 a las peticiones automatizadas.
   Se enlaza a la búsqueda con fechas, sin inventar importes.
 - **Nada de precios inventados.** Todo importe de vuelo sale de la API y lleva hora
@@ -291,7 +300,8 @@ antes de automatizar.
 
 ```
 viajes/
-├── core.py      configuración, festivos, cliente Ryanair, scoring
+├── core.py      configuración, festivos, scoring y orquestación del escaneo
+├── aerolineas.py proveedores de tarifas (Ryanair, Vueling) y catálogo ES
 ├── cards.py     render de imágenes con Pillow (oferta y actividades)
 ├── social.py    ganchos, pie, hashtags, DM
 ├── destinos.py  dossieres de actividades por destino

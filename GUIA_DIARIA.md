@@ -39,7 +39,8 @@ y las fechas de demostración no representan disponibilidad vigente.
 python -m viajes preparar
 ```
 
-El comando busca tarifas actuales, enseña la lista y **espera a que elijas un IATA**.
+El comando busca tarifas actuales desde los orígenes configurados, enseña la
+lista y **espera a que elijas una ruta** (`MAD-BRS`, `SVQ-PMI`…) o un IATA.
 Después crea la carpeta del día con reel, portada, textos de Instagram, lámina de
 actividades y landing individual; también actualiza el sitio fuente de Pages en
 `docs/`. No publica a Instagram ni hace `git push` por ti.
@@ -196,9 +197,9 @@ Rellena cinco actividades con título y gancho, más el plan de tres días. Regl
 - Si dudas de un dato, no lo escribas. Un dato falso en un destino te cuesta la
   credibilidad en todos.
 
-Ryanair vuela a unas 40 rutas desde Madrid. Con las 40 cubiertas, el trabajo
-editorial se acaba para siempre: el escáner va sacando destinos que ya tienes
-escritos.
+Al barrer varios orígenes y dos aerolíneas el escáner propone destinos variados;
+cada dossier se escribe una vez y se reutiliza siempre, así que el trabajo
+editorial baja con el tiempo.
 
 ---
 
@@ -284,8 +285,8 @@ Lo que miras, en este orden:
 > No, va aparte. Te paso el enlace de Booking con tus fechas ya puestas.
 
 **"¿Y si no puedo ir?"**
-> Ahí ya depende de la tarifa que contrates. Ryanair básica no reembolsa; te
-> conviene mirar el seguro al reservar.
+> Ahí ya depende de la tarifa que contrates. Las tarifas básicas de las
+> low-cost no reembolsan; te conviene mirar el seguro al reservar.
 
 **"¿Me lo miras para otra fecha?"**
 > Claro, dime qué finde y te digo qué sale.
