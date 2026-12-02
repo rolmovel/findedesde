@@ -445,4 +445,28 @@ def montar_sitio(landings: list[Path], raiz: Path, retencion_dias: int = 7,
     # La portada es índice fijo: no cambia su URL con cada oferta nueva.
     (raiz / "index.html").write_text(
         _index_html(raiz, semana, claim=claim, titulo=titulo), encoding="utf-8")
+
+    # Sitemap y robots para Search Console: solo la portada y las páginas
+    # de oferta. Los vuelo.html son redirecciones, no contenido.
+    base = "https://rolmovel.github.io/findedesde"
+    entradas = [(f"{base}/", hoy.isoformat())]
+    if ofertas_dir.exists():
+        for carpeta in sorted(ofertas_dir.iterdir()):
+            if carpeta.is_dir() and (carpeta / "index.html").exists():
+                try:
+                    meta = json.loads((carpeta / "oferta.json").read_text(encoding="utf-8"))
+                    d = date.fromisoformat(meta["generada"]) if meta.get("generada") else None
+                except Exception:
+                    d = None
+                entradas.append((f"{base}/ofertas/{carpeta.name}/",
+                                 (d or hoy).isoformat()))
+    urls = "\n".join(
+        f"  <url><loc>{u}</loc><lastmod>{f}</lastmod></url>" for u, f in entradas)
+    (raiz / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{urls}\n</urlset>\n", encoding="utf-8")
+    (raiz / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\n"
+        f"Sitemap: {base}/sitemap.xml\n", encoding="utf-8")
     return raiz
