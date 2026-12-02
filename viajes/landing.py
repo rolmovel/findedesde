@@ -19,7 +19,7 @@ ESTILO = """
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:linear-gradient(180deg,var(--fondo),var(--fondo2) 60%,var(--fondo));
  color:var(--texto);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
- min-height:100vh;padding:24px 18px 96px;display:flex;justify-content:center}
+ min-height:100vh;padding:24px 18px 48px;display:flex;justify-content:center}
 main{width:100%;max-width:420px}
 img.hero{width:100%;border-radius:16px;display:block;margin-bottom:22px}
 h1{font-size:30px;line-height:1.1;letter-spacing:-.5px;margin-bottom:6px}
@@ -55,12 +55,6 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apag
 .num{position:absolute;top:-11px;left:14px;z-index:1;background:var(--acento);
  color:#0c161c;font-size:11px;font-weight:800;letter-spacing:1.1px;
  padding:4px 10px;border-radius:20px}
-.pegado{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--acento);
- color:#0c161c;display:flex;justify-content:center;align-items:center;gap:12px;
- flex-wrap:wrap;padding:13px 16px;font-size:15px;font-weight:600;
- box-shadow:0 -4px 18px rgba(0,0,0,.45)}
-.pegado a{color:#0c161c;font-weight:800;text-decoration:underline;white-space:nowrap}
-.pegado[hidden]{display:none}
 .desde{display:inline-block;background:rgba(255,205,92,.14);
  border:1px solid rgba(255,205,92,.55);color:var(--acento);font-size:13px;
  font-weight:800;letter-spacing:1.1px;text-transform:uppercase;
@@ -99,7 +93,7 @@ PLANTILLA = """<!doctype html>
   <div class="paso paso-vuelo">
     <span class="num">PASO 1 · VUELO {origen_iata} → {destino_iata}</span>
     <a class="cta principal" id="cta-vuelo" data-umami-event="vuelo"
-       href="vuelo.html" target="_blank" rel="noopener">
+       href="vuelo.html" rel="noopener">
       {texto_vuelo}
     </a>
     {nota_vuelos}
@@ -128,7 +122,6 @@ PLANTILLA = """<!doctype html>
   </div>
 </main>
 {script_regreso}
-{barra_hotel}
 </body>
 </html>
 """
@@ -143,7 +136,7 @@ def _fechas(o: Oferta) -> str:
 def _boton_hotel(e: dict, evento: str) -> str:
     return (
         f'<a class="cta principal" href="{html.escape(e["url"], quote=True)}" '
-        f'target="_blank" rel="nofollow sponsored noopener" '
+        f'rel="nofollow sponsored noopener" '
         f'data-umami-event="{evento}">'
         f'Reservar hotel en {e["nombre"]}</a>'
     )
@@ -198,28 +191,6 @@ def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing",
         '</body></html>',
         encoding="utf-8",
     )
-
-    # Barra fija que aparece tras abrir el vuelo: al volver de la pestaña de la
-    # aerolínea, la página empuja hacia el hotel (que es lo que da comisión).
-    # Con cfg.redirige_hotel, además, la pestaña actual navega sola al
-    # buscador de hotel: cada clic en el vuelo se convierte en visita al hotel.
-    hotel_principal = hoteles.principal(o, cfg)
-    barra_hotel = ""
-    if hotel_principal:
-        url_hotel = html.escape(hotel_principal["url"], quote=True)
-        accion = 'document.getElementById("pegado").hidden=false;'
-        if getattr(cfg, "redirige_hotel", False):
-            accion += f"location.href={json.dumps(hotel_principal['url'])};"
-        barra_hotel = (
-            f'<div class="pegado" id="pegado" hidden>'
-            f'<span>Vuelo abierto en otra pestaña ✓</span>'
-            f'<a href="{url_hotel}" target="_blank" rel="nofollow sponsored noopener" '
-            f'data-umami-event="hotel-barra">'
-            f'Ahora el hotel · {html.escape(hotel_principal["nombre"])} →</a>'
-            f'</div>'
-            f'<script>document.getElementById("cta-vuelo")'
-            f'.addEventListener("click",function(){{{accion}}});</script>'
-        )
 
     # Al volver a la pestaña tras abrir el vuelo, la página se transforma:
     # el vuelo pasa a segundo plano y el hotel toma el protagonismo. Es el
@@ -286,7 +257,6 @@ def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing",
         estilo=ESTILO,
         bloque_actividades=bloque_actividades,
         bloque_hotel_final=bloque_hotel_final,
-        barra_hotel=barra_hotel,
         destino=html.escape(o.destino),
         origen=html.escape(o.origen_nombre),
         origen_iata=html.escape(o.origen),

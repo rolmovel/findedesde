@@ -46,12 +46,6 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apag
 .num{position:absolute;top:-11px;left:14px;z-index:1;background:var(--acento);
  color:#0c161c;font-size:11px;font-weight:800;letter-spacing:1.1px;
  padding:4px 10px;border-radius:20px}
-.pegado{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--acento);
- color:#0c161c;display:flex;justify-content:center;align-items:center;gap:12px;
- flex-wrap:wrap;padding:13px 16px;font-size:15px;font-weight:600;
- box-shadow:0 -4px 18px rgba(0,0,0,.45)}
-.pegado a{color:#0c161c;font-weight:800;text-decoration:underline;white-space:nowrap}
-.pegado[hidden]{display:none}
 .desde{display:inline-block;background:rgba(255,205,92,.14);
  border:1px solid rgba(255,205,92,.55);color:var(--acento);font-size:13px;
  font-weight:800;letter-spacing:1.1px;text-transform:uppercase;
@@ -73,7 +67,7 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apag
   <div class="paso paso-vuelo">
     <span class="num">PASO 1 · VUELO GRX → LPA</span>
     <a class="cta principal" id="cta-vuelo" data-umami-event="vuelo"
-       href="vuelo.html" target="_blank" rel="noopener">
+       href="vuelo.html" rel="noopener">
       Ver el vuelo en Vueling · luego el hotel aquí
     </a>
     <p class="detalle" style="margin-top:12px">Elige el <strong>VY3166 (vie 11 dic, 12:00) de ida y el VY3167 (lun 14 dic, 07:10) de vuelta</strong>.</p>
@@ -83,7 +77,7 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apag
   </div>
   <div class="paso paso-hotel">
     <span class="num">PASO 2 · HOTEL</span>
-    <a class="cta principal" href="https://www.booking.com/searchresults.es.html?ss=Gran+Canaria&amp;checkin=2026-12-11&amp;checkout=2026-12-14&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=EUR&amp;aid=&amp;label=ig-grx-lpa-1211" target="_blank" rel="nofollow sponsored noopener" data-umami-event="hotel">Reservar hotel en Booking</a>
+    <a class="cta principal" href="https://www.booking.com/searchresults.es.html?ss=Gran+Canaria&amp;checkin=2026-12-11&amp;checkout=2026-12-14&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=EUR&amp;aid=&amp;label=ig-grx-lpa-1211" rel="nofollow sponsored noopener" data-umami-event="hotel">Reservar hotel en Booking</a>
   </div>
 
   <h2>Qué hacer en Gran Canaria</h2><ul class="acts"><li><img src="fotos/act_1.jpg" alt="Playa de Las Canteras" loading="lazy"><div class="txt"><strong>Playa de Las Canteras</strong><span>3 km de arena dorada protegidos por una barra de lava: en diciembre se baña la gente del barrio.</span></div></li>
@@ -93,7 +87,7 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apag
 <li><img src="fotos/act_5.jpg" alt="Puerto de Mogán" loading="lazy"><div class="txt"><strong>Puerto de Mogán</strong><span>Le llaman la Venecia de Canarias: canales, buganvillas y un puerto pequeño para comer pescado.</span></div></li></ul><p class="creditos">Fotos: Bengt Nyman from Vaxholm, Sweden, Bengt Nyman, Marc Ryckaert (MJJR), H. Zell (commons)</p><h2>El plan</h2><div class="plan"><div><b>Viernes:</b> Llegada al mediodía y guagua o coche a Las Palmas · Tarde en la playa de Las Canteras · Cena por el paseo o en Vegueta</div><div><b>Sábado:</b> Sur: Dunas de Maspalomas y el faro · Comida y tarde en Puerto de Mogán</div><div><b>Domingo:</b> Cumbre: Roque Nublo y el pueblo de Tejeda · Vuelta a Las Palmas para pasear por Vegueta · Noche temprana: el vuelo de vuelta sale a primera hora</div></div><div class="aviso">Euro y enchufe europeo: no hace falta adaptador ni cambio de moneda.<br>El aeropuerto está entre Las Palmas y el sur (unos 25 km a cada zona); hay guagua directa de Global y taxis.<br>Para la cumbre y el sur lo más cómodo es un coche de alquiler un día; en diciembre arriba puede hacer fresco, lleva una capa.<br>La vuelta sale muy temprano el lunes: deja previsto el traslado al aeropuerto la noche anterior.</div>
 
   <h2>Solo te falta el hotel</h2>
-  <a class="cta principal" href="https://www.booking.com/searchresults.es.html?ss=Gran+Canaria&amp;checkin=2026-12-11&amp;checkout=2026-12-14&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=EUR&amp;aid=&amp;label=ig-grx-lpa-1211" target="_blank" rel="nofollow sponsored noopener" data-umami-event="hotel-final">Reservar hotel en Booking</a>
+  <a class="cta principal" href="https://www.booking.com/searchresults.es.html?ss=Gran+Canaria&amp;checkin=2026-12-11&amp;checkout=2026-12-14&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=EUR&amp;aid=&amp;label=ig-grx-lpa-1211" rel="nofollow sponsored noopener" data-umami-event="hotel-final">Reservar hotel en Booking</a>
 
   <p class="detalle">
     <strong>Ojo:</strong> el vuelo y el hotel se reservan por separado, cada uno en su
@@ -106,7 +100,7 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apag
     Vuelo comprobado el 02/12/2026 (verificado en web). Los precios cambian, a veces en horas.
   </div>
 </main>
-<div class="pegado" id="pegado" hidden><span>Vuelo abierto en otra pestaña ✓</span><a href="https://www.booking.com/searchresults.es.html?ss=Gran+Canaria&amp;checkin=2026-12-11&amp;checkout=2026-12-14&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=EUR&amp;aid=&amp;label=ig-grx-lpa-1211" target="_blank" rel="nofollow sponsored noopener" data-umami-event="hotel-barra">Ahora el hotel · Booking →</a></div><script>document.getElementById("cta-vuelo").addEventListener("click",function(){document.getElementById("pegado").hidden=false;});</script>
+
 <script>document.getElementById("cta-vuelo").addEventListener("click",function(){try{sessionStorage.setItem("vuelo-visto","1")}catch(e){}});document.addEventListener("visibilitychange",function(){if(!document.hidden){try{if(sessionStorage.getItem("vuelo-visto")==="1")document.body.classList.add("de-vuelta")}catch(e){}}});</script>
 </body>
 </html>
