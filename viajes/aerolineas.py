@@ -20,15 +20,61 @@ una segunda pasada no repite peticiones.
 """
 from __future__ import annotations
 
+from functools import lru_cache
 import statistics
 import time
 import urllib.parse
-from datetime import date
+from datetime import date, datetime, timezone
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+import airportsdata
 
 from .core import (DATA, RYANAIR_FARES, Config, _get_json, guardar_json,
                    leer_json)
 
 CACHE = DATA / "cache"
+
+
+@lru_cache(maxsize=1)
+def _aeropuertos_iata() -> dict:
+    return airportsdata.load("IATA")
+
+
+@lru_cache(maxsize=1)
+def _macs_iata() -> dict:
+    return airportsdata.load_iata_macs()
+
+
+def _zona_horaria(iata: str) -> str | None:
+    aeropuerto = _aeropuertos_iata().get(iata)
+    if aeropuerto and aeropuerto.get("tz"):
+        return aeropuerto["tz"]
+
+    # Vueling may use metropolitan codes such as LON, PAR, or TCI.
+    mac = _macs_iata().get(iata) or {}
+    zonas = {
+        a.get("tz")
+        for a in (mac.get("airports") or {}).values()
+        if a.get("tz")
+    }
+    return next(iter(zonas)) if len(zonas) == 1 else None
+
+
+def _salida_local(raw: str, origen_iata: str) -> datetime | None:
+    """Convert Vueling's UTC-naive departure timestamp to airport local time."""
+    if not raw:
+        return None
+    try:
+        salida = datetime.fromisoformat(raw)
+        zona = _zona_horaria(origen_iata)
+        if not zona:
+            return None
+        # The availability API returns naive ISO timestamps representing UTC.
+        if salida.tzinfo is None:
+            salida = salida.replace(tzinfo=timezone.utc)
+        return salida.astimezone(ZoneInfo(zona))
+    except (ValueError, ZoneInfoNotFoundError):
+        return None
 
 
 class AerolineaError(Exception):
@@ -258,7 +304,8 @@ class Vueling:
         time.sleep(self.pausa)
         return rows
 
-    def _filas(self, dest_info: dict, rows: list[dict]) -> tuple[list[dict], float | None]:
+    def _filas(self, dest_info: dict, rows: list[dict],
+               origen_iata: str) -> tuple[list[dict], float | None]:
         """Mejor tarifa por día + mediana real del calendario completo."""
         mejores: dict[str, dict] = {}
         precios = []
@@ -270,16 +317,17 @@ class Vueling:
             if not precio or precio <= 0:
                 continue
             precios.append(float(precio))
-            dia = (row.get("departureDate") or "")[:10]
-            if not dia:
+            salida = _salida_local(row.get("departureDate") or "", origen_iata)
+            if not salida:
                 continue
+            dia = salida.date().isoformat()
             if dia not in mejores or precio < mejores[dia]["precio"]:
                 mejores[dia] = {
                     "destino_iata": dest_info["code"],
                     "destino": dest_info.get("name") or dest_info["code"],
                     "pais": dest_info.get("countryName") or "",
                     "fecha": dia,
-                    "hora": (row.get("departureDate") or "")[11:16],
+                    "hora": salida.strftime("%H:%M"),
                     "vuelo": f"VY{row.get('flightID')}" if row.get("flightID") else "",
                     "precio": float(precio),
                     "moneda": "EUR",
@@ -309,7 +357,7 @@ class Vueling:
                     raise
                 continue
             info = estaciones.get(des) or r
-            diarias, mediana = self._filas(info, rows)
+            diarias, mediana = self._filas(info, rows, origen)
             if mediana:
                 bases[des] = mediana
             filas.extend(f for f in diarias if f["fecha"] in queridos)
@@ -323,7 +371,7 @@ class Vueling:
             rows = self._calendario(de, a)
         except Exception:  # noqa: BLE001
             return None
-        diarias, _ = self._filas(info, rows)
+        diarias, _ = self._filas(info, rows, de)
         propias = [f for f in diarias if f["fecha"] == dia.isoformat()]
         return min(propias, key=lambda x: x["precio"]) if propias else None
 

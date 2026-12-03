@@ -10,6 +10,7 @@ import shutil
 from datetime import date, datetime, timedelta
 from pathlib import Path
 import json
+from urllib.parse import urlencode
 
 from . import destinos, fotos as fotos_mod, hoteles
 from .core import DIAS, MESES, Config, Oferta
@@ -97,6 +98,7 @@ PLANTILLA = """<!doctype html>
       {texto_vuelo}
     </a>
     {nota_vuelos}
+    {enlace_skyscanner}
   </div>
   <div class="regreso">¿Ya tienes el vuelo? Solo te falta el hotel en {destino}
     <small>Para las mismas fechas, del paso 2 aquí abajo ↓</small>
@@ -143,6 +145,23 @@ def _boton_hotel(e: dict, evento: str) -> str:
     )
 
 
+def _url_skyscanner(o: Oferta) -> str:
+    ida = date.fromisoformat(o.fecha_ida).strftime("%y%m%d")
+    vuelta = date.fromisoformat(o.fecha_vuelta).strftime("%y%m%d")
+    params = urlencode({
+        "adultsv2": 1,
+        "cabinclass": "economy",
+        "childrenv2": "",
+        "currency": "EUR",
+        "locale": "es-ES",
+        "market": "ES",
+        "preferdirects": "true",
+        "rtn": 1,
+    })
+    return (f"https://www.skyscanner.net/transport/flights/"
+            f"{o.origen.lower()}/{o.destino_iata.lower()}/{ida}/{vuelta}/?{params}")
+
+
 def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing",
              sin_fotos: bool = False) -> Path:
     destino_dir = (carpeta / subcarpeta) if subcarpeta else carpeta
@@ -167,6 +186,13 @@ def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing",
         bloque_hotel_final = f"<h2>Solo te falta el hotel</h2>\n  {repetidos}"
 
     enlace_vuelo, _es_afiliado = hoteles.vuelo(o, cfg)
+    enlace_skyscanner = ""
+    if "tickets.vueling.com" in enlace_vuelo:
+        enlace_skyscanner = (
+            f'<a class="cta secundario" href="{html.escape(_url_skyscanner(o), quote=True)}" '
+            'rel="nofollow noopener" data-umami-event="vuelo-skyscanner">'
+            'Comparar vuelos en Skyscanner · mismas fechas</a>'
+        )
 
     # Las aerolíneas no enlazan a un vuelo ya elegido: el enlace rellena la
     # búsqueda y el usuario aún tiene que escoger el vuelo en la lista.
@@ -325,6 +351,7 @@ def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing",
         precio=f"{o.total:.0f}",
         enlace_vuelo=html.escape(enlace_vuelo, quote=True),
         nota_vuelos=nota_vuelos,
+        enlace_skyscanner=enlace_skyscanner,
         script_regreso=script_regreso,
         texto_vuelo=("Ver el vuelo y comparar · luego el hotel aquí" if _es_afiliado
                      else f"Ver el vuelo en {html.escape(o.aerolinea)} · luego el hotel aquí"),

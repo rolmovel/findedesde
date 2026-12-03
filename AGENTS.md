@@ -67,6 +67,16 @@ el sitio estático en `docs/` que se despliega en GitHub Pages
   de Client Hints para cubrir navegadores integrados de Instagram.
 - No cambiar a `mobile.vueling.com`: la ruta probada acaba en spinner y
   página inexistente. Comprobar que el CTA apunta a `vuelo.html`.
+- La disponibilidad de Vueling devuelve `departureDate` como fecha/hora UTC
+  sin sufijo de zona. No cortar la cadena para mostrar la hora: convertirla
+  desde UTC a la zona local del aeropuerto de salida con `airportsdata` +
+  `zoneinfo`, y usar la fecha local resultante para agrupar y filtrar vuelos.
+  Si el código del aeropuerto no tiene zona identificable, descartar esa fila
+  antes que publicar una hora posiblemente falsa.
+- Las landings Vueling incluyen una búsqueda alternativa de Skyscanner con
+  origen/destino y fechas precargadas. Es solo una búsqueda para comparar:
+  no garantiza que aparezca el vuelo Vueling exacto ni el mismo precio, y
+  el sitio puede bloquear algunas sesiones con CAPTCHA.
 
 ## Medición (Umami)
 
