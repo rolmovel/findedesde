@@ -1,10 +1,14 @@
 import unittest
 from datetime import date
+import json
+from pathlib import Path
+import tempfile
 from types import SimpleNamespace
 from urllib.parse import parse_qs, urlparse
 
 from viajes.aerolineas import _salida_local
-from viajes.landing import _url_skyscanner
+from viajes.core import Config, Oferta
+from viajes.landing import _url_skyscanner, escribir
 
 
 class VuelingLocalTimeTests(unittest.TestCase):
@@ -45,6 +49,25 @@ class VuelingLocalTimeTests(unittest.TestCase):
         self.assertEqual(params["locale"], ["es-ES"])
         self.assertEqual(params["preferdirects"], ["true"])
         self.assertEqual(params["rtn"], ["1"])
+
+    def test_vueling_bridge_routes_android_to_prefilled_skyscanner(self):
+        meta = json.loads(
+            Path("docs/ofertas/BCN-BSL-2027-01-15/oferta.json")
+            .read_text(encoding="utf-8")
+        )
+        offer = Oferta.desde_dict(meta)
+        with tempfile.TemporaryDirectory() as tmp:
+            escribir(offer, Config.cargar(None), Path(tmp), subcarpeta="",
+                     sin_fotos=True)
+            bridge = (Path(tmp) / "vuelo.html").read_text(encoding="utf-8")
+            landing = (Path(tmp) / "index.html").read_text(encoding="utf-8")
+
+        self.assertIn("location.replace(s)", bridge)
+        self.assertIn("bcn/bsl/270115/270118", bridge)
+        self.assertNotIn("Busca estos datos", bridge)
+        self.assertIn("Buscar vuelo en Skyscanner", landing)
+        self.assertIn('cta.setAttribute("data-umami-event","vuelo-skyscanner")',
+                      landing)
 
 
 if __name__ == "__main__":

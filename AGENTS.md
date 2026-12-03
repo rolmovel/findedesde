@@ -60,11 +60,13 @@ el sitio estático en `docs/` que se despliega en GitHub Pages
   3 dic, con `sec-ch-ua-mobile: ?1` y UA Android, se reprodujo el 301 de
   `tickets.vueling.com` a `m.vueling.com`; el puente no puede impedir una
   redirección que devuelve el servidor de Vueling.
-- Por tanto, `vuelo.html` mantiene el salto silencioso para escritorio e
-  iPhone. En Android muestra la ruta, fechas y vuelos a buscar en Vueling,
-  con un enlace a `www.vueling.com`; no debe incluir meta-refresh en ese caso
-  porque también lanzaría el redirect roto. Detectar Android por UA además
-  de Client Hints para cubrir navegadores integrados de Instagram.
+- Por tanto, la landing Vueling cambia el CTA en Android Chromium y
+  `vuelo.html` redirige con `location.replace()` a la búsqueda de Skyscanner,
+  con ruta, fechas y vuelos directos precargados, evitando rehacer la búsqueda.
+  La prueba automatizada de Skyscanner recibe CAPTCHA: no prometer que liste
+  el vuelo exacto hasta comprobarlo en un móvil real.
+- iPhone, escritorio y Firefox Android conservan el deep link de Vueling,
+  que sí les funciona; no redirigirlos a Skyscanner por este problema.
 - No cambiar a `mobile.vueling.com`: la ruta probada acaba en spinner y
   página inexistente. Comprobar que el CTA apunta a `vuelo.html`.
 - La disponibilidad de Vueling devuelve `departureDate` como fecha/hora UTC

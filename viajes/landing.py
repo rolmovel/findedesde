@@ -189,7 +189,8 @@ def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing",
     enlace_skyscanner = ""
     if "tickets.vueling.com" in enlace_vuelo:
         enlace_skyscanner = (
-            f'<a class="cta secundario" href="{html.escape(_url_skyscanner(o), quote=True)}" '
+            f'<a id="cta-skyscanner" class="cta secundario" '
+            f'href="{html.escape(_url_skyscanner(o), quote=True)}" '
             'rel="nofollow noopener" data-umami-event="vuelo-skyscanner">'
             'Comparar vuelos en Skyscanner · mismas fechas</a>'
         )
@@ -211,67 +212,35 @@ def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing",
             f'Elige el <strong>{html.escape(tramos)}</strong>.</p>'
         )
 
-    # Vueling redirige los móviles Chromium a m.vueling.com y pierde la
-    # búsqueda. En Android mostramos una guía manual (sin meta-refresh, que
-    # también dispararía el redirect); el resto conserva el salto silencioso.
+    # Vueling redirects Android Chromium to a broken mobile host. Send that
+    # platform to the prefilled Skyscanner search; other platforms keep Vueling.
     es_vueling = "tickets.vueling.com" in enlace_vuelo
     url_vuelo_js = json.dumps(enlace_vuelo)
-    guia_movil = ""
-    if es_vueling:
-        fecha_ida_txt = f"{DIAS[a.weekday()]} {a.day} {MESES[a.month - 1]}"
-        fecha_vuelta_txt = f"{DIAS[b.weekday()]} {b.day} {MESES[b.month - 1]}"
-        vuelos_txt = ""
-        if o.vuelo_ida or o.vuelo_vuelta:
-            vuelos_txt = (
-                f"Elige el <b>{html.escape(o.vuelo_ida)} "
-                f"({fecha_ida_txt}, {html.escape(o.hora_ida)})</b> de ida"
-            )
-            if o.vuelo_vuelta:
-                vuelos_txt += (
-                    f" y el <b>{html.escape(o.vuelo_vuelta)} "
-                    f"({fecha_vuelta_txt}, {html.escape(o.hora_vuelta)})</b> de vuelta"
-                )
-        guia_movil = (
-            '<div id="guia-movil" style="display:none;min-height:100vh;'
-            'background:#0a131a;color:#f6f8fa;'
-            "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;"
-            'padding:40px 22px;box-sizing:border-box">'
-            '<div style="max-width:420px;margin:auto">'
-            '<p style="color:#ffcd5c;font-size:13px;font-weight:800;'
-            'letter-spacing:1.2px;text-transform:uppercase">'
-            'Continúa la búsqueda en Vueling</p>'
-            '<h1 style="font-size:22px;margin:14px 0 18px;line-height:1.25">'
-            'Busca estos datos:</h1>'
-            f'<p style="font-size:18px;margin-bottom:8px"><b>'
-            f'{html.escape(o.origen_nombre)} ({html.escape(o.origen)}) → '
-            f'{html.escape(o.destino)} ({html.escape(o.destino_iata)})</b></p>'
-            f'<p style="color:#92a3af;font-size:15px;margin-bottom:14px">'
-            f'Ida {fecha_ida_txt} · vuelta {fecha_vuelta_txt} · 1 adulto</p>'
-            + (f'<p style="font-size:15px;line-height:1.55;margin-bottom:22px">'
-               f'{vuelos_txt}</p>' if vuelos_txt else "")
-            + '<a href="https://www.vueling.com/es" style="display:block;'
-            'text-align:center;background:#ffcd5c;color:#0c161c;border-radius:14px;'
-            'padding:16px;font-weight:700;font-size:17px;text-decoration:none">'
-            'Abrir Vueling</a></div></div>'
-        )
+    url_skyscanner_js = json.dumps(_url_skyscanner(o)) if es_vueling else ""
 
     meta_refresh = (
         "" if es_vueling else
         f'<meta http-equiv="refresh" content="0;url={html.escape(enlace_vuelo, quote=True)}">'
     )
     mobile_script = (
-        'if(/Android/i.test(navigator.userAgent)||'
-        '(navigator.userAgentData&&navigator.userAgentData.mobile)){'
-        'document.getElementById("guia-movil").style.display="block";'
-        'document.title="Busca tu vuelo en Vueling"}else{location.replace(u)}'
+        'var ua=navigator.userAgent||"";'
+        'var androidChrome=/Android/i.test(ua)&&'
+        '/Chrome|Chromium|CriOS|EdgA|SamsungBrowser|OPR/i.test(ua);'
+        'if(androidChrome){document.title="Abriendo búsqueda de vuelos";'
+        'location.replace(s)}else{location.replace(u)}'
         if es_vueling else "location.replace(u)"
+    )
+    fallback_skyscanner = (
+        f'<noscript><p><a href="{html.escape(_url_skyscanner(o), quote=True)}">'
+        'Abrir búsqueda de vuelos con fechas cargadas en Skyscanner</a></p></noscript>'
+        if es_vueling else ""
     )
     (destino_dir / "vuelo.html").write_text(
         '<!doctype html><html lang="es"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        '<title>Cargando…</title></head><body style="margin:0">'
-        + meta_refresh + guia_movil +
-        f'<script>var u={url_vuelo_js};{mobile_script}</script>'
+        '<title>Abriendo búsqueda…</title></head><body style="margin:0">'
+        + meta_refresh + fallback_skyscanner +
+        f'<script>var u={url_vuelo_js};var s={url_skyscanner_js};{mobile_script}</script>'
         '</body></html>',
         encoding="utf-8",
     )
@@ -291,6 +260,20 @@ def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing",
             'try{if(sessionStorage.getItem("vuelo-visto")==="1")'
             'document.body.classList.add("de-vuelta")}catch(e){}}});'
             "</script>"
+        )
+    if enlace_skyscanner:
+        script_regreso += (
+            "<script>(function(){"
+            'var ua=navigator.userAgent||"";'
+            'var androidChrome=/Android/i.test(ua)&&'
+            '/Chrome|Chromium|CriOS|EdgA|SamsungBrowser|OPR/i.test(ua);'
+            'if(!androidChrome)return;'
+            'var cta=document.getElementById("cta-vuelo");'
+            'if(cta){cta.textContent="Buscar vuelo en Skyscanner · luego el hotel aquí";'
+            'cta.setAttribute("data-umami-event","vuelo-skyscanner");}'
+            'var sky=document.getElementById("cta-skyscanner");'
+            'if(sky)sky.style.display="none";'
+            '})();</script>'
         )
 
     dossier = destinos.utilizable(o.destino_iata)

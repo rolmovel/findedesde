@@ -80,7 +80,7 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apag
       Ver el vuelo en Vueling · luego el hotel aquí
     </a>
     <p class="detalle" style="margin-top:12px">Elige el <strong>VY1084 (vie 15 ene, 16:45) de ida y el VY1085 (lun 18 ene, 10:40) de vuelta</strong>.</p>
-    <a class="cta secundario" href="https://www.skyscanner.net/transport/flights/bcn/bsl/270115/270118/?adultsv2=1&amp;cabinclass=economy&amp;childrenv2=&amp;currency=EUR&amp;locale=es-ES&amp;market=ES&amp;preferdirects=true&amp;rtn=1" rel="nofollow noopener" data-umami-event="vuelo-skyscanner">Comparar vuelos en Skyscanner · mismas fechas</a>
+    <a id="cta-skyscanner" class="cta secundario" href="https://www.skyscanner.net/transport/flights/bcn/bsl/270115/270118/?adultsv2=1&amp;cabinclass=economy&amp;childrenv2=&amp;currency=EUR&amp;locale=es-ES&amp;market=ES&amp;preferdirects=true&amp;rtn=1" rel="nofollow noopener" data-umami-event="vuelo-skyscanner">Comparar vuelos en Skyscanner · mismas fechas</a>
   </div>
   <div class="regreso">¿Ya tienes el vuelo? Solo te falta el hotel en Basilea
     <small>Para las mismas fechas, del paso 2 aquí abajo ↓</small>
@@ -112,5 +112,6 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apag
   </div>
 </main>
 <script>document.getElementById("cta-vuelo").addEventListener("click",function(){try{sessionStorage.setItem("vuelo-visto","1")}catch(e){}});document.addEventListener("visibilitychange",function(){if(!document.hidden){try{if(sessionStorage.getItem("vuelo-visto")==="1")document.body.classList.add("de-vuelta")}catch(e){}}});</script>
+<script>(function(){var ua=navigator.userAgent||"";var androidChrome=/Android/i.test(ua)&&/Chrome|Chromium|CriOS|EdgA|SamsungBrowser|OPR/i.test(ua);if(!androidChrome)return;var cta=document.getElementById("cta-vuelo");if(cta){cta.textContent="Buscar vuelo en Skyscanner · luego el hotel aquí";cta.setAttribute("data-umami-event","vuelo-skyscanner");}var sky=document.getElementById("cta-skyscanner");if(sky)sky.style.display="none";})();</script>
 </body>
 </html>
