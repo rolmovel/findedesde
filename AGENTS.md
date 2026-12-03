@@ -52,18 +52,21 @@ el sitio estático en `docs/` que se despliega en GitHub Pages
   pre-rellena origen/destino/fechas/pasajeros y aterriza en `selectFlight`.
 - **No existe** enlace con el vuelo ya seleccionado: elegirlo es siempre
   manual, por eso la landing muestra qué vuelos elegir (`nota_vuelos`).
-- La solución desplegada y verificada es **enlazar primero a `vuelo.html` en
-  nuestro dominio**, que hace una redirección silenciosa con
-  `location.replace()` al deep link oficial. No enlazar directamente desde la
-  landing a Vueling: la página puente evita la interceptación que se observó
-  en móviles con la app instalada.
-- El 2 dic 2026 se comprobó el flujo `vuelo.html` → `tickets.vueling.com`
-  → `selectFlight` con origen, destino y fechas cargados, también con UA de
-  Android e iPhone. La página intermedia debe seguir silenciosa, como pidió
-  el usuario.
+- Las landings enlazan primero a `vuelo.html` en nuestro dominio, no a
+  Vueling directamente. La página puente usa `location.replace()` para el
+  salto silencioso cuando el deep link funciona.
+- El 2 dic 2026 se comprobó en navegador con UA móvil simulado, pero esa
+  prueba no enviaba los Client Hints que Chromium Android real añade. El
+  3 dic, con `sec-ch-ua-mobile: ?1` y UA Android, se reprodujo el 301 de
+  `tickets.vueling.com` a `m.vueling.com`; el puente no puede impedir una
+  redirección que devuelve el servidor de Vueling.
+- Por tanto, `vuelo.html` mantiene el salto silencioso para escritorio e
+  iPhone. En Android muestra la ruta, fechas y vuelos a buscar en Vueling,
+  con un enlace a `www.vueling.com`; no debe incluir meta-refresh en ese caso
+  porque también lanzaría el redirect roto. Detectar Android por UA además
+  de Client Hints para cubrir navegadores integrados de Instagram.
 - No cambiar a `mobile.vueling.com`: la ruta probada acaba en spinner y
-  página inexistente. Para una oferta nueva, generar `vuelo.html` con la
-  plantilla y comprobar que el CTA de la landing apunta a ese archivo.
+  página inexistente. Comprobar que el CTA apunta a `vuelo.html`.
 
 ## Medición (Umami)
 
