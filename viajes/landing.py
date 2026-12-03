@@ -186,22 +186,55 @@ def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing",
         )
 
     # Redirigir en silencio al enlace oficial, igual que el salto intermedio
-    # de las demás compañías. Vueling es caso especial: tickets.vueling.com
-    # redirige los móviles reales (sec-ch-ua-mobile) a m.vueling.com, dominio
-    # muerto que acaba en la home y pierde la búsqueda. Su motor de reservas
-    # móvil es mobile.vueling.com, que acepta el mismo deep link — así que en
-    # móvil se cambia el host y en escritorio se deja tickets.vueling.com.
-    url_vuelo_html = html.escape(enlace_vuelo, quote=True)
+    # de las demás compañías — salvo el caso imposible: en Android Chrome,
+    # tickets.vueling.com redirige (301, por sec-ch-ua-mobile + UA) al dominio
+    # muerto m.vueling.com, y la app móvil de Vueling no tiene buscador
+    # enlazable (solo gestiona reservas existentes). No existe deep link
+    # posible para ellos: lo máximo es una guía mínima con la búsqueda exacta.
+    # Detección con userAgentData.mobile, que es true solo en Chromium móvil:
+    # iPhone y Firefox Android no mandan client hints y sí pueden usar el enlace.
     url_vuelo_js = json.dumps(enlace_vuelo)
+    es_vueling = "tickets.vueling.com" in enlace_vuelo
+    guia = ""
+    if es_vueling:
+        f_ida = f"{DIAS[a.weekday()]} {a.day} {MESES[a.month - 1]}"
+        f_vuelta = f"{DIAS[b.weekday()]} {b.day} {MESES[b.month - 1]}"
+        vuelos_txt = ""
+        if o.vuelo_ida or o.vuelo_vuelta:
+            vuelos_txt = (f"Elige el <b>{o.vuelo_ida} ({f_ida}, {o.hora_ida})</b> de ida"
+                          + (f" y el <b>{o.vuelo_vuelta} ({f_vuelta}, {o.hora_vuelta})</b> de vuelta"
+                             if o.vuelo_vuelta else ""))
+        guia = (
+            '<div id="guia" style="display:none;min-height:100vh;background:#0a131a;color:#f6f8fa;'
+            "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;"
+            'padding:40px 22px;box-sizing:border-box">'
+            '<div style="max-width:420px;margin:auto">'
+            '<p style="color:#ffcd5c;font-size:13px;font-weight:800;letter-spacing:1.2px;'
+            'text-transform:uppercase">Vueling no acepta enlaces directos en el móvil</p>'
+            '<h1 style="font-size:22px;margin:14px 0 18px;line-height:1.25">Busca esto en su web:</h1>'
+            f'<p style="font-size:18px;margin-bottom:8px"><b>{html.escape(o.origen_nombre)} ({o.origen})'
+            f' → {html.escape(o.destino)} ({o.destino_iata})</b></p>'
+            f'<p style="color:#92a3af;font-size:15px;margin-bottom:14px">Ida {f_ida} · '
+            f'vuelta {f_vuelta} · 1 adulto</p>'
+            + (f'<p style="font-size:15px;line-height:1.55;margin-bottom:22px">{vuelos_txt}</p>' if vuelos_txt else "")
+            + '<a href="https://www.vueling.com/es" style="display:block;text-align:center;'
+            'background:#ffcd5c;color:#0c161c;border-radius:14px;padding:16px;font-weight:700;'
+            'font-size:17px;text-decoration:none">Abrir Vueling</a>'
+            '</div></div>'
+        )
     (destino_dir / "vuelo.html").write_text(
         '<!doctype html><html lang="es"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        f'<meta http-equiv="refresh" content="0;url={url_vuelo_html}">'
-        '</head><body>'
+        '<title>Cargando…</title></head><body style="margin:0">'
+        + guia +
         '<script>'
         f'var u={url_vuelo_js};'
-        'location.replace(u)'
-        '</script>'
+        'var movil=navigator.userAgentData&&navigator.userAgentData.mobile;'
+        + (f'if(movil&&{json.dumps(es_vueling)})'
+           '{document.getElementById("guia").style.display="block";document.title="Busca tu vuelo en Vueling"}'
+           'else{location.replace(u)}'
+           if es_vueling else 'location.replace(u)')
+        + '</script>'
         '</body></html>',
         encoding="utf-8",
     )
