@@ -186,7 +186,11 @@ def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing",
         )
 
     # Redirigir en silencio al enlace oficial, igual que el salto intermedio
-    # de las demás compañías.
+    # de las demás compañías. Vueling es caso especial: tickets.vueling.com
+    # redirige los móviles reales (sec-ch-ua-mobile) a m.vueling.com, dominio
+    # muerto que acaba en la home y pierde la búsqueda. Su motor de reservas
+    # móvil es mobile.vueling.com, que acepta el mismo deep link — así que en
+    # móvil se cambia el host y en escritorio se deja tickets.vueling.com.
     url_vuelo_html = html.escape(enlace_vuelo, quote=True)
     url_vuelo_js = json.dumps(enlace_vuelo)
     (destino_dir / "vuelo.html").write_text(
@@ -194,7 +198,12 @@ def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing",
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<meta http-equiv="refresh" content="0;url={url_vuelo_html}">'
         '</head><body>'
-        f'<script>location.replace({url_vuelo_js})</script>'
+        '<script>'
+        f'var u={url_vuelo_js};'
+        'var movil=navigator.userAgentData&&navigator.userAgentData.mobile;'
+        'if(movil)u=u.replace("tickets.vueling.com","mobile.vueling.com");'
+        'location.replace(u)'
+        '</script>'
         '</body></html>',
         encoding="utf-8",
     )
