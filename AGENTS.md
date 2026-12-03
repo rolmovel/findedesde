@@ -81,6 +81,6 @@ el sitio estático en `docs/` que se despliega en GitHub Pages
 ## Medición (Umami)
 
 - Script en todas las landings (`cloud.umami.is`, website-id en `landing.py`).
-- Eventos: `vuelo` (clic en el vuelo), `hotel` y `hotel-final` (botones de
-  hotel). Miden clics salientes, no reservas.
+- Eventos: `vuelo` (CTA de aerolínea), `vuelo-skyscanner` (búsqueda alternativa),
+  `hotel` y `hotel-final` (botones de hotel). Miden clics salientes, no reservas.
 - `sitemap.xml` y `robots.txt` se regeneran solos en cada `montar_sitio`.
