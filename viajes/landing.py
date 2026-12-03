@@ -200,8 +200,6 @@ def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing",
         '</head><body>'
         '<script>'
         f'var u={url_vuelo_js};'
-        'var movil=navigator.userAgentData&&navigator.userAgentData.mobile;'
-        'if(movil)u=u.replace("tickets.vueling.com","mobile.vueling.com");'
         'location.replace(u)'
         '</script>'
         '</body></html>',
