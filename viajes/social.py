@@ -162,8 +162,8 @@ def pie(o: Oferta, cfg: Config, gancho_id: str | None = None) -> str:
         "",
         "🔗 Oferta completa (vuelo + hotel + plan): toca el enlace de mi perfil.",
         "",
-        "⚠️ Tarifa básica: solo mochila de 40x20x25. La maleta de 10 kg se paga aparte, "
-        "por trayecto, y puede duplicar el precio.",
+        "⚠️ Tarifa básica: solo una bolsa pequeña bajo el asiento (40x30x20 en "
+        "Ryanair y Vueling). La maleta de cabina se paga aparte y puede subir mucho el total.",
         f"🕒 Precio comprobado el {o.comprobado}. Vuelvo a mirarlo antes de que reserves.",
         "",
         f"📩 {cfg.cta}",
@@ -200,16 +200,21 @@ def dm(o: Oferta, cfg: Config) -> str:
         lineas += ["", cabecera]
         lineas += [f"· {e['nombre']}: {e['url']}" for e in alojamientos]
 
+    if any(e.get("configurado") for e in alojamientos):
+        nota_afiliado = ("· Los enlaces de hotel son de afiliado. A ti te cuesta lo mismo "
+                         "y a mí me ayuda a seguir buscando.")
+    else:
+        nota_afiliado = ("· El enlace de hotel es directo al buscador: todavía no lleva "
+                         "identificador de afiliado.")
     lineas += [
         "",
         "Tres cosas antes de que corras:",
-        "· La tarifa básica incluye solo una mochila de 40x20x25. Si llevas maleta de "
-        "cabina, súmale 25-45 € por trayecto.",
+        "· La tarifa básica incluye solo una bolsa pequeña bajo el asiento (40x30x20 "
+        "en Ryanair y Vueling). Si llevas maleta de cabina, se paga aparte.",
         f"· El precio lo comprobé el {o.comprobado}. En vuelos baratos aguanta poco, "
         "así que si te encaja, no lo dejes para mañana.",
         "· Vuelo y hotel se reservan por separado: así ves el precio real de cada uno.",
-        "· Los enlaces de hotel son de afiliado. A ti te cuesta lo mismo y a mí me "
-        "ayuda a seguir buscando.",
+        nota_afiliado,
     ]
 
     dossier = destinos.utilizable(o.destino_iata)

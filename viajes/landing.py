@@ -116,7 +116,7 @@ PLANTILLA = """<!doctype html>
   </p>
 
   <div class="aviso">
-    Enlaces de afiliado: si reservas a través de ellos puedo recibir una comisión, sin coste extra para ti.
+    {aviso_afiliado}
     <br><br>
     Vuelo comprobado el {comprobado}. Los precios cambian, a veces en horas.
   </div>
@@ -134,9 +134,10 @@ def _fechas(o: Oferta) -> str:
 
 
 def _boton_hotel(e: dict, evento: str) -> str:
+    rel = "nofollow sponsored noopener" if e.get("configurado") else "nofollow noopener"
     return (
         f'<a class="cta principal" href="{html.escape(e["url"], quote=True)}" '
-        f'rel="nofollow sponsored noopener" '
+        f'rel="{rel}" '
         f'data-umami-event="{evento}">'
         f'Reservar hotel en {e["nombre"]}</a>'
     )
@@ -151,6 +152,12 @@ def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing",
     botones = [_boton_hotel(e, "hotel") for e in lista]
     if not botones:
         botones.append('<p class="detalle">Sin buscadores configurados.</p>')
+    if any(e.get("configurado") for e in lista):
+        aviso_afiliado = ("Enlaces de afiliado: si reservas a través de ellos puedo recibir "
+                          "una comisión, sin coste extra para ti.")
+    else:
+        aviso_afiliado = ("Los enlaces de hotel son directos al buscador: todavía no llevan "
+                          "identificador de afiliado configurado.")
 
     # Al final de la página se repite el CTA: cuando ya se han imaginado el
     # viaje es cuando más cerca están de reservar el hotel.
@@ -271,6 +278,7 @@ def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing",
         texto_vuelo=("Ver el vuelo y comparar · luego el hotel aquí" if _es_afiliado
                      else f"Ver el vuelo en {html.escape(o.aerolinea)} · luego el hotel aquí"),
         botones_hotel="\n  ".join(botones),
+        aviso_afiliado=html.escape(aviso_afiliado),
         comprobado=html.escape(o.comprobado),
     )
     ruta = destino_dir / "index.html"

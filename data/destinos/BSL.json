@@ -1,0 +1,119 @@
+{
+  "iata": "BSL",
+  "ciudad": "Basilea",
+  "pais": "Suiza",
+  "actualizado": "2026-12-03",
+  "resumen": "Ciudad de museos, casco medieval y Rin. Pequeña, elegante y perfecta para caminar sin transporte complicado.",
+  "actividades": [
+    {
+      "titulo": "Catedral de Basilea y terraza Pfalz",
+      "gancho": "La catedral de piedra roja es gratis y detrás tiene una terraza sobre el Rin con la mejor vista del casco antiguo.",
+      "zona": "Münsterberg",
+      "duracion": "1 h",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "El claustro interior también se puede visitar gratis en horario de apertura.",
+      "foto": "Basel Minster Pfalz terrace"
+    },
+    {
+      "titulo": "Casco antiguo y Ayuntamiento rojo",
+      "gancho": "Calles empedradas, fuentes medievales y un ayuntamiento que parece pintado para una postal.",
+      "zona": "Marktplatz y Spalenberg",
+      "duracion": "2-3 h",
+      "coste": "gratis",
+      "cuando": "mañana y tarde",
+      "nota": "El patio interior del Ayuntamiento se puede ver gratis; la subida a la torre no siempre está abierta.",
+      "foto": "Basel Town Hall old town"
+    },
+    {
+      "titulo": "Kunstmuseum Basel",
+      "gancho": "Uno de los museos de arte público más antiguos del mundo: de los maestros antiguos al arte contemporáneo.",
+      "zona": "St. Alban-Graben",
+      "duracion": "2-3 h",
+      "coste": "ticket",
+      "cuando": "tarde o día de lluvia",
+      "nota": "La BaselCard suele dar descuento en la entrada; consulta horarios especiales antes de ir.",
+      "foto": "Kunstmuseum Basel"
+    },
+    {
+      "titulo": "Fuente Tinguely",
+      "gancho": "Esculturas mecánicas que se mueven y lanzan agua en una antigua platea de teatro.",
+      "zona": "Theaterplatz",
+      "duracion": "30-45 min",
+      "coste": "gratis",
+      "cuando": "tarde",
+      "nota": "En invierno puede aparecer parcialmente congelada; sigue siendo una parada curiosa.",
+      "foto": "Tinguely Fountain Basel"
+    },
+    {
+      "titulo": "Puerta de Spalentor",
+      "gancho": "La puerta medieval mejor conservada de la antigua muralla, con tejado puntiagudo y almenas.",
+      "zona": "Spalenberg",
+      "duracion": "30 min",
+      "coste": "gratis",
+      "cuando": "tarde",
+      "nota": "Encadena muy bien con Spalenberg, una de las calles con más encanto del centro.",
+      "foto": "Spalentor Basel"
+    },
+    {
+      "titulo": "Mittlere Brücke y Kleinbasel",
+      "gancho": "Cruzar el puente histórico cambia de barrio y de ambiente: Kleinbasel es más informal y multicolor.",
+      "zona": "Rin",
+      "duracion": "1 h",
+      "coste": "gratis",
+      "cuando": "atardecer",
+      "nota": "En verano la gente baja al río; en invierno es sobre todo un paseo de vistas.",
+      "foto": "Mittlere Brucke Basel Rhine"
+    },
+    {
+      "titulo": "Fondation Beyeler",
+      "gancho": "Arte moderno en un edificio de Renzo Piano rodeado de parque: Monet, Rothko y arte contemporáneo.",
+      "zona": "Riehen",
+      "duracion": "2-3 h",
+      "coste": "ticket",
+      "cuando": "mañana",
+      "nota": "Está fuera del centro; se llega en tranvía. Consulta exposición temporal antes de decidir.",
+      "foto": "Fondation Beyeler Riehen Basel"
+    }
+  ],
+  "plan": [
+    {
+      "dia": "viernes",
+      "items": [
+        "Llegada y traslado al centro",
+        "Primer paseo por Marktplatz",
+        "Cena por el casco antiguo"
+      ]
+    },
+    {
+      "dia": "sábado",
+      "items": [
+        "Catedral, claustro y terraza Pfalz",
+        "Casco antiguo, Ayuntamiento y Spalenberg",
+        "Fuente Tinguely",
+        "Mittlere Brücke y Kleinbasel al atardecer"
+      ]
+    },
+    {
+      "dia": "domingo",
+      "items": [
+        "Kunstmuseum Basel",
+        "Puerta de Spalentor",
+        "Fondation Beyeler si encaja con tus gustos"
+      ]
+    },
+    {
+      "dia": "lunes",
+      "items": [
+        "Vuelta a las 09:40: sal con mucho margen hacia el EuroAirport"
+      ]
+    }
+  ],
+  "avisos": [
+    "Se paga en francos suizos; aunque algunos comercios acepten euros, el cambio suele ser malo.",
+    "Si duermes en alojamiento registrado en Basilea, normalmente recibes la BaselCard: transporte urbano gratis y descuentos en atracciones. Confírmalo con tu hotel.",
+    "El aeropuerto se llama EuroAirport Basel-Mulhouse-Freiburg y está en territorio francés; sigue las salidas y autobuses hacia Basel/Suiza.",
+    "La vuelta sale a las 09:40: calcula el traslado al aeropuerto la noche anterior.",
+    "Basilea es cara para comer fuera; mercados, panaderías y menús del mediodía ayudan a contener el presupuesto."
+  ]
+}

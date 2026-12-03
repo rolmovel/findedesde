@@ -1,0 +1,120 @@
+{
+  "iata": "FEZ",
+  "ciudad": "Fez",
+  "pais": "Marruecos",
+  "actualizado": "2026-12-03",
+  "resumen": "La medina más laberíntica de Marruecos: oficios antiguos, madrazas y miradores. Tres días dan para perderse sin correr.",
+  "actividades": [
+    {
+      "titulo": "Perderse por la medina de Fez el-Bali",
+      "gancho": "No es una metáfora: el GPS se rinde y aparecen talleres, fuentes y zocos donde no esperabas.",
+      "zona": "Medina",
+      "duracion": "3 h",
+      "coste": "gratis",
+      "cuando": "mañana y tarde",
+      "nota": "Mejor por la mañana, cuando los carros de mercancía todavía no colapsan las callejuelas.",
+      "foto": "Fes el Bali medina Morocco"
+    },
+    {
+      "titulo": "Curtiduría de Chouara",
+      "gancho": "Cubetas de tintes que parecen una paleta de pintor vista desde las terrazas.",
+      "zona": "Medina",
+      "duracion": "1 h",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "Se ve desde las terrazas de las tiendas de cuero; es habitual dejar propina o comprar algo pequeño.",
+      "foto": "Chouara tannery Fez"
+    },
+    {
+      "titulo": "Madraza Bou Inania",
+      "gancho": "Cedro tallado, azulejos y uno de los pocos edificios religiosos históricos de Marruecos abierto a no musulmanes.",
+      "zona": "Medina",
+      "duracion": "1 h",
+      "coste": "ticket",
+      "cuando": "mañana",
+      "nota": "Puede cerrar en horarios de oración; conviene confirmar el mismo día.",
+      "foto": "Bou Inania Madrasa Fez"
+    },
+    {
+      "titulo": "Museo Nejjarine de Artes y Oficios de la Madera",
+      "gancho": "Un antiguo alojamiento de comerciantes restaurado, con uno de los patios más fotogénicos de la ciudad.",
+      "zona": "Plaza Nejjarine",
+      "duracion": "1-2 h",
+      "coste": "ticket",
+      "cuando": "tarde",
+      "nota": "La terraza suele ser una buena pausa para orientarse sobre los tejados de la medina.",
+      "foto": "Nejjarine Museum Fez"
+    },
+    {
+      "titulo": "Tumbas Meriníes al atardecer",
+      "gancho": "Ruinas sencillas, pero la panorámica de la medina entera al caer el sol es de las mejores de Fez.",
+      "zona": "Colina norte",
+      "duracion": "1-2 h",
+      "coste": "gratis",
+      "cuando": "atardecer",
+      "nota": "Sube con tiempo y vuelve antes de que oscurezca del todo; mejor en taxi o acompañado.",
+      "foto": "Merinid Tombs Fez sunset"
+    },
+    {
+      "titulo": "Madraza Al Attarine",
+      "gancho": "Más pequeña que Bou Inania y a menudo más tranquila, con yeserías de filigrana.",
+      "zona": "Junto a Qarawiyyin",
+      "duracion": "45 min",
+      "coste": "ticket",
+      "cuando": "mañana",
+      "nota": "Se combina bien con la curtiduría y la plaza Nejjarine porque están en la misma zona.",
+      "foto": "Al Attarine Madrasa Fez"
+    },
+    {
+      "titulo": "Jardines de Jnan Sbil",
+      "gancho": "El respiro verde entre la medina y la ciudad nueva: palmeras, fuentes y familias locales.",
+      "zona": "Entre medina y ville nouvelle",
+      "duracion": "1 h",
+      "coste": "gratis",
+      "cuando": "tarde",
+      "nota": "Ideal si la medina te satura y necesitas media hora de calma.",
+      "foto": "Jnan Sbil gardens Fez"
+    }
+  ],
+  "plan": [
+    {
+      "dia": "viernes",
+      "items": [
+        "Llegada, traslado y cena cerca del riad",
+        "Primer paseo corto por Bab Bou Jeloud"
+      ]
+    },
+    {
+      "dia": "sábado",
+      "items": [
+        "Medina por la mañana",
+        "Madraza Bou Inania y Qarawiyyin por fuera",
+        "Curtiduría de Chouara",
+        "Tumbas Meriníes al atardecer"
+      ]
+    },
+    {
+      "dia": "domingo",
+      "items": [
+        "Museo Nejjarine y plaza",
+        "Madraza Al Attarine",
+        "Zocos y compras",
+        "Jardines de Jnan Sbil si queda energía"
+      ]
+    },
+    {
+      "dia": "lunes",
+      "items": [
+        "Último desayuno en la azotea",
+        "Traslado al aeropuerto con margen"
+      ]
+    }
+  ],
+  "avisos": [
+    "Se paga en dírhams; lleva efectivo para zocos, taxis y pequeños comercios.",
+    "El viernes es día importante de oración: algunos comercios cierran al mediodía.",
+    "En la medina pueden ofrecerte guiarte y luego pedir dinero; acuerda el precio antes o evita acompañantes improvisados.",
+    "El aeropuerto de Fez-Saïss está a unos 15 km del centro; acuerda el traslado con antelación, sobre todo si el vuelo es temprano.",
+    "Viste cómodo y con capas: en enero puede hacer sol suave de día y bastante frío al caer la noche."
+  ]
+}
