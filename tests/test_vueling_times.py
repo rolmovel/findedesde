@@ -66,6 +66,7 @@ class VuelingLocalTimeTests(unittest.TestCase):
         self.assertIn("bcn/bsl/270115/270118", bridge)
         self.assertNotIn("Busca estos datos", bridge)
         self.assertIn("Buscar vuelo en Skyscanner", landing)
+        self.assertIn('href="vuelo.html?v=skyscanner-1"', landing)
         self.assertIn('cta.setAttribute("data-umami-event","vuelo-skyscanner")',
                       landing)
 

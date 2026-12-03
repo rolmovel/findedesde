@@ -94,7 +94,7 @@ PLANTILLA = """<!doctype html>
   <div class="paso paso-vuelo">
     <span class="num">PASO 1 · VUELO {origen_iata} → {destino_iata}</span>
     <a class="cta principal" id="cta-vuelo" data-umami-event="vuelo"
-       href="vuelo.html" rel="noopener">
+       href="vuelo.html?v=skyscanner-1" rel="noopener">
       {texto_vuelo}
     </a>
     {nota_vuelos}
