@@ -1,0 +1,35 @@
+FOTOS DE LA OFERTA · créditos y licencias
+==============================================
+
+Unsplash: la API exige atribuir — pega el crédito corto en el pie
+o en el primer comentario.
+Pexels: uso libre, atribución no obligatoria (se agradece).
+Wikimedia Commons: crédito obligatorio para CC BY / CC BY-SA.
+
+1. act_1.jpg
+   Autor: Mohammed.salhi
+   Fuente: commons · Licencia: CC BY-SA 4.0
+   Ficha: https://commons.wikimedia.org/wiki/File:Old_medina_fes_city.jpg
+
+2. act_2.jpg
+   Autor: Steven Lek
+   Fuente: commons · Licencia: CC BY-SA 4.0
+   Ficha: https://commons.wikimedia.org/wiki/File:Fez_tannery_2018_2.jpg
+
+3. act_3.jpg
+   Autor: HMAMOUCHE Asmae
+   Fuente: commons · Licencia: CC BY-SA 4.0
+   Ficha: https://commons.wikimedia.org/wiki/File:Bou_Inania_Madrasa_F%C3%A8s_07.jpg
+
+4. act_4.jpg
+   Autor: Elgaard
+   Fuente: commons · Licencia: CC BY-SA 4.0
+   Ficha: https://commons.wikimedia.org/wiki/File:FesNejjarineMuseumInside.jpg
+
+5. act_6.jpg
+   Autor: Robert Prazeres
+   Fuente: commons · Licencia: CC BY-SA 4.0
+   Ficha: https://commons.wikimedia.org/wiki/File:Al-Attarine_Madrasa_DSCF3530_(R_Prazeres).jpg
+
+Crédito corto para pegar:
+Fotos: Mohammed.salhi, Steven Lek, HMAMOUCHE Asmae, Elgaard, Robert Prazeres (commons)
