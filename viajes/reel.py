@@ -46,11 +46,28 @@ def _resize_jpg(src: Path, dst: Path, size=REEL_SIZE) -> None:
         nuevo.save(dst, "JPEG", quality=94, optimize=True)
 
 
+DURACIONES_POR_ESCENA = {
+    "hook": 3.0,
+    "oferta": 4.5,
+    "actividades": 7.0,
+    "cta": 5.0,
+}
+DURACION_DEFECTO = 3.5
+
+
+def _tipo_escena(fotograma: Path) -> str:
+    nombre = fotograma.stem
+    if len(nombre) > 3 and nombre[:2].isdigit() and nombre[2] == "_":
+        return nombre[3:]
+    return nombre
+
+
 def duraciones_escena(fotogramas: list[Path]) -> tuple[float, ...]:
-    """Ritmo por escena: la oferta aguanta más; gancho y cierre, más rápidos."""
-    tabla = {3: (2.5, 3.5, 2.5),
-             4: (2.2, 2.8, 3.2, 2.2)}
-    return tabla.get(len(fotogramas), tuple(3.0 for _ in fotogramas))
+    """Ritmo por escena, con tiempo suficiente para leer las tarjetas densas."""
+    return tuple(
+        DURACIONES_POR_ESCENA.get(_tipo_escena(fotograma), DURACION_DEFECTO)
+        for fotograma in fotogramas
+    )
 
 
 def renderizar(carpeta: Path, duraciones: tuple[float, ...] | None = None,
@@ -154,7 +171,11 @@ def ffmpeg_version() -> str:
 
 
 def duracion_estimada(usa_actividades: bool = True) -> float:
-    return sum((2.2, 2.8, 3.2, 2.2) if usa_actividades else (2.5, 3.5, 2.5))
+    escenas = ["hook", "oferta"]
+    if usa_actividades:
+        escenas.append("actividades")
+    escenas.append("cta")
+    return sum(DURACIONES_POR_ESCENA[escena] for escena in escenas)
 
 
 def video_para_subida(carpeta: Path) -> Path:
