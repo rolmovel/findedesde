@@ -1,0 +1,120 @@
+{
+  "iata": "CRL",
+  "ciudad": "Bruselas",
+  "pais": "Bélgica",
+  "actualizado": "2026-12-08",
+  "resumen": "Grand Place, museos, cómic y chocolate. Un finde compacto si asumes que Charleroi no está en Bruselas y planificas bien el traslado.",
+  "actividades": [
+    {
+      "titulo": "Grand Place al anochecer",
+      "gancho": "Las fachadas doradas se encienden y la plaza cambia de postura: de escenario turístico a salón de la ciudad.",
+      "zona": "Centro histórico",
+      "duracion": "1 h",
+      "coste": "gratis",
+      "cuando": "noche",
+      "nota": "Vuelve también de día: el detalle de los gremios se aprecia mucho mejor con luz.",
+      "foto": "Grand Place Brussels night"
+    },
+    {
+      "titulo": "Galerías Reales Saint-Hubert",
+      "gancho": "Una galería comercial del siglo XIX con techo de cristal, chocolate y librerías; cara por fuera, gratis por dentro.",
+      "zona": "Centro histórico",
+      "duracion": "45 min",
+      "coste": "gratis",
+      "cuando": "tarde",
+      "nota": "Mirar es gratis; los bombones y cafés ya dependen de tu resistencia.",
+      "foto": "Galeries Royales Saint Hubert Brussels"
+    },
+    {
+      "titulo": "Mont des Arts y mirador",
+      "gancho": "La perspectiva más ordenada de Bruselas: jardines, torres y la ciudad baja alineadas en una sola postal.",
+      "zona": "Mont des Arts",
+      "duracion": "45-60 min",
+      "coste": "gratis",
+      "cuando": "atardecer",
+      "nota": "Encadena muy bien con el Museo Magritte y la plaza Real.",
+      "foto": "Mont des Arts garden Brussels Belgium"
+    },
+    {
+      "titulo": "Museo Magritte",
+      "gancho": "La colección más importante del surrealista belga: pipas, nubes y hombres de bombín en su contexto.",
+      "zona": "Place Royale",
+      "duracion": "1-2 h",
+      "coste": "ticket",
+      "cuando": "mañana o día de lluvia",
+      "nota": "Suele cerrar algunos lunes; comprueba horario antes de dejarlo para el último día.",
+      "foto": "Magritte Museum Brussels"
+    },
+    {
+      "titulo": "Sablon y Notre-Dame du Sablon",
+      "gancho": "Vidrieras serenas dentro; fuera, anticuarios, chocolate y una de las plazas más elegantes de la ciudad.",
+      "zona": "Sablon",
+      "duracion": "1-2 h",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "La iglesia se visita gratis; las tiendas del barrio son una trampa deliciosa para el presupuesto.",
+      "foto": "Notre Dame du Sablon Brussels"
+    },
+    {
+      "titulo": "Marolles y Place du Jeu de Balle",
+      "gancho": "El barrio menos pulido de Bruselas, con mercadillo matinal, tiendas de segunda mano y murales de cómic.",
+      "zona": "Marolles",
+      "duracion": "2 h",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "El mercadillo funciona sobre todo por las mañanas; comprueba el pulso del barrio antes de comprar.",
+      "foto": "Place du Jeu de Balle Brussels flea market"
+    },
+    {
+      "titulo": "Atomium y Heysel",
+      "gancho": "El símbolo retrofuturista de la Expo de 1958: por fuera ya merece el viaje al norte de la ciudad.",
+      "zona": "Heysel",
+      "duracion": "2-3 h",
+      "coste": "ticket",
+      "cuando": "mañana",
+      "nota": "Está lejos del centro. Si no quieres pagar la subida, el exterior y el parque también funcionan como paseo.",
+      "foto": "Atomium Brussels"
+    }
+  ],
+  "plan": [
+    {
+      "dia": "viernes",
+      "items": [
+        "Llegada a Charleroi y traslado a Bruselas-Midi",
+        "Grand Place de día y de noche",
+        "Galerías Saint-Hubert y cena por el centro"
+      ]
+    },
+    {
+      "dia": "sábado",
+      "items": [
+        "Mont des Arts y Museo Magritte",
+        "Sablon y Notre-Dame du Sablon",
+        "Marolles y Place du Jeu de Balle",
+        "Chocolate o cerveza belga para cerrar el día"
+      ]
+    },
+    {
+      "dia": "domingo",
+      "items": [
+        "Atomium y Heysel por la mañana",
+        "Parc du Cinquantenaire o museo de cómic según el tiempo",
+        "Último paseo por el centro"
+      ]
+    },
+    {
+      "dia": "lunes",
+      "items": [
+        "Mañana tranquila cerca del hotel",
+        "Traslado a Charleroi con mucho margen para el vuelo de las 20:55"
+      ]
+    }
+  ],
+  "avisos": [
+    "CRL no está en Bruselas: el aeropuerto queda unos 46-60 km al sur según el punto de la ciudad.",
+    "El autobús directo a Bruselas-Midi tarda alrededor de 55 minutos; añade espera, tráfico y facturación al calcular la vuelta.",
+    "No conviertas el vuelo barato en una sorpresa cara: incluye el traslado al aeropuerto en el presupuesto total del viaje.",
+    "En enero suele hacer frío y llover a ratos; calzado cómodo y capas importan más que la foto.",
+    "Varios museos cierran o cambian horario los lunes; comprueba ese día antes de planear una visita imprescindible."
+  ]
+}

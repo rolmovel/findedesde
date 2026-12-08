@@ -1,0 +1,40 @@
+FOTOS DE LA OFERTA · créditos y licencias
+==============================================
+
+Unsplash: la API exige atribuir — pega el crédito corto en el pie
+o en el primer comentario.
+Pexels: uso libre, atribución no obligatoria (se agradece).
+Wikimedia Commons: crédito obligatorio para CC BY / CC BY-SA.
+
+1. act_1.jpg
+   Autor: François Genon
+   Fuente: unsplash · Licencia: Unsplash License (uso libre)
+   Ficha: https://unsplash.com/photos/beige-concrete-structure-f5cgAuS_d6g?utm_source=recomendadorviajes&utm_medium=referral
+
+2. act_2.jpg
+   Autor: Flavius Matea
+   Fuente: unsplash · Licencia: Unsplash License (uso libre)
+   Ficha: https://unsplash.com/photos/red-and-white-cross-on-building-tnsr8KonAgU?utm_source=recomendadorviajes&utm_medium=referral
+
+3. act_3.jpg
+   Autor: Hoejin Iwai
+   Fuente: unsplash · Licencia: Unsplash License (uso libre)
+   Ficha: https://unsplash.com/photos/a-view-of-a-large-garden-in-front-of-a-building-LnaHm21C-PI?utm_source=recomendadorviajes&utm_medium=referral
+
+4. act_4.jpg
+   Autor: Warre Van de Wouwer
+   Fuente: unsplash · Licencia: Unsplash License (uso libre)
+   Ficha: https://unsplash.com/photos/a-group-of-people-standing-in-front-of-a-building-L1__TrDn2qM?utm_source=recomendadorviajes&utm_medium=referral
+
+5. act_5.jpg
+   Autor: Vitaliy Zamedyanskiy
+   Fuente: unsplash · Licencia: Unsplash License (uso libre)
+   Ficha: https://unsplash.com/photos/a-large-cathedral-with-high-vaulted-ceilings-and-pews-oygu5KZHGXM?utm_source=recomendadorviajes&utm_medium=referral
+
+6. act_6.jpg
+   Autor: Carl Campbell from Santiago de Querétaro, México
+   Fuente: commons · Licencia: CC BY 2.0
+   Ficha: https://commons.wikimedia.org/wiki/File:2016_10_02_Brussels_(19)_(30206977896).jpg
+
+Crédito corto para pegar:
+Fotos: François Genon, Flavius Matea, Hoejin Iwai, Warre Van de Wouwer, Vitaliy Zamedyanskiy, Carl Campbell from Santiago de Querétaro, México (unsplash, commons)

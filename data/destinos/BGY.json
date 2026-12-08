@@ -1,0 +1,119 @@
+{
+  "iata": "BGY",
+  "ciudad": "Milán y Bérgamo",
+  "pais": "Italia",
+  "actualizado": "2026-12-08",
+  "resumen": "El aeropuerto es Bérgamo, pero el finde puede ser doble: Città Alta para el encanto medieval y Milán para Duomo, museos y Navigli.",
+  "actividades": [
+    {
+      "titulo": "Città Alta de Bérgamo",
+      "gancho": "Murallas venecianas, callejones medievales y una plaza que parece pensada para quedarse sin mirar el reloj.",
+      "zona": "Bérgamo alta",
+      "duracion": "3-4 h",
+      "coste": "gratis",
+      "cuando": "tarde",
+      "nota": "La subida en funicular o bus es de pago; caminar por la ciudad alta y mirar las vistas no cuesta nada.",
+      "foto": "Bergamo Citta Alta Piazza Vecchia"
+    },
+    {
+      "titulo": "Duomo de Milán y azotea",
+      "gancho": "Agujas de mármol tan cerca que parecen encaje; la azotea es la forma más clara de entender la escala de la catedral.",
+      "zona": "Piazza del Duomo",
+      "duracion": "2 h",
+      "coste": "ticket",
+      "cuando": "mañana",
+      "nota": "La entrada a la catedral y la subida a la azotea se venden por separado; reserva franja si puedes.",
+      "foto": "Milan Duomo rooftop"
+    },
+    {
+      "titulo": "Galleria Vittorio Emanuele II",
+      "gancho": "El salón de Milán: cúpula de cristal, mosaicos y escaparates que convierten pasear en ceremonia.",
+      "zona": "Junto al Duomo",
+      "duracion": "45 min",
+      "coste": "gratis",
+      "cuando": "mañana o noche",
+      "nota": "Cruzarla es gratis; tomar algo dentro ya es turismo de presupuesto flexible.",
+      "foto": "Galleria Vittorio Emanuele II Milan"
+    },
+    {
+      "titulo": "Brera y su pinacoteca",
+      "gancho": "Un barrio de calles estrechas y uno de los museos de arte italiano más importantes, sin la multitud del Duomo.",
+      "zona": "Brera",
+      "duracion": "2-3 h",
+      "coste": "ticket",
+      "cuando": "tarde",
+      "nota": "El barrio se puede pasear gratis; la Pinacoteca di Brera es de pago y conviene reservar.",
+      "foto": "Brera district Milan"
+    },
+    {
+      "titulo": "Castello Sforzesco y Parco Sempione",
+      "gancho": "Fortaleza, patios abiertos y un parque detrás: la pausa monumental antes de entrar en modo aperitivo.",
+      "zona": "Castello",
+      "duracion": "1-2 h",
+      "coste": "gratis",
+      "cuando": "tarde",
+      "nota": "Los patios y el parque son gratis; los museos del castillo cobran entrada.",
+      "foto": "Castello Sforzesco Milan"
+    },
+    {
+      "titulo": "Navigli al atardecer",
+      "gancho": "Los canales pierden la pose de postal y se llenan de milaneses buscando aperitivo al caer el día.",
+      "zona": "Navigli",
+      "duracion": "2 h",
+      "coste": "gratis",
+      "cuando": "atardecer y noche",
+      "nota": "Pasear es gratis; el aperitivo es pago y en fin de semana conviene llegar pronto o reservar.",
+      "foto": "Naviglio Grande Milan canal"
+    },
+    {
+      "titulo": "La última cena de Leonardo",
+      "gancho": "Quince minutos frente a una de las pinturas más frágiles y difíciles de ver del mundo.",
+      "zona": "Santa Maria delle Grazie",
+      "duracion": "45-60 min",
+      "coste": "ticket",
+      "cuando": "mañana",
+      "nota": "Las entradas se agotan con mucha antelación; si no reservaste, no improvises el viaje alrededor de esta visita.",
+      "foto": "Santa Maria delle Grazie Milan"
+    }
+  ],
+  "plan": [
+    {
+      "dia": "viernes",
+      "items": [
+        "Llegada a Bérgamo",
+        "Città Alta, Piazza Vecchia y murallas",
+        "Cena en Bérgamo o traslado a Milán según el hotel"
+      ]
+    },
+    {
+      "dia": "sábado",
+      "items": [
+        "Duomo y azotea por la mañana",
+        "Galleria Vittorio Emanuele II",
+        "Castello Sforzesco y Parco Sempione",
+        "Navigli al atardecer"
+      ]
+    },
+    {
+      "dia": "domingo",
+      "items": [
+        "La última cena si tienes entrada o Pinacoteca di Brera",
+        "Barrio de Brera sin prisa",
+        "Cementerio Monumental o Porta Nuova según el tiempo"
+      ]
+    },
+    {
+      "dia": "lunes",
+      "items": [
+        "Desayuno y salida hacia BGY con margen para el vuelo de las 13:50"
+      ]
+    }
+  ],
+  "avisos": [
+    "BGY está junto a Bérgamo, no en Milán: hay autobuses directos a Milano Centrale y transporte local a la estación y a Città Alta.",
+    "No regales Bérgamo por llegar en un aeropuerto con nombre de Milán: Città Alta es una de las mejores partes del viaje.",
+    "Si duermes en Milán, calcula el traslado de vuelta al aeropuerto la noche anterior; el vuelo sale a las 13:50.",
+    "La última cena de Leonardo exige reserva anticipada y no es una visita improvisable.",
+    "En enero puede hacer frío, niebla y llover; prioriza museos si el tiempo se estropea."
+  ]
+}

@@ -1,0 +1,40 @@
+FOTOS DE LA OFERTA · créditos y licencias
+==============================================
+
+Unsplash: la API exige atribuir — pega el crédito corto en el pie
+o en el primer comentario.
+Pexels: uso libre, atribución no obligatoria (se agradece).
+Wikimedia Commons: crédito obligatorio para CC BY / CC BY-SA.
+
+1. act_1.jpg
+   Autor: Fabio Sangregorio
+   Fuente: unsplash · Licencia: Unsplash License (uso libre)
+   Ficha: https://unsplash.com/photos/beige-and-red-dome-church-during-daytime-79UP30p5kx0?utm_source=recomendadorviajes&utm_medium=referral
+
+2. act_2.jpg
+   Autor: Mikita Yo
+   Fuente: unsplash · Licencia: Unsplash License (uso libre)
+   Ficha: https://unsplash.com/photos/people-walking-on-street-near-buildings-during-daytime-aP9sFliZ49s?utm_source=recomendadorviajes&utm_medium=referral
+
+3. act_3.jpg
+   Autor: Jordan Pulmano
+   Fuente: unsplash · Licencia: Unsplash License (uso libre)
+   Ficha: https://unsplash.com/photos/people-standing-inside-building-hQPZTxt34RQ?utm_source=recomendadorviajes&utm_medium=referral
+
+4. act_4.jpg
+   Autor: Szymon Fischer
+   Fuente: unsplash · Licencia: Unsplash License (uso libre)
+   Ficha: https://unsplash.com/photos/white-and-black-city-trainer-ZX3fS1DkR8M?utm_source=recomendadorviajes&utm_medium=referral
+
+5. act_5.jpg
+   Autor: Federico Di Dio photography
+   Fuente: unsplash · Licencia: Unsplash License (uso libre)
+   Ficha: https://unsplash.com/photos/a-tall-tower-with-a-clock-on-top-of-it-vvPvuItpZ8c?utm_source=recomendadorviajes&utm_medium=referral
+
+6. act_6.jpg
+   Autor: Szymon Fischer
+   Fuente: unsplash · Licencia: Unsplash License (uso libre)
+   Ficha: https://unsplash.com/photos/river-between-concrete-buildings-under-blue-sky-during-daytime-bODFQ7D3JYo?utm_source=recomendadorviajes&utm_medium=referral
+
+Crédito corto para pegar:
+Fotos: Fabio Sangregorio, Mikita Yo, Jordan Pulmano, Szymon Fischer, Federico Di Dio photography (unsplash)
