@@ -216,7 +216,7 @@ def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing",
     # platform to the prefilled Skyscanner search; other platforms keep Vueling.
     es_vueling = "tickets.vueling.com" in enlace_vuelo
     url_vuelo_js = json.dumps(enlace_vuelo)
-    url_skyscanner_js = json.dumps(_url_skyscanner(o)) if es_vueling else ""
+    url_skyscanner_js = json.dumps(_url_skyscanner(o))
 
     meta_refresh = (
         "" if es_vueling else
@@ -238,10 +238,12 @@ def escribir(o: Oferta, cfg: Config, carpeta: Path, subcarpeta: str = "landing",
     (destino_dir / "vuelo.html").write_text(
         '<!doctype html><html lang="es"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        '<title>Abriendo búsqueda…</title></head><body style="margin:0">'
-        + meta_refresh + fallback_skyscanner +
-        f'<script>var u={url_vuelo_js};var s={url_skyscanner_js};{mobile_script}</script>'
-        '</body></html>',
+        '<title>Abriendo búsqueda…</title>'
+        + meta_refresh
+        + '</head><body style="margin:0">'
+        + fallback_skyscanner
+        + f'<script>var u={url_vuelo_js};var s={url_skyscanner_js};{mobile_script}</script>'
+        + '</body></html>',
         encoding="utf-8",
     )
 

@@ -70,6 +70,26 @@ class VuelingLocalTimeTests(unittest.TestCase):
         self.assertIn('cta.setAttribute("data-umami-event","vuelo-skyscanner")',
                       landing)
 
+    def test_ryanair_bridge_has_valid_script_and_meta_in_head(self):
+        offer = Oferta(
+            origen="MAD", origen_nombre="Madrid", destino_iata="MLA",
+            destino="Malta", pais="Malta", fecha_ida="2027-01-29",
+            hora_ida="21:35", vuelo_ida="FR5382", precio_ida=22.21,
+            fecha_vuelta="2027-02-01", hora_vuelta="21:45",
+            vuelo_vuelta="FR268", precio_vuelta=22.99, noches=3,
+            total=45.2,
+            enlace="https://www.ryanair.com/es/es/trip/flights/select?originIata=MAD&destinationIata=MLA",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            escribir(offer, Config.cargar(None), Path(tmp), subcarpeta="",
+                     sin_fotos=True)
+            bridge = (Path(tmp) / "vuelo.html").read_text(encoding="utf-8")
+
+        self.assertNotIn("var s=;", bridge)
+        self.assertIn('var s="https://www.skyscanner.net/', bridge)
+        self.assertIn("location.replace(u)", bridge)
+        self.assertIn('</title><meta http-equiv="refresh"', bridge)
+
 
 if __name__ == "__main__":
     unittest.main()
