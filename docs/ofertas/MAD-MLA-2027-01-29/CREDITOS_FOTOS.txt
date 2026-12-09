@@ -1,0 +1,40 @@
+FOTOS DE LA OFERTA · créditos y licencias
+==============================================
+
+Unsplash: la API exige atribuir — pega el crédito corto en el pie
+o en el primer comentario.
+Pexels: uso libre, atribución no obligatoria (se agradece).
+Wikimedia Commons: crédito obligatorio para CC BY / CC BY-SA.
+
+1. act_1.jpg
+   Autor: William Jones
+   Fuente: unsplash · Licencia: Unsplash License (uso libre)
+   Ficha: https://unsplash.com/photos/a-group-of-people-standing-in-front-of-a-building-w6ofeIRJh1c?utm_source=recomendadorviajes&utm_medium=referral
+
+2. act_2.jpg
+   Autor: David Payne
+   Fuente: unsplash · Licencia: Unsplash License (uso libre)
+   Ficha: https://unsplash.com/photos/ornate-golden-ceiling-with-religious-frescoes-and-maltese-crosses-JI4s2cCuDN4?utm_source=recomendadorviajes&utm_medium=referral
+
+3. act_3.jpg
+   Autor: Anja Lee Ming Becker
+   Fuente: unsplash · Licencia: Unsplash License (uso libre)
+   Ficha: https://unsplash.com/photos/a-body-of-water-with-boats-in-it-rMeZw0BOhzc?utm_source=recomendadorviajes&utm_medium=referral
+
+4. act_4.jpg
+   Autor: Tânia Mousinho
+   Fuente: unsplash · Licencia: Unsplash License (uso libre)
+   Ficha: https://unsplash.com/photos/a-narrow-street-with-people-walking-down-it-SZ5O5VeY6yc?utm_source=recomendadorviajes&utm_medium=referral
+
+5. act_5.jpg
+   Autor: Intrepid
+   Fuente: unsplash · Licencia: Unsplash License (uso libre)
+   Ficha: https://unsplash.com/photos/narrow-stone-alleyway-with-buildings-and-blue-sky-HijTi5SIWYE?utm_source=recomendadorviajes&utm_medium=referral
+
+6. act_6.jpg
+   Autor: Luigi Muscat Filletti
+   Fuente: unsplash · Licencia: Unsplash License (uso libre)
+   Ficha: https://unsplash.com/photos/brown-and-white-wooden-wall-decor-h6gpwkKHqKk?utm_source=recomendadorviajes&utm_medium=referral
+
+Crédito corto para pegar:
+Fotos: William Jones, David Payne, Anja Lee Ming Becker, Tânia Mousinho, Intrepid, Luigi Muscat Filletti (unsplash)

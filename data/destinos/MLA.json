@@ -1,0 +1,120 @@
+{
+  "iata": "MLA",
+  "ciudad": "Malta",
+  "pais": "Malta",
+  "actualizado": "2026-12-09",
+  "resumen": "Un finde de piedra dorada, puertos históricos y mar: Valletta se recorre a pie, el ferry abre las Tres Ciudades y Mdina aporta la postal medieval. El vuelo llega muy tarde, así que la primera noche es solo para dormir.",
+  "actividades": [
+    {
+      "titulo": "Valletta y Upper Barrakka Gardens",
+      "gancho": "La capital entera es patrimonio mundial: bastiones, callejones barrocos y uno de los mejores miradores sobre el Grand Harbour.",
+      "zona": "Valletta",
+      "duracion": "2-3 h",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "Pasear por la ciudad y entrar a los jardines es gratis; la Saluting Battery, bajo el mirador, puede cobrar entrada.",
+      "foto": "Upper Barrakka Gardens Valletta Malta"
+    },
+    {
+      "titulo": "Concatedral de San Juan",
+      "gancho": "Por fuera apenas anuncia nada; por dentro es una explosión barroca con Caravaggio incluido en el oratorio.",
+      "zona": "Valletta",
+      "duracion": "1-2 h",
+      "coste": "ticket",
+      "cuando": "sábado por la mañana",
+      "nota": "Cierra domingos y festivos; comprueba horario antes de ir y entra con ropa adecuada para un lugar religioso.",
+      "foto": "St John's Co-Cathedral Valletta interior"
+    },
+    {
+      "titulo": "Ferry a las Tres Ciudades",
+      "gancho": "Cruzar el puerto en barco convierte el trayecto en paseo: Cospicua, Birgu y Senglea responden con murallas, callejones y vistas a Valletta.",
+      "zona": "Grand Harbour",
+      "duracion": "medio día",
+      "coste": "pago",
+      "cuando": "sábado por la tarde",
+      "nota": "El ferry Valletta-Cospicua funciona todo el día, pero en domingo tiene horario reducido; comprueba la última vuelta.",
+      "foto": "Three Cities Malta Grand Harbour Birgu"
+    },
+    {
+      "titulo": "Mdina, la ciudad silenciosa",
+      "gancho": "La antigua capital está amurallada en lo alto de Malta y sus calles parecen pensadas para perderse sin ruido ni coches.",
+      "zona": "Mdina",
+      "duracion": "2-3 h",
+      "coste": "gratis",
+      "cuando": "atardecer",
+      "nota": "Caminar por Mdina es gratis; los museos y la catedral cobran entrada. La luz del atardecer encadena muy bien con una cena en Rabat.",
+      "foto": "Mdina Malta silent city gate"
+    },
+    {
+      "titulo": "Rabat y las catacumbas de San Pablo",
+      "gancho": "Al lado de Mdina, Rabat baja literalmente bajo tierra: galerías excavadas en la roca y una capa romana menos turística que la postal.",
+      "zona": "Rabat",
+      "duracion": "1-2 h",
+      "coste": "ticket",
+      "cuando": "mañana",
+      "nota": "No conviene ir con claustrofobia ni esperar grandes salas: son pasadizos históricos bajo tierra.",
+      "foto": "St Paul's Catacombs Rabat Malta"
+    },
+    {
+      "titulo": "Marsaxlokk y sus luzzus",
+      "gancho": "El puerto pesquero llena la bahía de barcas pintadas con ojos y, en domingo, el mercado junto al paseo marítimo está en pleno pulso.",
+      "zona": "Marsaxlokk",
+      "duracion": "medio día",
+      "coste": "gratis",
+      "cuando": "domingo por la mañana",
+      "nota": "El mercado dominical se anima por la mañana y muchos puestos empiezan a recoger hacia mediodía; ve pronto y lleva algo de efectivo.",
+      "foto": "Marsaxlokk Malta luzzu fishing boats"
+    },
+    {
+      "titulo": "Blue Grotto y los acantilados del sur",
+      "gancho": "Cuevas marinas y agua tan azul que parece editada; incluso sin barco, el mirador deja una de las mejores fotos de la isla.",
+      "zona": "Wied iż-Żurrieq",
+      "duracion": "2-3 h",
+      "coste": "gratis",
+      "cuando": "lunes por la mañana",
+      "nota": "Mirar desde el acantilado es gratis; el paseo en barca depende del mar y es de pago. En invierno puede cancelarse por oleaje.",
+      "foto": "Blue Grotto Malta cliffs"
+    }
+  ],
+  "plan": [
+    {
+      "dia": "viernes",
+      "items": [
+        "Llegada a Malta muy avanzada la noche",
+        "Traslado directo al hotel y planificación de la mañana siguiente"
+      ]
+    },
+    {
+      "dia": "sábado",
+      "items": [
+        "Upper Barrakka Gardens y cañonazo del mediodía si cuadra",
+        "Concatedral de San Juan antes de su cierre",
+        "Ferry a las Tres Ciudades y paseo por Birgu al atardecer"
+      ]
+    },
+    {
+      "dia": "domingo",
+      "items": [
+        "Mercado de Marsaxlokk a primera hora",
+        "Comida junto al puerto",
+        "Mdina al atardecer y cena en Rabat"
+      ]
+    },
+    {
+      "dia": "lunes",
+      "items": [
+        "Blue Grotto por la mañana o Sliema si el mar está malo",
+        "Último paseo por Valletta",
+        "Salida hacia el aeropuerto con margen para el vuelo de las 21:45"
+      ]
+    }
+  ],
+  "avisos": [
+    "El vuelo de ida sale de Madrid a las 21:35 y llega ya muy tarde: reserva hotel pensando en entrada nocturna y no pongas actividad ese día.",
+    "MLA es el único aeropuerto de Malta; el bus Airport Direct TD4 conecta con Valletta y hay máquinas y venta de billetes en la terminal.",
+    "Malta usa euro y enchufes de tipo G, el modelo británico de tres clavijas: hace falta adaptador para cargadores españoles.",
+    "Se conduce por la izquierda; si solo vas a Valletta, Mdina y Marsaxlokk, el transporte público y los ferries suelen ser más prácticos que alquilar coche.",
+    "La Concatedral de San Juan cierra domingos y festivos, así que en este finde lo natural es visitarla el sábado o el lunes.",
+    "Enero es suave para estándares europeos, pero puede hacer viento y llover; la Blue Grotto depende del estado del mar."
+  ]
+}

@@ -53,7 +53,7 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apag
 <body>
 <main>
   <img class="hero" src="feed.jpg" alt="Turín, 3 noches desde 60 €">
-  <div id="estado-oferta" class="aviso estado">OFERTA VIGENTE · verifica el precio antes de reservar.</div><h1>Turín</h1>
+  <div id="estado-oferta" class="aviso estado">OFERTA CADUCADA · consulta las ofertas actuales.</div><h1>Turín</h1>
   <p class="sub">vie 11 dic → lun 14 dic · 3 noches · desde Madrid</p>
   <div class="precio"><b>60 €</b><span>ida y vuelta por persona</span></div>
 
@@ -94,7 +94,7 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apag
     <br><br>
     Vuelo comprobado el 02/12/2026 08:14. Los precios cambian, a veces en horas.
   </div>
-</main>
+<a class="cta principal" href="../../" rel="noopener">Ver ofertas recientes</a></main>
 
 <script>document.getElementById("cta-vuelo").addEventListener("click",function(){try{sessionStorage.setItem("vuelo-visto","1")}catch(e){}});document.addEventListener("visibilitychange",function(){if(!document.hidden){try{if(sessionStorage.getItem("vuelo-visto")==="1")document.body.classList.add("de-vuelta")}catch(e){}}});</script>
 </body>
