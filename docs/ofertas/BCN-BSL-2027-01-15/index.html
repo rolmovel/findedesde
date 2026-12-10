@@ -68,7 +68,7 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apag
 <main>
   <img class="hero" src="feed.jpg" alt="Basilea, 3 noches desde 45 € saliendo de Barcelona">
   <div class="desde">✈ Sale de <b>Barcelona · BCN</b></div>
-  <div id="estado-oferta" class="aviso estado">OFERTA VIGENTE · verifica el precio antes de reservar.</div><h1>Basilea</h1>
+  <div id="estado-oferta" class="aviso estado">OFERTA CADUCADA · consulta las ofertas actuales.</div><h1>Basilea</h1>
   <p class="sub">vie 15 ene → lun 18 ene · 3 noches · Vueling</p>
   <div class="precio"><b>45 €</b><span>ida y vuelta por persona</span></div>
 
@@ -110,7 +110,7 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apag
     <br><br>
     Vuelo comprobado el 03/12/2026 08:19. Los precios cambian, a veces en horas.
   </div>
-</main>
+<a class="cta principal" href="../../" rel="noopener">Ver ofertas recientes</a></main>
 <script>document.getElementById("cta-vuelo").addEventListener("click",function(){try{sessionStorage.setItem("vuelo-visto","1")}catch(e){}});document.addEventListener("visibilitychange",function(){if(!document.hidden){try{if(sessionStorage.getItem("vuelo-visto")==="1")document.body.classList.add("de-vuelta")}catch(e){}}});</script>
 <script>(function(){var ua=navigator.userAgent||"";var androidChrome=/Android/i.test(ua)&&/Chrome|Chromium|CriOS|EdgA|SamsungBrowser|OPR/i.test(ua);if(!androidChrome)return;var cta=document.getElementById("cta-vuelo");if(cta){cta.textContent="Buscar vuelo en Skyscanner · luego el hotel aquí";cta.setAttribute("data-umami-event","vuelo-skyscanner");}var sky=document.getElementById("cta-skyscanner");if(sky)sky.style.display="none";})();</script>
 </body>

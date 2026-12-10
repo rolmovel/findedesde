@@ -1,0 +1,114 @@
+{
+  "iata": "MRS",
+  "ciudad": "Marsella",
+  "pais": "Francia",
+  "actualizado": "2026-12-10",
+  "resumen": "Un finde mediterráneo de puerto, barrios con carácter y miradores sobre el mar: el Vieux-Port ordena la ciudad, Le Panier y el Mucem concentran la parte histórica y Notre-Dame de la Garde da la gran panorámica.",
+  "actividades": [
+    {
+      "titulo": "Vieux-Port y su mercado de pescado",
+      "gancho": "El puerto viejo es el centro de gravedad de Marsella: barcas, terrazas, gaviotas y la ciudad moviéndose alrededor del agua.",
+      "zona": "Vieux-Port",
+      "duracion": "1-2 h",
+      "coste": "gratis",
+      "cuando": "mañana o al atardecer",
+      "nota": "Pasear es gratis; el pequeño mercado de pescado se anima por la mañana y depende de la actividad del día.",
+      "foto": "Vieux Port Marseille boats"
+    },
+    {
+      "titulo": "Le Panier y la Cathédrale de la Major",
+      "gancho": "El barrio más viejo de la ciudad sube en callejones estrechos hasta una catedral de rayas blancas y verdes junto al mar.",
+      "zona": "Le Panier",
+      "duracion": "2-3 h",
+      "coste": "gratis",
+      "cuando": "tarde",
+      "nota": "Perderse por Le Panier y ver la Major por fuera es gratis; si entras, respeta misas y celebraciones.",
+      "foto": "Le Panier Marseille cathedral Major"
+    },
+    {
+      "titulo": "Mucem y Fort Saint-Jean",
+      "gancho": "Arquitectura contemporánea junto a un fuerte histórico, con pasarelas sobre el mar y uno de los mejores paseos de la ciudad.",
+      "zona": "J4 / Fort Saint-Jean",
+      "duracion": "2-3 h",
+      "coste": "ticket",
+      "cuando": "sábado por la mañana",
+      "nota": "Las exposiciones son de pago, pero los espacios exteriores y jardines son de acceso libre; el Mucem cierra los martes.",
+      "foto": "Mucem Fort Saint Jean Marseille"
+    },
+    {
+      "titulo": "Notre-Dame de la Garde",
+      "gancho": "La basilique vigila Marsella desde lo alto: subir cuesta, pero la panorámica de puerto, tejados y Mediterráneo lo compensa.",
+      "zona": "Colina de la Garde",
+      "duracion": "1-2 h",
+      "coste": "gratis",
+      "cuando": "mañana o antes del atardecer",
+      "nota": "La entrada a la basílica es gratuita. Se puede subir andando por una cuesta fuerte o en el bus 60 desde el centro.",
+      "foto": "Basilique Notre-Dame de la Garde Marseille France"
+    },
+    {
+      "titulo": "Vallon des Auffes y Corniche Kennedy",
+      "gancho": "Un pequeño puerto escondido bajo un puente y una cornisa hecha para caminar mirando el mar: Marsella sin postureo.",
+      "zona": "Corniche Kennedy",
+      "duracion": "1-2 h",
+      "coste": "gratis",
+      "cuando": "atardecer",
+      "nota": "El paseo es gratis; si sopla mistral, el viento puede ser muy intenso junto al mar.",
+      "foto": "Vallon des Auffes Marseille"
+    },
+    {
+      "titulo": "Cours Julien y el Marsella alternativo",
+      "gancho": "Murales, tiendas independientes y terrazas en el barrio creativo: el contrapunto perfecto a la postal del puerto.",
+      "zona": "Cours Julien",
+      "duracion": "1-2 h",
+      "coste": "gratis",
+      "cuando": "noche",
+      "nota": "Caminar y ver el arte urbano es gratis; las cenas y copas son de pago y los locales se animan por la noche.",
+      "foto": "Cours Julien Marseille street art"
+    },
+    {
+      "titulo": "Castillo de If e islas de Frioul",
+      "gancho": "La fortaleza de El conde de Montecristo aparece en mitad de la bahía, con vistas limpias de Marsella desde el mar.",
+      "zona": "Bahía de Marsella",
+      "duracion": "medio día",
+      "coste": "pago",
+      "cuando": "mañana, si el mar lo permite",
+      "nota": "Hay que pagar el barco y, en su caso, la entrada del castillo; el castillo cierra los lunes y los barcos pueden cancelarse por mal tiempo.",
+      "foto": "Chateau d'If Marseille island"
+    }
+  ],
+  "plan": [
+    {
+      "dia": "viernes",
+      "items": [
+        "Llegada a MRS y traslado en la lanzadera A1 hasta Saint-Charles",
+        "Check-in y primer paseo por el Vieux-Port",
+        "Le Panier y la Cathédrale de la Major antes de cenar"
+      ]
+    },
+    {
+      "dia": "sábado",
+      "items": [
+        "Notre-Dame de la Garde a primera hora",
+        "Mucem y Fort Saint-Jean, entrando a las exposiciones si interesa",
+        "Vallon des Auffes y Corniche Kennedy al atardecer",
+        "Cena por Cours Julien"
+      ]
+    },
+    {
+      "dia": "domingo",
+      "items": [
+        "Desayuno cerca del hotel sin alejarse del centro",
+        "Salida temprano hacia Saint-Charles para tomar la A1 al aeropuerto",
+        "Vuelo de vuelta a Valencia a las 11:45"
+      ]
+    }
+  ],
+  "avisos": [
+    "MRS está en Marignane, fuera de la ciudad: la línea A1 une el aeropuerto con la estación de Marseille Saint-Charles y el trayecto puede variar mucho según el tráfico.",
+    "La vuelta sale el domingo a las 11:45, así que ese día no da tiempo a Calanques ni barcos: trátalo como jornada de aeropuerto.",
+    "El mistral puede soplar con fuerza incluso con sol; en invierno conviene una capa cortavientos, especialmente en la cornisa y cerca del mar.",
+    "El Mucem cierra los martes, pero este finde cae abierto; las exposiciones son de pago y los espacios exteriores se pueden pasear gratis.",
+    "El Castillo de If cierra los lunes y depende del estado del mar; si lo metes en un viaje más largo, comprueba los barcos antes de ir.",
+    "En enero anochece pronto: guarda Notre-Dame de la Garde y la Corniche para las horas centrales o el atardecer, no para después de cenar."
+  ]
+}

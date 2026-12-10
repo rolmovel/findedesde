@@ -1,0 +1,40 @@
+FOTOS DE LA OFERTA · créditos y licencias
+==============================================
+
+Unsplash: la API exige atribuir — pega el crédito corto en el pie
+o en el primer comentario.
+Pexels: uso libre, atribución no obligatoria (se agradece).
+Wikimedia Commons: crédito obligatorio para CC BY / CC BY-SA.
+
+1. act_1.jpg
+   Autor: Lara Schipperen
+   Fuente: unsplash · Licencia: Unsplash License (uso libre)
+   Ficha: https://unsplash.com/photos/white-and-blue-boat-on-dock-during-daytime-VXZF0vQaIlw?utm_source=recomendadorviajes&utm_medium=referral
+
+2. act_2.jpg
+   Autor: Bruno Couleau
+   Fuente: commons · Licencia: CC BY-SA 4.0
+   Ficha: https://commons.wikimedia.org/wiki/File:La_Cath%C3%A9drale_de_la_Major_(Marseille).jpg
+
+3. act_3.jpg
+   Autor: Lara Schipperen
+   Fuente: unsplash · Licencia: Unsplash License (uso libre)
+   Ficha: https://unsplash.com/photos/white-concrete-building-near-body-of-water-during-daytime-bEFlh8CWYuE?utm_source=recomendadorviajes&utm_medium=referral
+
+4. act_4.jpg
+   Autor: Kaja Sariwating
+   Fuente: unsplash · Licencia: Unsplash License (uso libre)
+   Ficha: https://unsplash.com/photos/a-large-building-on-top-of-a-hill-KcSnEmBRW-A?utm_source=recomendadorviajes&utm_medium=referral
+
+5. act_5.jpg
+   Autor: Celia reveille
+   Fuente: unsplash · Licencia: Unsplash License (uso libre)
+   Ficha: https://unsplash.com/photos/boats-in-a-harbor-with-colorful-buildings-and-a-cliff-hHCZAWNh6oc?utm_source=recomendadorviajes&utm_medium=referral
+
+6. act_6.jpg
+   Autor: Lal Smile
+   Fuente: unsplash · Licencia: Unsplash License (uso libre)
+   Ficha: https://unsplash.com/photos/a-painting-of-a-boat-on-a-street-5p_Qs-pKsKo?utm_source=recomendadorviajes&utm_medium=referral
+
+Crédito corto para pegar:
+Fotos: Lara Schipperen, Bruno Couleau, Kaja Sariwating, Celia reveille, Lal Smile (unsplash, commons)
