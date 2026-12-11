@@ -1,0 +1,91 @@
+{
+  "iata": "MXP",
+  "ciudad": "Milán",
+  "pais": "Italia",
+  "actualizado": "2026-12-11",
+  "resumen": "Viernes tarde y sábado completo en Milán: Duomo, Galleria, Brera, Castello Sforzesco y Navigli. El domingo solo hay vuelta, a las 06:30.",
+  "actividades": [
+    {
+      "titulo": "Duomo de Milán y azotea",
+      "gancho": "Agujas de mármol tan cerca que parecen encaje; la azotea es la forma más clara de entender la escala de la catedral.",
+      "zona": "Piazza del Duomo",
+      "duracion": "2 h",
+      "coste": "ticket",
+      "cuando": "mañana",
+      "nota": "La entrada a la catedral y la subida a la azotea se venden por separado; reserva franja si puedes.",
+      "foto": "Milan Duomo rooftop"
+    },
+    {
+      "titulo": "Galleria Vittorio Emanuele II",
+      "gancho": "El salón de Milán: cúpula de cristal, mosaicos y escaparates que convierten pasear en ceremonia.",
+      "zona": "Junto al Duomo",
+      "duracion": "45 min",
+      "coste": "gratis",
+      "cuando": "mañana o noche",
+      "nota": "Cruzarla es gratis; tomar algo dentro ya es turismo de presupuesto flexible.",
+      "foto": "Galleria Vittorio Emanuele II Milan"
+    },
+    {
+      "titulo": "Brera y su pinacoteca",
+      "gancho": "Un barrio de calles estrechas y uno de los museos de arte italiano más importantes, sin la multitud del Duomo.",
+      "zona": "Brera",
+      "duracion": "2-3 h",
+      "coste": "ticket",
+      "cuando": "tarde",
+      "nota": "El barrio se puede pasear gratis; la Pinacoteca di Brera es de pago y conviene reservar.",
+      "foto": "Brera district Milan"
+    },
+    {
+      "titulo": "Castello Sforzesco y Parco Sempione",
+      "gancho": "Fortaleza, patios abiertos y un parque detrás: la pausa monumental antes de entrar en modo aperitivo.",
+      "zona": "Castello",
+      "duracion": "1-2 h",
+      "coste": "gratis",
+      "cuando": "tarde",
+      "nota": "Los patios y el parque son gratis; los museos del castillo cobran entrada.",
+      "foto": "Castello Sforzesco Milan"
+    },
+    {
+      "titulo": "Navigli al atardecer",
+      "gancho": "Los canales pierden la pose de postal y se llenan de milaneses buscando aperitivo al caer el día.",
+      "zona": "Navigli",
+      "duracion": "2 h",
+      "coste": "gratis",
+      "cuando": "atardecer y noche",
+      "nota": "Pasear es gratis; el aperitivo es pago y en fin de semana conviene llegar pronto o reservar.",
+      "foto": "Naviglio Grande Milan canal"
+    }
+  ],
+  "plan": [
+    {
+      "dia": "viernes",
+      "items": [
+        "Llegada a Malpensa a las 15:15 y traslado al centro",
+        "Piazza del Duomo y Galleria Vittorio Emanuele II al atardecer",
+        "Cena o aperitivo por el centro o Brera"
+      ]
+    },
+    {
+      "dia": "sábado",
+      "items": [
+        "Duomo por dentro y azotea por la mañana",
+        "Galleria y La Scala",
+        "Brera y su pinacoteca al mediodía",
+        "Castello Sforzesco y Parco Sempione por la tarde",
+        "Navigli al atardecer"
+      ]
+    },
+    {
+      "dia": "domingo",
+      "items": [
+        "Solo vuelta: salida del centro de madrugada para el vuelo de las 06:30 MXP → MAD, llegada a las 09:10"
+      ]
+    }
+  ],
+  "avisos": [
+    "Malpensa está lejos del centro: Malpensa Express unos 37 minutos a Milano Cadorna o unos 50 a Milano Centrale; autobuses a Milano Centrale de unos 50 minutos.",
+    "La vuelta sale a las 06:30 del domingo: salir del centro de madrugada y comprobar el transporte la noche anterior.",
+    "La última cena de Leonardo exige reserva anticipada, a menudo con semanas de antelación.",
+    "Precio visto el 11/12/2026 en Skyscanner vía Booking.com (35 € en Wizz Air), habitual unos 80 €. Puede cambiar; equipaje no incluido en las opciones vistas."
+  ]
+}

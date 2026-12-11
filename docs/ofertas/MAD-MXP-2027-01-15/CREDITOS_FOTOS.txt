@@ -1,0 +1,36 @@
+FOTOS DE LA OFERTA · créditos y licencias
+==============================================
+
+Las fotos de esta página reutilizan las ya publicadas en la oferta
+MAD-BGY-2027-01-15 (fotos/act_2.jpg a act_6.jpg), para no duplicar
+archivos binarios en el repositorio.
+
+Unsplash: la API exige atribuir — pega el crédito corto en el pie
+o en el primer comentario.
+Pexels: uso libre, atribución no obligatoria (se agradece).
+
+1. Duomo de Milán y azotea (act_2.jpg)
+   Autor: Mikita Yo
+   Fuente: unsplash · Licencia: Unsplash License (uso libre)
+
+2. Galleria Vittorio Emanuele II (act_3.jpg)
+   Autor: Jordan Pulmano
+   Fuente: unsplash · Licencia: Unsplash License (uso libre)
+
+3. Brera y su pinacoteca (act_4.jpg)
+   Autor: Szymon Fischer
+   Fuente: unsplash · Licencia: Unsplash License (uso libre)
+
+4. Castello Sforzesco y Parco Sempione (act_5.jpg)
+   Autor: Federico Di Dio photography
+   Fuente: unsplash · Licencia: Unsplash License (uso libre)
+
+5. Navigli al atardecer (act_6.jpg)
+   Autor: Szymon Fischer
+   Fuente: unsplash · Licencia: Unsplash License (uso libre)
+
+Fotos del Reel de Instagram (Pexels): Duomo por Mihaela Claudia
+Puscas, Lukas Lussi y Gil Garza.
+
+Crédito corto para pegar:
+Fotos: Mikita Yo, Jordan Pulmano, Szymon Fischer, Federico Di Dio photography (unsplash)
