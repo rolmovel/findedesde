@@ -1,0 +1,88 @@
+{
+  "iata": "NAP",
+  "ciudad": "Nápoles",
+  "pais": "Italia",
+  "actualizado": "2026-12-14",
+  "resumen": "Viernes noche y sábado completo en Nápoles: centro histórico, Piazza del Plebiscito, Castel Sant'Elmo y el puerto con el Vesubio al fondo. El domingo la vuelta sale a las 09:25.",
+  "actividades": [
+    {
+      "titulo": "Centro histórico y Spaccanapoli",
+      "gancho": "La calle que parte la ciudad en dos: iglesias, talleres, pizza al paso y el Nápoles que no se detiene nunca.",
+      "zona": "Centro histórico",
+      "duracion": "2-3 h",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "Pasear es gratis; entra en alguna iglesia si está abierta y prueba la pizza frita o a portafoglio.",
+      "foto": "Naples historic centre street"
+    },
+    {
+      "titulo": "Piazza del Plebiscito y Palacio Real",
+      "gancho": "La plaza grande de Nápoles, con la columnata semicircular de San Francesco di Paola y el Palacio Real enfrente.",
+      "zona": "Plebiscito",
+      "duracion": "1 h",
+      "coste": "gratis",
+      "cuando": "mañana o tarde",
+      "nota": "La plaza es gratis; el Palacio Real se visita con entrada.",
+      "foto": "Piazza del Plebiscito Naples"
+    },
+    {
+      "titulo": "Castel Sant'Elmo y el Vomero",
+      "gancho": "La fortaleza sobre la colina: la mejor panorámica de la bahía, el puerto y el Vesubio en un solo vistazo.",
+      "zona": "Vomero",
+      "duracion": "1-2 h",
+      "coste": "ticket",
+      "cuando": "tarde",
+      "nota": "Sube en funicular al Vomero y baja andando si te quedan piernas; comprueba el horario del castillo.",
+      "foto": "Castel Sant'Elmo Naples"
+    },
+    {
+      "titulo": "Puerto, Castel Nuovo y el Vesubio",
+      "gancho": "Desde el puerto se entiende la postal: barcos, el Castel Nuovo y el Vesubio cerrando la bahía.",
+      "zona": "Puerto",
+      "duracion": "1 h",
+      "coste": "gratis",
+      "cuando": "atardecer",
+      "nota": "El paseo junto al mar hacia Santa Lucia es gratis y es el mejor cierre del sábado.",
+      "foto": "Naples harbor Vesuvius"
+    },
+    {
+      "titulo": "Callejuelas y ropa tendida",
+      "gancho": "Balcones, tendales y altares improvisados: perderse sin rumbo por las callejuelas es parte del plan.",
+      "zona": "Centro",
+      "duracion": "1-2 h",
+      "coste": "gratis",
+      "cuando": "tarde",
+      "nota": "Ve sin prisa y con el móvil guardado en los cruces: las motos aparecen de todas partes.",
+      "foto": "Naples alley laundry"
+    }
+  ],
+  "plan": [
+    {
+      "dia": "viernes",
+      "items": [
+        "Llegada a Nápoles a las 21:25 y traslado al centro",
+        "Cena tardía: pizza napolitana cerca del centro histórico"
+      ]
+    },
+    {
+      "dia": "sábado",
+      "items": [
+        "Centro histórico y Spaccanapoli por la mañana",
+        "Piazza del Plebiscito y Palacio Real",
+        "Castel Sant'Elmo y el Vomero por la tarde",
+        "Paseo por el puerto y Santa Lucia al atardecer"
+      ]
+    },
+    {
+      "dia": "domingo",
+      "items": [
+        "Solo vuelta: salida temprano para el vuelo de las 09:25 NAP → BCN, llegada a las 11:25"
+      ]
+    }
+  ],
+  "avisos": [
+    "La llegada del viernes es a las 21:25: el viaje real es el sábado completo, con cena el viernes y vuelta el domingo por la mañana.",
+    "Tarifa Basic de Ryanair: solo bolsa pequeña de 40x30x20 cm bajo el asiento. La maleta de cabina de 10 kg se paga aparte.",
+    "Precio verificado el 14/12/2026 en Ryanair (36,42 € ida y vuelta); Google Flights daba 37 € y un rango habitual de 45-155 € para viajes similares. Puede cambiar: compruébalo antes de reservar."
+  ]
+}
