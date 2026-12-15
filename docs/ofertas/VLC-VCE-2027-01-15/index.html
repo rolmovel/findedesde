@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Venecia desde Valencia · 45 € ida y vuelta</title>
+<meta name="description" content="Venecia, 2 noches saliendo de Valencia (VLC) desde 45 €. Vuelo y hotel para las mismas fechas.">
+<style>
+:root{--fondo:#0a131a;--fondo2:#112c36;--acento:#ffcd5c;--texto:#f6f8fa;--apagado:#92a3af}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(180deg,var(--fondo),var(--fondo2) 60%,var(--fondo));
+ color:var(--texto);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+ min-height:100vh;padding:24px 18px 48px;display:flex;justify-content:center}
+main{width:100%;max-width:420px}
+img.hero{width:100%;border-radius:16px;display:block;margin-bottom:22px}
+h1{font-size:30px;line-height:1.1;letter-spacing:-.5px;margin-bottom:6px}
+.sub{color:var(--apagado);font-size:15px;margin-bottom:20px}
+.precio{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.precio b{font-size:52px;color:var(--acento);letter-spacing:-2px}
+.precio span{color:var(--apagado);font-size:15px}
+.cta{display:block;text-align:center;text-decoration:none;border-radius:14px;
+ padding:17px;font-weight:700;font-size:17px;margin-top:14px}
+.principal{background:var(--acento);color:#0c161c}
+.secundario{background:transparent;color:var(--texto);border:1.5px solid rgba(255,255,255,.22)}
+.secundario:hover{border-color:var(--acento)}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apagado);
+ margin:30px 0 6px;font-weight:600}
+.detalle{color:var(--apagado);font-size:13px;line-height:1.6;margin-top:22px}
+.detalle strong{color:var(--texto)}
+.aviso{background:rgba(255,255,255,.05);border-left:3px solid var(--acento);
+ padding:14px 16px;border-radius:8px;font-size:13px;line-height:1.55;color:var(--apagado);margin-top:26px}
+.acts{list-style:none;margin-top:8px}
+.acts li{display:flex;gap:13px;align-items:flex-start;
+ padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.acts li:last-child{border-bottom:0}
+.acts img{width:76px;height:76px;object-fit:cover;border-radius:12px;flex:none}
+.acts .txt{flex:1;min-width:0}
+.acts strong{display:block;font-size:15.5px;margin-bottom:3px}
+.acts span{color:var(--apagado);font-size:14px;line-height:1.5}
+.creditos{color:var(--apagado);font-size:11.5px;line-height:1.5;margin-top:10px}
+.plan{margin-top:12px;font-size:14px;color:var(--apagado);line-height:1.7}
+.plan b{color:var(--texto)}
+.paso{position:relative;margin-top:26px}
+.paso .cta{margin-top:0}
+.paso .cta+.cta{margin-top:14px}
+.num{position:absolute;top:-11px;left:14px;z-index:1;background:var(--acento);
+ color:#0c161c;font-size:11px;font-weight:800;letter-spacing:1.1px;
+ padding:4px 10px;border-radius:20px}
+.desde{display:inline-block;background:rgba(255,205,92,.14);
+ border:1px solid rgba(255,205,92,.55);color:var(--acento);font-size:13px;
+ font-weight:800;letter-spacing:1.1px;text-transform:uppercase;
+ padding:7px 14px;border-radius:20px;margin:0 0 14px}
+.desde b{margin-left:2px}
+.regreso{display:none;background:var(--acento);color:#0c161c;border-radius:14px;
+ padding:16px 18px;font-size:16px;font-weight:700;line-height:1.45;margin:26px 0 4px}
+.regreso small{display:block;font-weight:500;font-size:13.5px;margin-top:5px;opacity:.75}
+.de-vuelta .regreso{display:block}
+.de-vuelta img.hero{display:none}
+.de-vuelta .desde,.de-vuelta h1,.de-vuelta .sub,.de-vuelta .precio{opacity:.55}
+.de-vuelta img.hero~.desde{margin-top:0}
+.de-vuelta .paso-vuelo{opacity:.35}
+.de-vuelta .paso-vuelo .cta{padding:12px;font-size:14px;font-weight:600}
+.de-vuelta .paso-hotel .cta{box-shadow:0 0 0 2.5px rgba(255,255,255,.85),0 6px 22px rgba(255,205,92,.35)}
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="cbfe44c9-efd6-499c-8f53-76c314d7ea6e"></script>
+</head>
+<body>
+<main>
+  <img class="hero" src="https://images.pexels.com/photos/20052608/pexels-photo-20052608/free-photo-of-canal-grande-and-buildings-around-in-venice.jpeg?auto=compress&cs=tinysrgb&w=1260" alt="Venecia, 2 noches desde 45 € saliendo de Valencia">
+  <div class="desde">✈ Sale de <b>Valencia · VLC</b></div>
+  <div id="estado-oferta" class="aviso estado">OFERTA VIGENTE · verifica el precio antes de reservar.</div><h1>Venecia</h1>
+  <p class="sub">vie 15 ene → dom 17 ene · 2 noches · Wizz Air Malta</p>
+  <div class="precio"><b>45 €</b><span>ida y vuelta por persona</span></div>
+
+  <h2>Resérvalo en dos pasos</h2>
+  <div class="paso paso-vuelo">
+    <span class="num">PASO 1 · VUELO VLC → VCE</span>
+    <a class="cta principal" id="cta-vuelo" data-umami-event="vuelo"
+       href="vuelo.html?v=skyscanner-1" rel="noopener">
+      Ver el vuelo · luego el hotel aquí
+    </a>
+    <p class="detalle" style="margin-top:12px">Elige la <strong>ida del vie 15 ene a las 12:45 (VLC → VCE 15:00, W46746) y la vuelta del dom 17 ene a las 09:50 (VCE → VLC 12:05, W46745)</strong>, directos con Wizz Air Malta. El enlace abre la búsqueda de Skyscanner con la ruta y las fechas puestas; el precio de 45 € es la tarifa Basic de la aerolínea vista allí el 15/12/2026.</p>
+
+  </div>
+  <div class="regreso">¿Ya tienes el vuelo? Solo te falta el hotel en Venecia
+    <small>Para las mismas fechas, del paso 2 aquí abajo ↓</small>
+  </div>
+  <div class="paso paso-hotel">
+    <span class="num">PASO 2 · HOTEL</span>
+    <a class="cta principal" href="https://www.booking.com/searchresults.es.html?ss=Venecia&amp;checkin=2027-01-15&amp;checkout=2027-01-17&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=EUR&amp;aid=&amp;label=ig-vlc-vce-0115" rel="nofollow noopener" data-umami-event="hotel">Reservar hotel en Booking</a>
+  </div>
+
+  <h2>Qué hacer en Venecia</h2><ul class="acts"><li><img src="https://images.pexels.com/photos/31428704/pexels-photo-31428704/free-photo-of-st-mark-s-square-in-venice-on-a-clear-day.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Plaza de San Marcos y la basílica" loading="lazy"><div class="txt"><strong>Plaza de San Marcos y la basílica</strong><span>La plaza, el campanile y los mosaicos dorados de la basílica: Venecia en su versión más postal, mejor a primera o última hora.</span></div></li>
+<li><img src="https://images.pexels.com/photos/39345442/pexels-photo-39345442/free-photo-of-picturesque-view-of-rialto-bridge-in-venice.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Puente de Rialto y Gran Canal" loading="lazy"><div class="txt"><strong>Puente de Rialto y Gran Canal</strong><span>El puente de piedra que cruza el Gran Canal, con el mercado al lado y las góndolas pasando por debajo.</span></div></li>
+<li><img src="https://images.pexels.com/photos/18858501/pexels-photo-18858501/free-photo-of-colored-facades-of-houses-by-canal.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Burano, casas de colores" loading="lazy"><div class="txt"><strong>Burano, casas de colores</strong><span>La isla de las casas pintadas de colores imposibles: cada calle es una foto y no hay dos fachadas iguales.</span></div></li>
+<li><img src="https://images.pexels.com/photos/16866752/pexels-photo-16866752/free-photo-of-gondolas-on-canal-in-venice.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Canales y góndolas sin rumbo" loading="lazy"><div class="txt"><strong>Canales y góndolas sin rumbo</strong><span>Perderse por Cannaregio y Dorsoduro, donde Venecia sigue siendo barrio y no decorado.</span></div></li>
+<li><img src="https://images.pexels.com/photos/20052608/pexels-photo-20052608/free-photo-of-canal-grande-and-buildings-around-in-venice.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Gran Canal en vaporetto" loading="lazy"><div class="txt"><strong>Gran Canal en vaporetto</strong><span>La línea 1 recorre el Gran Canal entero entre palacios: el mejor paseo en barco sin pagar un tour.</span></div></li></ul><p class="creditos">Fotos: Ozan Tabakoğlu, Gotta Be Worth It, Helena Jankovičová Kováčová, Efrem Efre (Pexels)</p><h2>El plan</h2><div class="plan"><div><b>Viernes:</b> Llegada a Venecia Marco Polo a las 15:00 y traslado al centro · Plaza de San Marcos y la basílica a última hora de la tarde · Paseo nocturno por los canales y cena de cicchetti</div><div><b>Sábado:</b> Burano por la mañana, casas de colores sin prisa · Puente de Rialto y el mercado a la vuelta · Cannaregio y Dorsoduro por la tarde, perdiéndose sin rumbo · Gran Canal en vaporetto al atardecer</div><div><b>Domingo:</b> Solo vuelta: salida temprano para el vuelo de las 09:50 VCE → VLC, llegada a las 12:05. Sin visitas el domingo</div></div><div class="aviso">La vuelta del domingo sale a las 09:50, así que el viaje real es el viernes por la tarde y el sábado completo.<br>Tarifa Basic de Wizz Air: solo bolsa pequeña de 40x30x20 cm (máx. 10 kg) bajo el asiento. Sin maleta de cabina para el compartimento superior; se paga aparte y puede subir mucho el total.<br>Enero en Venecia es frío y puede haber niebla y acqua alta: calzado impermeable y abrigo de verdad.<br>El precio se verificó el 15/12/2026 en Skyscanner y Google Vuelos: 45 € ida y vuelta en tarifa Basic de Wizz Air Malta. Google marcaba precios bajos frente a un rango habitual de 75-210 € para viajes similares, así que está un 40% por debajo incluso del mínimo habitual. En Skyscanner también aparecía a 40 € con Booking.com, pero sin equipaje de mano confirmado; la web de Wizz Air daba error ese día. Los precios pueden cambiar: compruébalo antes de reservar.</div>
+
+  <h2>Solo te falta el hotel</h2>
+  <a class="cta principal" href="https://www.booking.com/searchresults.es.html?ss=Venecia&amp;checkin=2027-01-15&amp;checkout=2027-01-17&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=EUR&amp;aid=&amp;label=ig-vlc-vce-0115" rel="nofollow noopener" data-umami-event="hotel-final">Reservar hotel en Booking</a>
+
+  <p class="detalle">
+    <strong>Ojo:</strong> el vuelo y el hotel se reservan por separado, cada uno en su
+    web. Así ves el precio real de cada cosa y eliges tú.
+  </p>
+
+  <div class="aviso">
+    Los enlaces de hotel son directos al buscador: todavía no llevan identificador de afiliado configurado.
+    <br><br>
+    Vuelo comprobado el 15/12/2026. Los precios cambian, a veces en horas.
+  </div>
+</main>
+<script>document.getElementById("cta-vuelo").addEventListener("click",function(){try{sessionStorage.setItem("vuelo-visto","1")}catch(e){}});document.addEventListener("visibilitychange",function(){if(!document.hidden){try{if(sessionStorage.getItem("vuelo-visto")==="1")document.body.classList.add("de-vuelta")}catch(e){}}});</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+{
+  "iata": "VCE",
+  "ciudad": "Venecia",
+  "pais": "Italia",
+  "actualizado": "2026-12-15",
+  "resumen": "Viernes tarde y sábado completo en Venecia: San Marcos, Rialto, Burano y los canales de Cannaregio y Dorsoduro. El domingo la vuelta sale a las 09:50.",
+  "actividades": [
+    {
+      "titulo": "Plaza de San Marcos y la basílica",
+      "gancho": "La plaza, el campanile y los mosaicos dorados de la basílica: Venecia en su versión más postal, mejor a primera o última hora.",
+      "zona": "San Marco",
+      "duracion": "2 h",
+      "coste": "gratis",
+      "cuando": "tarde",
+      "nota": "La plaza es gratis; la basílica y el campanile se visitan con entrada y conviene reservar.",
+      "foto": "Venice St Mark square"
+    },
+    {
+      "titulo": "Puente de Rialto y Gran Canal",
+      "gancho": "El puente de piedra que cruza el Gran Canal, con el mercado al lado y las góndolas pasando por debajo.",
+      "zona": "Rialto",
+      "duracion": "1 h",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "Cruzar el puente es gratis; el mercado de Rialto funciona por la mañana.",
+      "foto": "Rialto Bridge Venice"
+    },
+    {
+      "titulo": "Burano, casas de colores",
+      "gancho": "La isla de las casas pintadas de colores imposibles: cada calle es una foto y no hay dos fachadas iguales.",
+      "zona": "Burano",
+      "duracion": "medio día",
+      "coste": "pago",
+      "cuando": "mañana",
+      "nota": "Se llega en vaporetto desde Venecia; el billete de transporte se paga aparte.",
+      "foto": "Burano colorful houses"
+    },
+    {
+      "titulo": "Canales y góndolas sin rumbo",
+      "gancho": "Perderse por Cannaregio y Dorsoduro, donde Venecia sigue siendo barrio y no decorado.",
+      "zona": "Cannaregio y Dorsoduro",
+      "duracion": "2-3 h",
+      "coste": "gratis",
+      "cuando": "tarde",
+      "nota": "Pasear es gratis; la góndola es opcional y se paga aparte, acuerda el precio antes.",
+      "foto": "Venice gondola canal"
+    },
+    {
+      "titulo": "Gran Canal en vaporetto",
+      "gancho": "La línea 1 recorre el Gran Canal entero entre palacios: el mejor paseo en barco sin pagar un tour.",
+      "zona": "Gran Canal",
+      "duracion": "1 h",
+      "coste": "pago",
+      "cuando": "atardecer",
+      "nota": "Necesitas billete de vaporetto; si vas a moverte mucho, valora el pase de transporte.",
+      "foto": "Venice Grand Canal"
+    }
+  ],
+  "plan": [
+    {
+      "dia": "viernes",
+      "items": [
+        "Llegada a Venecia Marco Polo a las 15:00 y traslado al centro",
+        "Plaza de San Marcos y la basílica a última hora de la tarde",
+        "Paseo nocturno por los canales y cena de cicchetti"
+      ]
+    },
+    {
+      "dia": "sábado",
+      "items": [
+        "Burano por la mañana, casas de colores sin prisa",
+        "Puente de Rialto y el mercado a la vuelta",
+        "Cannaregio y Dorsoduro por la tarde, perdiéndose sin rumbo",
+        "Gran Canal en vaporetto al atardecer"
+      ]
+    },
+    {
+      "dia": "domingo",
+      "items": [
+        "Solo vuelta: salida temprano para el vuelo de las 09:50 VCE → VLC, llegada a las 12:05"
+      ]
+    }
+  ],
+  "avisos": [
+    "La vuelta del domingo sale a las 09:50: el viaje real es el viernes por la tarde y el sábado completo.",
+    "Tarifa Basic de Wizz Air: solo bolsa pequeña de 40x30x20 cm (máx. 10 kg) bajo el asiento. Sin maleta de cabina para el compartimento superior; se paga aparte.",
+    "Enero en Venecia es frío y puede haber niebla y acqua alta: calzado impermeable y abrigo de verdad.",
+    "Precio verificado el 15/12/2026 en Skyscanner y Google Vuelos (45 € ida y vuelta, tarifa Basic de Wizz Air Malta); Google marcaba precios bajos frente a un rango habitual de 75-210 €. Puede cambiar: compruébalo antes de reservar."
+  ]
+}
