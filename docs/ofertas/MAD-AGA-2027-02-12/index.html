@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agadir desde Madrid · 39 € ida y vuelta</title>
+<meta name="description" content="Agadir, 2 noches saliendo de Madrid (MAD) desde 39 €. Vuelo y hotel para las mismas fechas.">
+<style>
+:root{--fondo:#0a131a;--fondo2:#112c36;--acento:#ffcd5c;--texto:#f6f8fa;--apagado:#92a3af}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(180deg,var(--fondo),var(--fondo2) 60%,var(--fondo));
+ color:var(--texto);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+ min-height:100vh;padding:24px 18px 48px;display:flex;justify-content:center}
+main{width:100%;max-width:420px}
+img.hero{width:100%;border-radius:16px;display:block;margin-bottom:22px}
+h1{font-size:30px;line-height:1.1;letter-spacing:-.5px;margin-bottom:6px}
+.sub{color:var(--apagado);font-size:15px;margin-bottom:20px}
+.precio{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.precio b{font-size:52px;color:var(--acento);letter-spacing:-2px}
+.precio span{color:var(--apagado);font-size:15px}
+.cta{display:block;text-align:center;text-decoration:none;border-radius:14px;
+ padding:17px;font-weight:700;font-size:17px;margin-top:14px}
+.principal{background:var(--acento);color:#0c161c}
+.secundario{background:transparent;color:var(--texto);border:1.5px solid rgba(255,255,255,.22)}
+.secundario:hover{border-color:var(--acento)}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apagado);
+ margin:30px 0 6px;font-weight:600}
+.detalle{color:var(--apagado);font-size:13px;line-height:1.6;margin-top:22px}
+.detalle strong{color:var(--texto)}
+.aviso{background:rgba(255,255,255,.05);border-left:3px solid var(--acento);
+ padding:14px 16px;border-radius:8px;font-size:13px;line-height:1.55;color:var(--apagado);margin-top:26px}
+.acts{list-style:none;margin-top:8px}
+.acts li{display:flex;gap:13px;align-items:flex-start;
+ padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.acts li:last-child{border-bottom:0}
+.acts img{width:76px;height:76px;object-fit:cover;border-radius:12px;flex:none}
+.acts .txt{flex:1;min-width:0}
+.acts strong{display:block;font-size:15.5px;margin-bottom:3px}
+.acts span{color:var(--apagado);font-size:14px;line-height:1.5}
+.creditos{color:var(--apagado);font-size:11.5px;line-height:1.5;margin-top:10px}
+.plan{margin-top:12px;font-size:14px;color:var(--apagado);line-height:1.7}
+.plan b{color:var(--texto)}
+.paso{position:relative;margin-top:26px}
+.paso .cta{margin-top:0}
+.paso .cta+.cta{margin-top:14px}
+.num{position:absolute;top:-11px;left:14px;z-index:1;background:var(--acento);
+ color:#0c161c;font-size:11px;font-weight:800;letter-spacing:1.1px;
+ padding:4px 10px;border-radius:20px}
+.desde{display:inline-block;background:rgba(255,205,92,.14);
+ border:1px solid rgba(255,205,92,.55);color:var(--acento);font-size:13px;
+ font-weight:800;letter-spacing:1.1px;text-transform:uppercase;
+ padding:7px 14px;border-radius:20px;margin:0 0 14px}
+.desde b{margin-left:2px}
+.regreso{display:none;background:var(--acento);color:#0c161c;border-radius:14px;
+ padding:16px 18px;font-size:16px;font-weight:700;line-height:1.45;margin:26px 0 4px}
+.regreso small{display:block;font-weight:500;font-size:13.5px;margin-top:5px;opacity:.75}
+.de-vuelta .regreso{display:block}
+.de-vuelta img.hero{display:none}
+.de-vuelta .desde,.de-vuelta h1,.de-vuelta .sub,.de-vuelta .precio{opacity:.55}
+.de-vuelta img.hero~.desde{margin-top:0}
+.de-vuelta .paso-vuelo{opacity:.35}
+.de-vuelta .paso-vuelo .cta{padding:12px;font-size:14px;font-weight:600}
+.de-vuelta .paso-hotel .cta{box-shadow:0 0 0 2.5px rgba(255,255,255,.85),0 6px 22px rgba(255,205,92,.35)}
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="cbfe44c9-efd6-499c-8f53-76c314d7ea6e"></script>
+</head>
+<body>
+<main>
+  <img class="hero" src="https://images.pexels.com/photos/35627666/pexels-photo-35627666/free-photo-of-aerial-view-of-agadir-city-and-beach.jpeg?auto=compress&cs=tinysrgb&w=1260" alt="Agadir, 2 noches desde 39 € saliendo de Madrid">
+  <div class="desde">✈ Sale de <b>Madrid · MAD</b></div>
+  <div id="estado-oferta" class="aviso estado">OFERTA VIGENTE · verifica el precio antes de reservar.</div><h1>Agadir</h1>
+  <p class="sub">vie 12 feb → dom 14 feb · 2 noches · Ryanair</p>
+  <div class="precio"><b>39 €</b><span>ida y vuelta por persona</span></div>
+
+  <h2>Resérvalo en dos pasos</h2>
+  <div class="paso paso-vuelo">
+    <span class="num">PASO 1 · VUELO MAD → AGA</span>
+    <a class="cta principal" id="cta-vuelo" data-umami-event="vuelo"
+       href="vuelo.html?v=ryanair-1" rel="noopener">
+      Ver el vuelo · luego el hotel aquí
+    </a>
+    <p class="detalle" style="margin-top:12px">Elige la <strong>ida del vie 12 feb a las 09:55 (MAD → AGA 11:15, FR3430) y la vuelta del dom 14 feb a las 17:35 (AGA → MAD 20:50, FR3429)</strong>, directos con Ryanair. El enlace abre la reserva de Ryanair con la ruta y las fechas puestas; el precio verificado el 16/12/2026 fue 38,98 € en Ryanair y 39 € en Google Vuelos.</p>
+
+  </div>
+  <div class="regreso">¿Ya tienes el vuelo? Solo te falta el hotel en Agadir
+    <small>Para las mismas fechas, del paso 2 aquí abajo ↓</small>
+  </div>
+  <div class="paso paso-hotel">
+    <span class="num">PASO 2 · HOTEL</span>
+    <a class="cta principal" href="https://www.booking.com/searchresults.es.html?ss=Agadir&amp;checkin=2027-02-12&amp;checkout=2027-02-14&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=EUR&amp;aid=&amp;label=ig-mad-aga-0212" rel="nofollow noopener" data-umami-event="hotel">Reservar hotel en Booking</a>
+  </div>
+
+  <h2>Qué hacer en Agadir</h2><ul class="acts"><li><img src="https://images.pexels.com/photos/30557503/pexels-photo-30557503/free-photo-of-sunny-day-at-agadir-beach-with-visitors.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Playa de Agadir y paseo marítimo" loading="lazy"><div class="txt"><strong>Playa de Agadir y paseo marítimo</strong><span>Kilómetros de arena junto al Atlántico y un paseo de palmeras para caminar sin prisa, también en febrero.</span></div></li>
+<li><img src="https://images.pexels.com/photos/30237001/pexels-photo-30237001/free-photo-of-traditional-moroccan-souk-with-vibrant-artifacts.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Souk El Had" loading="lazy"><div class="txt"><strong>Souk El Had</strong><span>El gran mercado de Agadir: especias, cuero, cerámica y artesanía marroquí. Regatea con calma y sin prisa.</span></div></li>
+<li><img src="https://images.pexels.com/photos/35166170/pexels-photo-35166170/free-photo-of-couple-walking-on-agadir-beach-at-sunset.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Atardecer bajo la kasbah" loading="lazy"><div class="txt"><strong>Atardecer bajo la kasbah</strong><span>La inscripción iluminada en la colina de la kasbah preside la bahía: el atardecer desde la arena es la postal de Agadir.</span></div></li>
+<li><img src="https://images.pexels.com/photos/2958393/pexels-photo-2958393.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Palmeras al caer el sol" loading="lazy"><div class="txt"><strong>Palmeras al caer el sol</strong><span>El paseo marítimo al atardecer, con las palmeras recortadas contra el cielo y el mar al lado.</span></div></li>
+<li><img src="https://images.pexels.com/photos/18841386/pexels-photo-18841386/free-photo-of-people-with-camels-and-horse-on-beach.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Camellos en la arena" loading="lazy"><div class="txt"><strong>Camellos en la arena</strong><span>La estampa clásica de la playa de Agadir: camellos junto al Atlántico a primera hora.</span></div></li></ul><p class="creditos">Fotos: karim Ouakkaha, Moussa Idrissi, MAG Photography, Akram Ouahmane, Yuliya Kosolapova, Jean Marc Bonnel (Pexels)</p><h2>El plan</h2><div class="plan"><div><b>Viernes:</b> Llegada a Agadir-Al Massira a las 11:15 y traslado a la ciudad · Playa de Agadir y paseo marítimo por la tarde · Atardecer bajo la kasbah y cena junto al mar</div><div><b>Sábado:</b> Souk El Had por la mañana, sin prisa y regateando · Playa el resto del día · Paseo de palmeras al caer el sol</div><div><b>Domingo:</b> Mañana de playa o último paseo por la marina · Salida hacia el aeropuerto para el vuelo de las 17:35 AGA → MAD, llegada a las 20:50</div></div><div class="aviso">Marruecos está fuera de la UE: necesitas pasaporte en vigor para entrar. Comprueba los requisitos antes de viajar.<br>Tarifa básica de Ryanair: solo bolsa pequeña bajo el asiento, sin acceso al compartimento superior. La maleta de cabina se paga aparte y puede subir mucho el total.<br>Febrero en Agadir suele ser suave de día, pero el Atlántico está frío y por la noche refresca: lleva una chaqueta.<br>El precio se verificó el 16/12/2026 en Ryanair (38,98 € ida y vuelta) y Google Vuelos (39 €). Google marcaba «precio bajo» frente a un rango habitual de 120-185 € para viajes similares, así que está un 68% por debajo incluso del mínimo habitual. Los precios pueden cambiar: compruébalo antes de reservar.</div>
+
+  <h2>Solo te falta el hotel</h2>
+  <a class="cta principal" href="https://www.booking.com/searchresults.es.html?ss=Agadir&amp;checkin=2027-02-12&amp;checkout=2027-02-14&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=EUR&amp;aid=&amp;label=ig-mad-aga-0212" rel="nofollow noopener" data-umami-event="hotel-final">Reservar hotel en Booking</a>
+
+  <p class="detalle">
+    <strong>Ojo:</strong> el vuelo y el hotel se reservan por separado, cada uno en su
+    web. Así ves el precio real de cada cosa y eliges tú.
+  </p>
+
+  <div class="aviso">
+    Los enlaces de hotel son directos al buscador: todavía no llevan identificador de afiliado configurado.
+    <br><br>
+    Vuelo comprobado el 16/12/2026. Los precios cambian, a veces en horas.
+  </div>
+</main>
+<script>document.getElementById("cta-vuelo").addEventListener("click",function(){try{sessionStorage.setItem("vuelo-visto","1")}catch(e){}});document.addEventListener("visibilitychange",function(){if(!document.hidden){try{if(sessionStorage.getItem("vuelo-visto")==="1")document.body.classList.add("de-vuelta")}catch(e){}}});</script>
+</body>
+</html>

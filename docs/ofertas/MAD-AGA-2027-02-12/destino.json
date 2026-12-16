@@ -1,0 +1,90 @@
+{
+  "iata": "AGA",
+  "ciudad": "Agadir",
+  "pais": "Marruecos",
+  "actualizado": "2026-12-16",
+  "resumen": "Viernes a mediodía ya estás en Agadir y el domingo la vuelta sale a las 17:35: playa, Souk El Had y atardecer bajo la kasbah en pleno febrero.",
+  "actividades": [
+    {
+      "titulo": "Playa de Agadir y paseo marítimo",
+      "gancho": "Kilómetros de arena junto al Atlántico y un paseo de palmeras para caminar sin prisa, también en febrero.",
+      "zona": "Playa",
+      "duracion": "medio día",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "La playa y el paseo son gratis; las hamacas y actividades se pagan aparte.",
+      "foto": "Agadir beach"
+    },
+    {
+      "titulo": "Souk El Had",
+      "gancho": "El gran mercado de Agadir: especias, cuero, cerámica y artesanía marroquí. Regatea con calma y sin prisa.",
+      "zona": "Souk El Had",
+      "duracion": "2 h",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "Entrar es gratis; lo que compres se paga aparte y el regateo es parte del juego.",
+      "foto": "Agadir souk"
+    },
+    {
+      "titulo": "Atardecer bajo la kasbah",
+      "gancho": "La inscripción iluminada en la colina de la kasbah preside la bahía: el atardecer desde la arena es la postal de Agadir.",
+      "zona": "Kasbah / playa",
+      "duracion": "1 h",
+      "coste": "gratis",
+      "cuando": "atardecer",
+      "nota": "Desde la playa es gratis; subir a la kasbah puede requerir transporte o entrada, compruébalo allí.",
+      "foto": "Agadir kasbah sunset"
+    },
+    {
+      "titulo": "Palmeras al caer el sol",
+      "gancho": "El paseo marítimo al atardecer, con las palmeras recortadas contra el cielo y el mar al lado.",
+      "zona": "Paseo marítimo",
+      "duracion": "1 h",
+      "coste": "gratis",
+      "cuando": "atardecer",
+      "nota": "Pasear es gratis.",
+      "foto": "Agadir promenade palms"
+    },
+    {
+      "titulo": "Camellos en la arena",
+      "gancho": "La estampa clásica de la playa de Agadir: camellos junto al Atlántico a primera hora.",
+      "zona": "Playa",
+      "duracion": "1 h",
+      "coste": "pago",
+      "cuando": "mañana",
+      "nota": "Verlos es gratis; montar en camello se paga aparte, acuerda el precio antes.",
+      "foto": "Agadir camels beach"
+    }
+  ],
+  "plan": [
+    {
+      "dia": "viernes",
+      "items": [
+        "Llegada a Agadir-Al Massira a las 11:15 y traslado a la ciudad",
+        "Playa de Agadir y paseo marítimo por la tarde",
+        "Atardecer bajo la kasbah y cena junto al mar"
+      ]
+    },
+    {
+      "dia": "sábado",
+      "items": [
+        "Souk El Had por la mañana, sin prisa y regateando",
+        "Playa el resto del día",
+        "Paseo de palmeras al caer el sol"
+      ]
+    },
+    {
+      "dia": "domingo",
+      "items": [
+        "Mañana de playa o último paseo por la marina",
+        "Salida hacia el aeropuerto para el vuelo de las 17:35 AGA → MAD, llegada a las 20:50"
+      ]
+    }
+  ],
+  "avisos": [
+    "Marruecos está fuera de la UE: necesitas pasaporte en vigor para entrar. Comprueba los requisitos antes de viajar.",
+    "Tarifa básica de Ryanair: solo bolsa pequeña bajo el asiento, sin acceso al compartimento superior. La maleta de cabina se paga aparte y puede subir mucho el total.",
+    "Febrero en Agadir suele ser suave de día, pero el Atlántico está frío y por la noche refresca: lleva una chaqueta.",
+    "Precio verificado el 16/12/2026 en Ryanair (38,98 €) y Google Vuelos (39 €); Google marcaba precio bajo frente a un rango habitual de 120-185 €. Puede cambiar: compruébalo antes de reservar."
+  ]
+}
