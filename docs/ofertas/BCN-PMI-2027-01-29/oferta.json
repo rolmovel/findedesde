@@ -1,0 +1,23 @@
+{
+  "origen": "BCN",
+  "origen_nombre": "Barcelona",
+  "destino_iata": "PMI",
+  "destino": "Palma de Mallorca",
+  "pais": "España",
+  "fecha_ida": "2027-01-29",
+  "hora_ida": "11:20",
+  "hora_llegada_ida": "12:10",
+  "vuelo_ida": "VY3922",
+  "fecha_vuelta": "2027-01-31",
+  "hora_vuelta": "09:05",
+  "hora_llegada_vuelta": "10:00",
+  "vuelo_vuelta": "VY3905",
+  "noches": 2,
+  "total": 50.83,
+  "enlace": "https://www.vueling.com/es",
+  "comprobado": "17/12/2026 (verificado hoy en buscador de vuelos conectado)",
+  "aerolinea": "Vueling",
+  "modo": "REAL",
+  "generada": "2026-12-17",
+  "nota_precio": "Precio verificado el 17/12/2026: 50,83 € ida y vuelta por persona, Vueling Basic, directos VY3922/VY3905. Sin contraste de precio habitual: la ruta suele moverse en rangos parecidos."
+}

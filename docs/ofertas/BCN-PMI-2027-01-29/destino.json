@@ -1,0 +1,73 @@
+{
+  "iata": "PMI",
+  "ciudad": "Palma de Mallorca",
+  "pais": "España",
+  "actualizado": "2026-12-17",
+  "resumen": "Viernes a mediodía ya estás en Palma y el domingo la vuelta sale a las 09:05: La Seu, casco antiguo y paseo hasta Portixol en pleno enero.",
+  "actividades": [
+    {
+      "titulo": "La Seu y el Parc de la Mar",
+      "gancho": "La catedral gótica sobre el frente marítimo, reflejada en el lago del Parc de la Mar: la postal de Palma.",
+      "zona": "Palma",
+      "duracion": "2 h",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "Comprueba horarios allí.",
+      "foto": "La Seu y el Parc de la Mar"
+    },
+    {
+      "titulo": "Casco antiguo y Plaça Major",
+      "gancho": "Calles de piedra, patios escondidos y la Plaça Major a dos pasos de la catedral.",
+      "zona": "Palma",
+      "duracion": "2 h",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "Comprueba horarios allí.",
+      "foto": "Casco antiguo y Plaça Major"
+    },
+    {
+      "titulo": "Paseo marítimo y Portixol",
+      "gancho": "Del puerto al antiguo barrio de pescadores de Portixol caminando junto al mar.",
+      "zona": "Palma",
+      "duracion": "2 h",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "Comprueba horarios allí.",
+      "foto": "Paseo marítimo y Portixol"
+    },
+    {
+      "titulo": "La Almudaina y S'Hort del Rei",
+      "gancho": "El palacio real junto a la catedral y los jardines de S'Hort del Rei para bajar el ritmo.",
+      "zona": "Palma",
+      "duracion": "2 h",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "Comprueba horarios allí.",
+      "foto": "La Almudaina y S'Hort del Rei"
+    }
+  ],
+  "plan": [
+    {
+      "dia": "viernes",
+      "items": [
+        "Llegada a Palma a las 12:10",
+        "La Seu y Parc de la Mar",
+        "Casco antiguo al caer el sol"
+      ]
+    },
+    {
+      "dia": "sábado",
+      "items": [
+        "Plaça Major y mercado",
+        "Paseo marítimo hasta Portixol",
+        "Ensaimada en el centro"
+      ]
+    },
+    {
+      "dia": "domingo",
+      "items": [
+        "Salida hacia el aeropuerto para el vuelo de las 09:05 PMI → BCN"
+      ]
+    }
+  ]
+}
