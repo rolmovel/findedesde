@@ -1,0 +1,23 @@
+{
+  "origen": "MAD",
+  "origen_nombre": "Madrid",
+  "destino_iata": "MAN",
+  "destino": "Mánchester",
+  "pais": "Reino Unido",
+  "fecha_ida": "2027-02-05",
+  "hora_ida": "21:10",
+  "hora_llegada_ida": "22:45",
+  "vuelo_ida": "U22048",
+  "fecha_vuelta": "2027-02-07",
+  "hora_vuelta": "17:15",
+  "hora_llegada_vuelta": "20:55",
+  "vuelo_vuelta": "U22047",
+  "noches": 2,
+  "total": 58.86,
+  "enlace": "https://www.easyjet.com/es",
+  "comprobado": "18/12/2026 (verificado hoy en easyJet)",
+  "aerolinea": "easyJet",
+  "modo": "REAL",
+  "generada": "2026-12-18",
+  "nota_precio": "Precio verificado el 18/12/2026: 58,86 € ida y vuelta por persona, easyJet tarifa básica, directos U22048/U22047. Sin contraste de precio habitual verificado."
+}

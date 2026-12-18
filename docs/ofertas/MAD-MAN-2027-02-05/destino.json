@@ -1,0 +1,63 @@
+{
+  "iata": "MAN",
+  "ciudad": "Mánchester",
+  "pais": "Reino Unido",
+  "actualizado": "2026-12-18",
+  "resumen": "Viernes noche llegas a Mánchester y el domingo la vuelta sale a las 17:15: Northern Quarter, canales y Salford Quays.",
+  "actividades": [
+    {
+      "titulo": "Northern Quarter y sus grafitis",
+      "gancho": "Callejones con grafitis, tiendas independientes y cafés.",
+      "zona": "Mánchester",
+      "duracion": "2 h",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "Comprueba horarios allí.",
+      "foto": "Northern Quarter y sus grafitis"
+    },
+    {
+      "titulo": "Canales y Castlefield",
+      "gancho": "Esclusas, puentes de hierro y almacenes de ladrillo junto al canal.",
+      "zona": "Mánchester",
+      "duracion": "2 h",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "Comprueba horarios allí.",
+      "foto": "Canales y Castlefield"
+    },
+    {
+      "titulo": "Salford Quays al atardecer",
+      "gancho": "El antiguo puerto convertido en barrio de museos y torres.",
+      "zona": "Mánchester",
+      "duracion": "2 h",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "Comprueba horarios allí.",
+      "foto": "Salford Quays al atardecer"
+    }
+  ],
+  "plan": [
+    {
+      "dia": "viernes",
+      "items": [
+        "Llegada a Mánchester a las 22:45",
+        "Cena tardía y a dormir"
+      ]
+    },
+    {
+      "dia": "sábado",
+      "items": [
+        "Northern Quarter y grafitis",
+        "Canales y Castlefield",
+        "Museos o fútbol si hay partido"
+      ]
+    },
+    {
+      "dia": "domingo",
+      "items": [
+        "Salford Quays por la mañana",
+        "Vuelo de las 17:15 MAN → MAD"
+      ]
+    }
+  ]
+}
