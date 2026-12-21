@@ -1,0 +1,90 @@
+{
+  "iata": "MRS",
+  "ciudad": "Marsella",
+  "pais": "Francia",
+  "actualizado": "2026-12-21",
+  "resumen": "Viernes a las 08:40 ya estás en Marsella y el domingo la vuelta sale a las 15:45: Puerto Viejo, Le Panier y las Calanques en un finde.",
+  "actividades": [
+    {
+      "titulo": "Puerto Viejo (Vieux-Port)",
+      "gancho": "El corazón de Marsella: veleros, la Ombrière de Norman Foster y el mercado de pescado por la mañana.",
+      "zona": "Vieux-Port",
+      "duracion": "2 h",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "Pasear es gratis; la bouillabaisse en los restaurantes del puerto se paga aparte.",
+      "foto": "Marseille Vieux Port"
+    },
+    {
+      "titulo": "Le Panier",
+      "gancho": "El barrio más antiguo de la ciudad: callejuelas, escaleras, murales y talleres de artesanos junto a La Major.",
+      "zona": "Le Panier",
+      "duracion": "2 h",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "Callejear es gratis; cafés y tiendas se pagan aparte.",
+      "foto": "Marseille Le Panier"
+    },
+    {
+      "titulo": "MuCEM y Fuerte Saint-Jean",
+      "gancho": "El museo de las civilizaciones del Mediterráneo, con su celosía de hormigón sobre el mar, unido por pasarela al fuerte.",
+      "zona": "Joliette",
+      "duracion": "medio día",
+      "coste": "de pago",
+      "cuando": "tarde",
+      "nota": "El paseo por fuera y las terrazas son gratis; entrar al museo se paga aparte.",
+      "foto": "Marseille MuCEM"
+    },
+    {
+      "titulo": "Catedral de La Major",
+      "gancho": "La catedral neobizantina de piedra a rayas, entre Le Panier y el MuCEM, mirando al puerto.",
+      "zona": "Joliette",
+      "duracion": "1 h",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "La entrada suele ser gratuita; comprueba el horario de ese finde.",
+      "foto": "Marseille La Major cathedral"
+    },
+    {
+      "titulo": "Las Calanques",
+      "gancho": "Acantilados de caliza blanca y calas turquesas a un paso de la ciudad: el Parque Nacional de las Calanques.",
+      "zona": "Calanques",
+      "duracion": "medio día",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "En enero el acceso es libre, pero lleva calzado de senderismo y agua; el barco a las calas se paga aparte y depende del tiempo.",
+      "foto": "Marseille Calanques"
+    }
+  ],
+  "plan": [
+    {
+      "dia": "viernes",
+      "items": [
+        "Llegada a Marsella a las 08:40 y traslado al centro",
+        "Puerto Viejo y mercado de pescado",
+        "Subida a Notre-Dame de la Garde para ver la ciudad y el mar"
+      ]
+    },
+    {
+      "dia": "sábado",
+      "items": [
+        "Le Panier y catedral de La Major por la mañana",
+        "MuCEM y Fuerte Saint-Jean por la tarde",
+        "Cena en el Puerto Viejo"
+      ]
+    },
+    {
+      "dia": "domingo",
+      "items": [
+        "Paseo por las Calanques o por la Corniche por la mañana",
+        "Salida hacia el aeropuerto para el vuelo de las 15:45 MRS → ALC, llegada a las 17:15"
+      ]
+    }
+  ],
+  "avisos": [
+    "La ida del viernes sale a las 07:05 desde Alicante: toca madrugar, pero a las 08:40 ya estás en Marsella.",
+    "Tarifa básica de Ryanair: solo bolsa pequeña bajo el asiento, sin acceso al compartimento superior. La maleta de cabina se paga aparte y puede subir mucho el total.",
+    "Enero en Marsella puede ser ventoso (mistral): lleva chaqueta cortavientos. Para las Calanques, calzado de senderismo.",
+    "Precio verificado el 21/12/2026 en Google Vuelos y Skyscanner (44 €). Puede cambiar: compruébalo antes de reservar."
+  ]
+}
