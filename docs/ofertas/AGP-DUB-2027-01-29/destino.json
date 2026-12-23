@@ -1,0 +1,69 @@
+{
+  "iata": "DUB",
+  "ciudad": "Dublín",
+  "pais": "Irlanda",
+  "actualizado": "2026-12-23",
+  "resumen": "Llegas el viernes a las 23:50 y el domingo la vuelta sale a las 17:55: Temple Bar, Trinity College y el puente Ha'penny en un finde.",
+  "actividades": [
+    {
+      "titulo": "Temple Bar",
+      "gancho": "El barrio de los pubs de colores y la música en directo, junto al río Liffey.",
+      "zona": "Temple Bar",
+      "duracion": "2 h",
+      "coste": "gratis",
+      "cuando": "noche",
+      "nota": "Pasear es gratis; las consumiciones en los pubs se pagan aparte.",
+      "foto": "Dublin Temple Bar"
+    },
+    {
+      "titulo": "Trinity College",
+      "gancho": "La universidad histórica de Dublín, con sus patios de piedra en pleno centro.",
+      "zona": "College Green",
+      "duracion": "1-2 h",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "Pasear por los patios es gratis; el Libro de Kells y la biblioteca se pagan aparte y conviene reservar.",
+      "foto": "Trinity College Dublin"
+    },
+    {
+      "titulo": "Puente Ha'penny",
+      "gancho": "El puente peatonal blanco más fotografiado de Dublín, sobre el río Liffey.",
+      "zona": "Liffey",
+      "duracion": "30 min",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "Cruzar es gratis.",
+      "foto": "Dublin Ha'penny Bridge"
+    }
+  ],
+  "plan": [
+    {
+      "dia": "viernes",
+      "items": [
+        "Llegada a Dublín a las 23:50 y traslado al centro",
+        "A dormir: el finde empieza el sábado"
+      ]
+    },
+    {
+      "dia": "sábado",
+      "items": [
+        "Trinity College por la mañana",
+        "Puente Ha'penny y paseo por el Liffey",
+        "Temple Bar por la tarde y noche"
+      ]
+    },
+    {
+      "dia": "domingo",
+      "items": [
+        "Mañana tranquila por el centro",
+        "Salida hacia el aeropuerto para el vuelo de las 17:55 DUB → AGP, llegada a las 21:55"
+      ]
+    }
+  ],
+  "avisos": [
+    "La ida del viernes llega a las 23:50 a Dublín: el primer día es solo para llegar y dormir.",
+    "Tarifa básica de Ryanair: solo bolsa pequeña bajo el asiento, sin acceso al compartimento superior. La maleta de cabina se paga aparte y puede subir mucho el total.",
+    "Enero en Dublín es frío y puede llover: lleva abrigo impermeable.",
+    "El precio se verificó el 23/12/2026 en Google Vuelos (51 € ida y vuelta). Google indicaba precios bajos frente a un rango habitual de 55-180 € para viajes similares. Los precios pueden cambiar: compruébalo antes de reservar."
+  ]
+}

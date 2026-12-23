@@ -1,0 +1,23 @@
+{
+  "origen": "AGP",
+  "origen_nombre": "Málaga",
+  "destino_iata": "DUB",
+  "destino": "Dublín",
+  "pais": "Irlanda",
+  "fecha_ida": "2027-01-29",
+  "hora_ida": "21:40",
+  "hora_llegada_ida": "23:50",
+  "vuelo_ida": "FR7055",
+  "fecha_vuelta": "2027-01-31",
+  "hora_vuelta": "17:55",
+  "hora_llegada_vuelta": "21:55",
+  "vuelo_vuelta": "FR7044",
+  "noches": 2,
+  "total": 51,
+  "enlace": "https://www.ryanair.com/ie/en/trip/flights/select?adults=1&children=0&infants=0&teens=0&originIata=AGP&destinationIata=DUB&dateOut=2027-01-29&dateIn=2027-01-31&outFlightNo=FR7055&inFlightNo=FR7044&isReturn=true&isConnectedFlight=false",
+  "comprobado": "23/12/2026 (verificado hoy en Google Vuelos)",
+  "aerolinea": "Ryanair",
+  "modo": "REAL",
+  "generada": "2026-12-23",
+  "nota_precio": "Precio verificado el 23/12/2026 en Google Vuelos: 51 € ida y vuelta por persona, 1 adulto, vuelos directos FR7055 (29/01/2027 21:40 AGP-23:50 DUB) y FR7044 (31/01/2027 17:55 DUB-21:55 AGP) de Ryanair. Google Vuelos indicaba precios bajos: viajes similares a Dublín suelen costar entre 55 € y 180 €. Sin acceso al compartimento superior en la tarifa mostrada; solo bolsa pequeña bajo el asiento en la tarifa básica según condiciones habituales de Ryanair; compruébalo al reservar."
+}
