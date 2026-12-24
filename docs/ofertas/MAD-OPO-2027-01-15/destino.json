@@ -1,0 +1,68 @@
+{
+  "iata": "OPO",
+  "ciudad": "Oporto",
+  "pais": "Portugal",
+  "actualizado": "2026-12-24",
+  "resumen": "Llegas el viernes a las 09:25 y el domingo la vuelta sale a las 12:20: Ribeira, Livraria Lello y el puente Don Luis I en un finde.",
+  "actividades": [
+    {
+      "titulo": "Ribeira",
+      "gancho": "Las casas de colores sobre el Duero, con los barcos rabelos amarrados.",
+      "zona": "Ribeira",
+      "duracion": "2 h",
+      "coste": "gratis",
+      "cuando": "tarde",
+      "nota": "Pasear es gratis.",
+      "foto": "Porto Ribeira Douro"
+    },
+    {
+      "titulo": "Livraria Lello",
+      "gancho": "La librería de la escalera roja y las galerías de madera tallada.",
+      "zona": "Centro",
+      "duracion": "1 h",
+      "coste": "entrada de pago",
+      "cuando": "mañana",
+      "nota": "La visita es con entrada y conviene reservarla con antelación.",
+      "foto": "Livraria Lello Porto"
+    },
+    {
+      "titulo": "Puente Don Luis I",
+      "gancho": "El puente de hierro sobre el Duero, con la mejor vista al anochecer.",
+      "zona": "Duero",
+      "duracion": "1 h",
+      "coste": "gratis",
+      "cuando": "noche",
+      "nota": "Cruzar a pie es gratis, por el nivel superior o el inferior.",
+      "foto": "Dom Luis I Bridge Porto"
+    }
+  ],
+  "plan": [
+    {
+      "dia": "viernes",
+      "items": [
+        "Llegada a Oporto a las 09:25 y traslado al centro",
+        "Ribeira y paseo junto al Duero por la tarde"
+      ]
+    },
+    {
+      "dia": "sábado",
+      "items": [
+        "Livraria Lello por la mañana (con entrada reservada)",
+        "Centro y azulejos",
+        "Puente Don Luis I al anochecer y cruce a Gaia"
+      ]
+    },
+    {
+      "dia": "domingo",
+      "items": [
+        "Mañana tranquila por el centro",
+        "Salida hacia el aeropuerto para el vuelo de las 12:20 OPO → MAD, llegada a las 14:35"
+      ]
+    }
+  ],
+  "avisos": [
+    "Tarifa básica de Ryanair: solo bulto pequeño incluido. La maleta de cabina se paga aparte y puede subir mucho el total.",
+    "Enero en Oporto es frío y puede llover: lleva abrigo impermeable y calzado cómodo para las cuestas.",
+    "El precio se verificó el 24/12/2026 en Google Vuelos (56 € ida y vuelta reservando con Ryanair). Google indicaba precio bajo frente a un rango habitual de 80-185 € para viajes similares. Los precios pueden cambiar: compruébalo antes de reservar."
+  ]
+}
