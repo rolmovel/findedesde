@@ -1,0 +1,23 @@
+{
+  "origen": "BCN",
+  "origen_nombre": "Barcelona",
+  "destino_iata": "TRN",
+  "destino": "Turín",
+  "pais": "Italia",
+  "fecha_ida": "2027-01-29",
+  "hora_ida": "13:05",
+  "hora_llegada_ida": "14:35",
+  "vuelo_ida": "W46834",
+  "fecha_vuelta": "2027-01-31",
+  "hora_vuelta": "11:00",
+  "hora_llegada_vuelta": "12:30",
+  "vuelo_vuelta": "W46833",
+  "noches": 2,
+  "total": 35,
+  "enlace": "https://www.skyscanner.es/transporte/vuelos/bcn/trn/270129/270131/?adultsv2=1&cabinclass=economy&childrenv2=&ref=home&rtn=1&outboundaltsenabled=false&inboundaltsenabled=false",
+  "comprobado": "25/12/2026 (verificado hoy en Google Vuelos)",
+  "aerolinea": "Wizz Air",
+  "modo": "REAL",
+  "generada": "2026-12-25",
+  "nota_precio": "Precio verificado el 25/12/2026 en Google Vuelos: 35 € ida y vuelta por persona reservando con Wizz Air, 1 adulto, vuelos directos W46834 (29/01/2027 13:05 BCN-14:35 TRN) y W46833 (31/01/2027 11:00 TRN-12:30 BCN). Google Vuelos indicaba que los vuelos más económicos para viajes similares a Turín suelen costar entre 30 € y 145 € y clasificaba el precio como normal; sin acceso al compartimento superior incluido en el precio mostrado. Compruébalo al reservar."
+}

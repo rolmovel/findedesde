@@ -1,0 +1,68 @@
+{
+  "iata": "TRN",
+  "ciudad": "Turín",
+  "pais": "Italia",
+  "actualizado": "2026-12-25",
+  "resumen": "Llegas el viernes a las 14:35 y el domingo la vuelta sale a las 11:00: Mole Antonelliana, Piazza Castello y la Gran Madre junto al Po en un finde.",
+  "actividades": [
+    {
+      "titulo": "Mole Antonelliana",
+      "gancho": "El símbolo de Turín, con los Alpes al fondo en los días claros.",
+      "zona": "Centro",
+      "duracion": "2 h",
+      "coste": "pago",
+      "cuando": "tarde",
+      "nota": "Subir al mirador y entrar al Museo del Cine es de pago; verla desde fuera, gratis.",
+      "foto": "Mole Antonelliana Turin"
+    },
+    {
+      "titulo": "Piazza Castello y los pórticos",
+      "gancho": "La plaza grande del centro, entre palacios, pórticos y cafés históricos.",
+      "zona": "Centro",
+      "duracion": "2 h",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "Pasear por la plaza y los pórticos es gratis.",
+      "foto": "Piazza Castello Turin"
+    },
+    {
+      "titulo": "Gran Madre di Dio y el Po",
+      "gancho": "La iglesia neoclásica al otro lado del río, con la vista clásica hacia el centro.",
+      "zona": "Río Po",
+      "duracion": "1 h",
+      "coste": "gratis",
+      "cuando": "tarde",
+      "nota": "Cruzar el puente y pasear junto al Po es gratis.",
+      "foto": "Gran Madre di Dio Turin"
+    }
+  ],
+  "plan": [
+    {
+      "dia": "viernes",
+      "items": [
+        "Llegada a Turín a las 14:35 y traslado al centro",
+        "Piazza Castello y pórticos del centro por la tarde"
+      ]
+    },
+    {
+      "dia": "sábado",
+      "items": [
+        "Mole Antonelliana por la mañana",
+        "Centro y cafés históricos",
+        "Gran Madre di Dio y paseo junto al Po"
+      ]
+    },
+    {
+      "dia": "domingo",
+      "items": [
+        "Mañana tranquila por el centro",
+        "Salida hacia el aeropuerto para el vuelo de las 11:00 TRN → BCN, llegada a las 12:30"
+      ]
+    }
+  ],
+  "avisos": [
+    "Tarifa básica de Wizz Air: sin acceso al compartimento superior incluido en el precio mostrado. La maleta de cabina se paga aparte y puede subir mucho el total.",
+    "Enero en Turín es frío: lleva abrigo y calzado cómodo para pasear el centro.",
+    "El precio se verificó el 25/12/2026 en Google Vuelos (35 € ida y vuelta reservando con Wizz Air). Google indicaba un rango habitual de 30-145 € para viajes similares y precio normal. Los precios pueden cambiar: compruébalo antes de reservar."
+  ]
+}
