@@ -1,0 +1,66 @@
+{
+  "iata": "STN",
+  "ciudad": "Londres",
+  "pais": "Reino Unido",
+  "actualizado": "2026-12-28",
+  "resumen": "Llegas el viernes a Stansted a las 14:45 y el domingo la vuelta sale a las 07:45: Big Ben, Tower Bridge y el London Eye en un finde.",
+  "actividades": [
+    {
+      "titulo": "Big Ben y Westminster",
+      "gancho": "La torre del reloj y el Parlamento junto al Támesis, el clásico de Londres.",
+      "zona": "Westminster",
+      "duracion": "2 h",
+      "coste": "gratis",
+      "cuando": "tarde",
+      "nota": "Verlo desde el puente de Westminster y pasear junto al río es gratis.",
+      "foto": "Big Ben London"
+    },
+    {
+      "titulo": "Tower Bridge",
+      "gancho": "El puente levadizo sobre el Támesis, junto a la Torre de Londres.",
+      "zona": "Tower Hill",
+      "duracion": "2 h",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "Cruzar el puente y pasear por la orilla es gratis; subir a las pasarelas es de pago.",
+      "foto": "Tower Bridge London"
+    },
+    {
+      "titulo": "London Eye y el Támesis",
+      "gancho": "La noria junto al río, frente al Parlamento; el paseo de South Bank sale gratis.",
+      "zona": "South Bank",
+      "duracion": "2 h",
+      "coste": "pago",
+      "cuando": "tarde",
+      "nota": "Subir a la noria es de pago; el paseo de South Bank, gratis.",
+      "foto": "London Eye Thames"
+    }
+  ],
+  "plan": [
+    {
+      "dia": "viernes",
+      "items": [
+        "Llegada a Londres Stansted a las 14:45 y traslado al centro",
+        "Big Ben, Westminster y paseo junto al Támesis por la tarde"
+      ]
+    },
+    {
+      "dia": "sábado",
+      "items": [
+        "Tower Bridge y la Torre de Londres por la mañana",
+        "South Bank y London Eye",
+        "Centro y museos gratuitos"
+      ]
+    },
+    {
+      "dia": "domingo",
+      "items": [
+        "Salida temprano hacia Stansted para el vuelo de las 07:45 STN → MAD, llegada a las 11:15"
+      ]
+    }
+  ],
+  "avisos": [
+    "Tarifa básica de Ryanair: solo bolsa pequeña bajo el asiento incluida en el precio mostrado.",
+    "Enero en Londres es frío y oscurece pronto: lleva abrigo y calzado cómodo."
+  ]
+}

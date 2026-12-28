@@ -1,0 +1,24 @@
+FOTOS DE LA OFERTA · créditos y licencias
+==============================================
+
+Fotos reales de Pexels (licencia libre de Pexels), enlazadas desde
+images.pexels.com para no duplicar archivos binarios en el repositorio.
+Atribución no obligatoria en Pexels; se agradece y queda registrada aquí.
+
+1. Big Ben, Londres
+   Autor: Amar Saleem
+   Página: https://www.pexels.com/photo/77171/
+   Imagen: https://images.pexels.com/photos/77171/pexels-photo-77171.jpeg?auto=compress&cs=tinysrgb&w=1600
+
+2. Tower Bridge, Londres
+   Autor: Ericson Fernandes
+   Página: https://www.pexels.com/photo/2884124/
+   Imagen: https://images.pexels.com/photos/2884124/pexels-photo-2884124.jpeg?auto=compress&cs=tinysrgb&w=1600
+
+3. London Eye, Londres
+   Autor: Chait Goli
+   Página: https://www.pexels.com/photo/1796715/
+   Imagen: https://images.pexels.com/photos/1796715/pexels-photo-1796715.jpeg?auto=compress&cs=tinysrgb&w=1600
+
+Crédito corto para pegar:
+Fotos: Amar Saleem, Ericson Fernandes, Chait Goli (Pexels)
