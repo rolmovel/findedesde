@@ -1,0 +1,23 @@
+{
+  "origen": "BIO",
+  "origen_nombre": "Bilbao",
+  "destino_iata": "ORY",
+  "destino": "París",
+  "pais": "Francia",
+  "fecha_ida": "2027-01-15",
+  "hora_ida": "20:40",
+  "hora_llegada_ida": "22:15",
+  "vuelo_ida": "VY8052",
+  "fecha_vuelta": "2027-01-17",
+  "hora_vuelta": "12:05",
+  "hora_llegada_vuelta": "13:40",
+  "vuelo_vuelta": "VY8051",
+  "noches": 2,
+  "total": 68,
+  "enlace": "https://www.skyscanner.es/transporte/vuelos/bio/ory/270115/270117/?adultsv2=1&cabinclass=economy&childrenv2=&ref=home&rtn=1&outboundaltsenabled=false&inboundaltsenabled=false",
+  "comprobado": "29/12/2026 (verificado hoy en Google Vuelos)",
+  "aerolinea": "Vueling",
+  "modo": "REAL",
+  "generada": "2026-12-29",
+  "nota_precio": "Precio verificado el 29/12/2026 en Google Vuelos: 68 € ida y vuelta por persona con Vueling, vuelos directos VY8052 (15/01/2027 20:40 BIO-22:15 ORY) y VY8051 (17/01/2027 12:05 ORY-13:40 BIO). Google Vuelos lo marcaba 54 € más barato de lo habitual, con viajes similares entre 75 € y 195 €. El precio no incluye el acceso al compartimento superior. Compruébalo al reservar."
+}

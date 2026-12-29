@@ -1,0 +1,24 @@
+FOTOS DE LA OFERTA · créditos y licencias
+==============================================
+
+Fotos reales de Pexels (licencia libre de Pexels), enlazadas desde
+images.pexels.com para no duplicar archivos binarios en el repositorio.
+Atribución no obligatoria en Pexels; se agradece y queda registrada aquí.
+
+1. Torre Eiffel, París
+   Autor: Tuna
+   Página: https://www.pexels.com/es-es/foto/torre-eiffel-francia-punto-de-referencia-paris-12379672/
+   Imagen: https://images.pexels.com/photos/12379672/pexels-photo-12379672.jpeg?auto=compress&cs=tinysrgb&w=1600
+
+2. Sacré-Cœur, Montmartre, París
+   Autor: Alina Rossoshanska
+   Página: https://www.pexels.com/es-es/foto/francia-punto-de-referencia-paris-viaje-17577028/
+   Imagen: https://images.pexels.com/photos/17577028/pexels-photo-17577028.jpeg?auto=compress&cs=tinysrgb&w=1600
+
+3. Pirámide del Louvre de noche, París
+   Autor: Lu Zhao
+   Página: https://www.pexels.com/es-es/foto/francia-punto-de-referencia-noche-paris-10431766/
+   Imagen: https://images.pexels.com/photos/10431766/pexels-photo-10431766.jpeg?auto=compress&cs=tinysrgb&w=1600
+
+Crédito corto para pegar:
+Fotos: Tuna, Alina Rossoshanska, Lu Zhao (Pexels)

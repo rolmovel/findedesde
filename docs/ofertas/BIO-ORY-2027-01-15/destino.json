@@ -1,0 +1,65 @@
+{
+  "iata": "ORY",
+  "ciudad": "París",
+  "pais": "Francia",
+  "actualizado": "2026-12-29",
+  "resumen": "Llegas el viernes a Orly a las 22:15 y el domingo la vuelta sale a las 12:05: Torre Eiffel, Montmartre y el Louvre en un finde.",
+  "actividades": [
+    {
+      "titulo": "Torre Eiffel y el Sena",
+      "gancho": "La torre desde abajo y el paseo junto al río, el clásico de París.",
+      "zona": "Trocadéro",
+      "duracion": "2 h",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "Verla desde fuera y pasear junto al Sena es gratis; subir es de pago.",
+      "foto": "Eiffel Tower Paris"
+    },
+    {
+      "titulo": "Montmartre y el Sacré-Cœur",
+      "gancho": "El barrio de los pintores y la basílica blanca sobre la ciudad.",
+      "zona": "Montmartre",
+      "duracion": "2 h",
+      "coste": "gratis",
+      "cuando": "tarde",
+      "nota": "Subir a pie por las escalinatas y las vistas desde la basílica salen gratis.",
+      "foto": "Sacre Coeur Montmartre Paris"
+    },
+    {
+      "titulo": "El Louvre de noche",
+      "gancho": "La pirámide iluminada en el patio del museo, gratis de ver por fuera.",
+      "zona": "Louvre",
+      "duracion": "1 h",
+      "coste": "gratis",
+      "cuando": "noche",
+      "nota": "El patio y la pirámide se ven gratis; entrar al museo es de pago.",
+      "foto": "Louvre pyramid night Paris"
+    }
+  ],
+  "plan": [
+    {
+      "dia": "viernes",
+      "items": [
+        "Llegada a París-Orly a las 22:15 y traslado al centro"
+      ]
+    },
+    {
+      "dia": "sábado",
+      "items": [
+        "Torre Eiffel y paseo junto al Sena por la mañana",
+        "Montmartre y el Sacré-Cœur",
+        "El Louvre iluminado al anochecer"
+      ]
+    },
+    {
+      "dia": "domingo",
+      "items": [
+        "Mañana tranquila y salida hacia Orly para el vuelo de las 12:05 ORY → BIO, llegada a las 13:40"
+      ]
+    }
+  ],
+  "avisos": [
+    "Tarifa básica de Vueling: el precio mostrado no incluye el acceso al compartimento superior.",
+    "Enero en París es frío y oscurece pronto: lleva abrigo y calzado cómodo."
+  ]
+}
