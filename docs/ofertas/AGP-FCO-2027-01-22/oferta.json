@@ -1,0 +1,21 @@
+{
+  "origen": "AGP",
+  "origen_nombre": "Málaga",
+  "destino_iata": "FCO",
+  "destino": "Roma",
+  "pais": "Italia",
+  "fecha_ida": "2027-01-22",
+  "hora_ida": "22:30",
+  "hora_llegada_ida": "01:05 (+1)",
+  "fecha_vuelta": "2027-01-24",
+  "hora_vuelta": "06:40",
+  "hora_llegada_vuelta": "09:25",
+  "noches": 2,
+  "total": 42,
+  "enlace": "https://www.skyscanner.es/transporte/vuelos/agp/fco/270122/270124/?adultsv2=1&cabinclass=economy&childrenv2=&ref=home&rtn=1&outboundaltsenabled=false&inboundaltsenabled=false",
+  "comprobado": "30/12/2026 (verificado hoy en Google Vuelos)",
+  "aerolinea": "Wizz Air",
+  "modo": "REAL",
+  "generada": "2026-12-30",
+  "nota_precio": "Precio verificado el 30/12/2026 en Google Vuelos: 42 € ida y vuelta por persona con Wizz Air, vuelos directos 22/01/2027 22:30 AGP-01:05 (+1) FCO y 24/01/2027 06:40 FCO-09:25 AGP. Google Vuelos lo marcaba como precio bajo, con viajes similares entre 50 € y 145 €. El precio no incluye el acceso al compartimento superior. Compruébalo al reservar."
+}

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roma desde Málaga · 42 € ida y vuelta</title>
+<meta name="description" content="Roma, 2 noches saliendo de Málaga (AGP) desde 42 €. Vuelo y hotel para las mismas fechas.">
+<style>
+:root{--fondo:#0a131a;--fondo2:#112c36;--acento:#ffcd5c;--texto:#f6f8fa;--apagado:#92a3af}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(180deg,var(--fondo),var(--fondo2) 60%,var(--fondo));
+ color:var(--texto);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+ min-height:100vh;padding:24px 18px 48px;display:flex;justify-content:center}
+main{width:100%;max-width:420px}
+img.hero{width:100%;border-radius:16px;display:block;margin-bottom:22px}
+h1{font-size:30px;line-height:1.1;letter-spacing:-.5px;margin-bottom:6px}
+.sub{color:var(--apagado);font-size:15px;margin-bottom:20px}
+.precio{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.precio b{font-size:52px;color:var(--acento);letter-spacing:-2px}
+.precio span{color:var(--apagado);font-size:15px}
+.cta{display:block;text-align:center;text-decoration:none;border-radius:14px;
+ padding:17px;font-weight:700;font-size:17px;margin-top:14px}
+.principal{background:var(--acento);color:#0c161c}
+.secundario{background:transparent;color:var(--texto);border:1.5px solid rgba(255,255,255,.22)}
+.secundario:hover{border-color:var(--acento)}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--apagado);
+ margin:30px 0 6px;font-weight:600}
+.detalle{color:var(--apagado);font-size:13px;line-height:1.6;margin-top:22px}
+.detalle strong{color:var(--texto)}
+.aviso{background:rgba(255,255,255,.05);border-left:3px solid var(--acento);
+ padding:14px 16px;border-radius:8px;font-size:13px;line-height:1.55;color:var(--apagado);margin-top:26px}
+.acts{list-style:none;margin-top:8px}
+.acts li{display:flex;gap:13px;align-items:flex-start;
+ padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.acts li:last-child{border-bottom:0}
+.acts img{width:76px;height:76px;object-fit:cover;border-radius:12px;flex:none}
+.acts .txt{flex:1;min-width:0}
+.acts strong{display:block;font-size:15.5px;margin-bottom:3px}
+.acts span{color:var(--apagado);font-size:14px;line-height:1.5}
+.creditos{color:var(--apagado);font-size:11.5px;line-height:1.5;margin-top:10px}
+.plan{margin-top:12px;font-size:14px;color:var(--apagado);line-height:1.7}
+.plan b{color:var(--texto)}
+.paso{position:relative;margin-top:26px}
+.paso .cta{margin-top:0}
+.paso .cta+.cta{margin-top:14px}
+.num{position:absolute;top:-11px;left:14px;z-index:1;background:var(--acento);
+ color:#0c161c;font-size:11px;font-weight:800;letter-spacing:1.1px;
+ padding:4px 10px;border-radius:20px}
+.desde{display:inline-block;background:rgba(255,205,92,.14);
+ border:1px solid rgba(255,205,92,.55);color:var(--acento);font-size:13px;
+ font-weight:800;letter-spacing:1.1px;text-transform:uppercase;
+ padding:7px 14px;border-radius:20px;margin:0 0 14px}
+.desde b{margin-left:2px}
+.regreso{display:none;background:var(--acento);color:#0c161c;border-radius:14px;
+ padding:16px 18px;font-size:16px;font-weight:700;line-height:1.45;margin:26px 0 4px}
+.regreso small{display:block;font-weight:500;font-size:13.5px;margin-top:5px;opacity:.75}
+.de-vuelta .regreso{display:block}
+.de-vuelta img.hero{display:none}
+.de-vuelta .desde,.de-vuelta h1,.de-vuelta .sub,.de-vuelta .precio{opacity:.55}
+.de-vuelta img.hero~.desde{margin-top:0}
+.de-vuelta .paso-vuelo{opacity:.35}
+.de-vuelta .paso-vuelo .cta{padding:12px;font-size:14px;font-weight:600}
+.de-vuelta .paso-hotel .cta{box-shadow:0 0 0 2.5px rgba(255,255,255,.85),0 6px 22px rgba(255,205,92,.35)}
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="cbfe44c9-efd6-499c-8f53-76c314d7ea6e"></script>
+</head>
+<body>
+<main>
+  <img class="hero" src="https://images.pexels.com/photos/27517277/pexels-photo-27517277.jpeg?auto=compress&cs=tinysrgb&w=1260" alt="Roma, 2 noches desde 42 € saliendo de Málaga">
+  <div class="desde">✈ Sale de <b>Málaga · AGP</b></div>
+  <div id="estado-oferta" class="aviso estado">OFERTA VIGENTE · verifica el precio antes de reservar.</div><h1>Roma</h1>
+  <p class="sub">vie 22 ene → dom 24 ene · 2 noches · Wizz Air</p>
+  <div class="precio"><b>42 €</b><span>ida y vuelta por persona</span></div>
+
+  <h2>Resérvalo en dos pasos</h2>
+  <div class="paso paso-vuelo">
+    <span class="num">PASO 1 · VUELO AGP → FCO</span>
+    <a class="cta principal" id="cta-vuelo" data-umami-event="vuelo"
+       href="vuelo.html?v=wizzair-1" rel="noopener">
+      Ver el vuelo · luego el hotel aquí
+    </a>
+    <p class="detalle" style="margin-top:12px">Elige la <strong>ida del vie 22 ene a las 22:30 (AGP → FCO 1:05 de la madrugada del sábado) y la vuelta del dom 24 ene a las 6:40 (FCO → AGP 9:25)</strong>, directos con Wizz Air. Horarios duros: a cambio, el sábado entero en Roma. El enlace abre la búsqueda de Skyscanner con la ruta y las fechas puestas; el precio verificado el 30/12/2026 en Google Vuelos fue 42 € ida y vuelta por persona con Wizz Air, marcado como precio bajo (viajes similares: 50-145 €).</p>
+
+  </div>
+  <div class="regreso">¿Ya tienes el vuelo? Solo te falta el hotel en Roma
+    <small>Para las mismas fechas, del paso 2 aquí abajo ↓</small>
+  </div>
+  <div class="paso paso-hotel">
+    <span class="num">PASO 2 · HOTEL</span>
+    <a class="cta principal" href="https://www.booking.com/searchresults.es.html?ss=Roma&amp;checkin=2027-01-22&amp;checkout=2027-01-24&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=EUR&amp;aid=&amp;label=ig-agp-fco-0122" rel="nofollow noopener" data-umami-event="hotel">Reservar hotel en Booking</a>
+  </div>
+
+  <h2>Qué hacer en Roma</h2><ul class="acts"><li><img src="https://images.pexels.com/photos/27517277/pexels-photo-27517277.jpeg?auto=compress&cs=tinysrgb&w=800" alt="El Coliseo y el Foro Romano" loading="lazy"><div class="txt"><strong>El Coliseo y el Foro Romano</strong><span>El anfiteatro y las ruinas de la Roma antigua, el clásico que no falla.</span></div></li>
+<li><img src="https://images.pexels.com/photos/36391026/pexels-photo-36391026.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Trastevere" loading="lazy"><div class="txt"><strong>Trastevere</strong><span>Calles de colores y ropa tendida al otro lado del Tíber, para perderse y cenar.</span></div></li>
+<li><img src="https://images.pexels.com/photos/28380002/pexels-photo-28380002.jpeg?auto=compress&cs=tinysrgb&w=800" alt="La plaza de San Pedro" loading="lazy"><div class="txt"><strong>La plaza de San Pedro</strong><span>La columnata de Bernini en el Vaticano, gratis de ver por fuera.</span></div></li>
+</ul><p class="creditos">Fotos: Jasinto Shabani, C1 Superstar (Pexels)</p><h2>El plan</h2><div class="plan"><div><b>Viernes:</b> Salida de Málaga a las 22:30 y llegada a Roma-Fiumicino a la 1:05 de la madrugada del sábado; traslado al centro y a dormir</div><div><b>Sábado:</b> El Coliseo y el Foro Romano por la mañana · la plaza de San Pedro · tarde y cena en Trastevere</div><div><b>Domingo:</b> Madrugón: vuelo de las 6:40 FCO → AGP, llegada a las 9:25</div></div><div class="aviso">Tarifa básica de Wizz Air: el precio mostrado no incluye el acceso al compartimento superior; el equipaje de mano grande se paga aparte y puede subir el total.<br>Enero en Roma es frío y oscurece pronto: lleva abrigo y calzado cómodo. Ojo con los horarios: llegas de madrugada y la vuelta del domingo es a las 6:40.<br>El precio se verificó el 30/12/2026 en Google Vuelos (42 € ida y vuelta por persona con Wizz Air, marcado como precio bajo; viajes similares entre 50 € y 145 €). Los precios pueden cambiar: compruébalo antes de reservar.</div>
+
+  <h2>Solo te falta el hotel</h2>
+  <a class="cta principal" href="https://www.booking.com/searchresults.es.html?ss=Roma&amp;checkin=2027-01-22&amp;checkout=2027-01-24&amp;group_adults=2&amp;no_rooms=1&amp;selected_currency=EUR&amp;aid=&amp;label=ig-agp-fco-0122" rel="nofollow noopener" data-umami-event="hotel-final">Reservar hotel en Booking</a>
+
+  <p class="detalle">
+    <strong>Ojo:</strong> el vuelo y el hotel se reservan por separado, cada uno en su
+    web. Así ves el precio real de cada cosa y eliges tú.
+  </p>
+
+  <div class="aviso">
+    Los enlaces de hotel son directos al buscador: todavía no llevan identificador de afiliado configurado.
+    <br><br>
+    Vuelo comprobado el 30/12/2026. Los precios cambian, a veces en horas.
+  </div>
+</main>
+<script>document.getElementById("cta-vuelo").addEventListener("click",function(){try{sessionStorage.setItem("vuelo-visto","1")}catch(e){}});document.addEventListener("visibilitychange",function(){if(!document.hidden){try{if(sessionStorage.getItem("vuelo-visto")==="1")document.body.classList.add("de-vuelta")}catch(e){}}});</script>
+</body>
+</html>
+</body>
+</html>

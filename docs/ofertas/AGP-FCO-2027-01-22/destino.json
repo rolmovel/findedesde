@@ -1,0 +1,66 @@
+{
+  "iata": "FCO",
+  "ciudad": "Roma",
+  "pais": "Italia",
+  "actualizado": "2026-12-30",
+  "resumen": "Llegas de madrugada el sábado (1:05) y la vuelta del domingo sale a las 6:40: el sábado entero para el Coliseo, San Pedro y Trastevere.",
+  "actividades": [
+    {
+      "titulo": "El Coliseo y el Foro Romano",
+      "gancho": "El anfiteatro y las ruinas de la Roma antigua, el clásico que no falla.",
+      "zona": "Colosseo",
+      "duracion": "2 h",
+      "coste": "gratis por fuera",
+      "cuando": "mañana",
+      "nota": "Verlo desde fuera es gratis; entrar es de pago y conviene reservar.",
+      "foto": "Colosseum Rome"
+    },
+    {
+      "titulo": "Trastevere",
+      "gancho": "Calles de colores y ropa tendida al otro lado del Tíber, para perderse y cenar.",
+      "zona": "Trastevere",
+      "duracion": "2 h",
+      "coste": "gratis",
+      "cuando": "tarde",
+      "nota": "Cruza el Ponte Sisto y callejea hasta Santa Maria in Trastevere.",
+      "foto": "Trastevere Rome alley"
+    },
+    {
+      "titulo": "La plaza de San Pedro",
+      "gancho": "La columnata de Bernini en el Vaticano, gratis de ver por fuera.",
+      "zona": "Vaticano",
+      "duracion": "1 h",
+      "coste": "gratis",
+      "cuando": "mediodía",
+      "nota": "La plaza se ve gratis; entrar a la basílica también, con cola de seguridad.",
+      "foto": "St Peter square columns Rome"
+    }
+  ],
+  "plan": [
+    {
+      "dia": "viernes",
+      "items": [
+        "Salida de Málaga a las 22:30, llegada a Roma-Fiumicino a la 1:05 de la madrugada del sábado y traslado al centro"
+      ]
+    },
+    {
+      "dia": "sábado",
+      "items": [
+        "El Coliseo y el Foro Romano por la mañana",
+        "La plaza de San Pedro",
+        "Tarde y cena en Trastevere"
+      ]
+    },
+    {
+      "dia": "domingo",
+      "items": [
+        "Madrugón para el vuelo de las 6:40 FCO → AGP, llegada a las 9:25"
+      ]
+    }
+  ],
+  "avisos": [
+    "Tarifa básica de Wizz Air: el precio mostrado no incluye el acceso al compartimento superior.",
+    "Horarios duros: llegada de madrugada y vuelta el domingo a las 6:40.",
+    "Enero en Roma es frío y oscurece pronto: lleva abrigo y calzado cómodo."
+  ]
+}
