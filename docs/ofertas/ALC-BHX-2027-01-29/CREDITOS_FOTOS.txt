@@ -1,0 +1,24 @@
+FOTOS DE LA OFERTA · créditos y licencias
+==============================================
+
+Fotos reales de Pexels (licencia libre de Pexels), enlazadas desde
+images.pexels.com para no duplicar archivos binarios en el repositorio.
+Atribución no obligatoria en Pexels; se agradece y queda registrada aquí.
+
+1. Canales de Birmingham
+   Autor: Hassan Ehsan
+   Página: https://www.pexels.com/photo/scenic-view-of-birmingham-canal-front-29618202/
+   Imagen: https://images.pexels.com/photos/29618202/pexels-photo-29618202.jpeg?auto=compress&cs=tinysrgb&w=1600
+
+2. Library of Birmingham
+   Autor: Taha Osman
+   Página: https://www.pexels.com/photo/stunning-view-of-birmingham-library-architecture-33175822/
+   Imagen: https://images.pexels.com/photos/33175822/pexels-photo-33175822.jpeg?auto=compress&cs=tinysrgb&w=1600
+
+3. Fachada del Bullring, Birmingham
+   Autor: Shahrukh Dawar Khan
+   Página: https://www.pexels.com/photo/abstract-modern-architecture-in-birmingham-39135957/
+   Imagen: https://images.pexels.com/photos/39135957/pexels-photo-39135957.jpeg?auto=compress&cs=tinysrgb&w=1600
+
+Crédito corto para pegar:
+Fotos: Hassan Ehsan, Taha Osman, Shahrukh Dawar Khan (Pexels)

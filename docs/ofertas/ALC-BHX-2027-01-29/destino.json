@@ -1,0 +1,67 @@
+{
+  "iata": "BHX",
+  "ciudad": "Birmingham",
+  "pais": "Reino Unido",
+  "actualizado": "2026-12-31",
+  "resumen": "Llegas el viernes a las 18:20 y vuelves el domingo a las 12:25: canales, biblioteca de círculos y Bullring sin madrugones.",
+  "actividades": [
+    {
+      "titulo": "Los canales y Gas Street Basin",
+      "gancho": "Barcas estrechas y reflejos en el corazón de la ciudad; Birmingham tiene más canales que Venecia.",
+      "zona": "Gas Street Basin",
+      "duracion": "2 h",
+      "coste": "gratis",
+      "cuando": "tarde",
+      "nota": "Pasea por el towpath desde Brindleyplace hasta Gas Street Basin.",
+      "foto": "Birmingham canal Gas Street Basin"
+    },
+    {
+      "titulo": "Library of Birmingham",
+      "gancho": "La biblioteca de los círculos, el edificio más fotografiado de la ciudad.",
+      "zona": "Centenary Square",
+      "duracion": "1 h",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "Sube a la terraza jardín si está abierta: vistas del centro gratis.",
+      "foto": "Library of Birmingham facade"
+    },
+    {
+      "titulo": "El Bullring",
+      "gancho": "La fachada de discos plateados y el centro comercial junto a la catedral de St Martin.",
+      "zona": "Bullring",
+      "duracion": "2 h",
+      "coste": "gratis por fuera",
+      "cuando": "mediodía",
+      "nota": "La foto clásica es desde la plaza de la iglesia de St Martin.",
+      "foto": "Bullring Birmingham Selfridges facade"
+    }
+  ],
+  "plan": [
+    {
+      "dia": "viernes",
+      "items": [
+        "Salida de Alicante a las 16:35, llegada a Birmingham a las 18:20 y traslado al centro",
+        "Cena junto a los canales en Brindleyplace"
+      ]
+    },
+    {
+      "dia": "sábado",
+      "items": [
+        "Library of Birmingham y Centenary Square por la mañana",
+        "Paseo por los canales y Gas Street Basin",
+        "Tarde en el Bullring y el Jewellery Quarter"
+      ]
+    },
+    {
+      "dia": "domingo",
+      "items": [
+        "Desayuno tranquilo y vuelo de las 12:25 BHX → ALC, llegada a las 16:00"
+      ]
+    }
+  ],
+  "avisos": [
+    "Tarifa básica de Ryanair: el precio mostrado no incluye el acceso al compartimento superior.",
+    "Reino Unido: necesitas pasaporte en vigor para entrar; revisa los requisitos antes de viajar.",
+    "Enero en Birmingham es frío y oscurece pronto: lleva abrigo y calzado cómodo."
+  ]
+}
