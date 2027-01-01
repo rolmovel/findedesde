@@ -1,0 +1,24 @@
+FOTOS DE LA OFERTA · créditos y licencias
+==============================================
+
+Fotos reales de Pexels (licencia libre de Pexels), enlazadas desde
+images.pexels.com para no duplicar archivos binarios en el repositorio.
+Atribución no obligatoria en Pexels; se agradece y queda registrada aquí.
+
+1. Duomo de Milán
+   Autor: La Lupi
+   Página: https://www.pexels.com/photo/facade-of-the-milan-cathedral-in-milan-lombardy-italy-18851565/
+   Imagen: https://images.pexels.com/photos/18851565/pexels-photo-18851565.jpeg?auto=compress&cs=tinysrgb&w=1600
+
+2. Canales Navigli (Naviglio Grande al atardecer)
+   Autor: Earth Photart
+   Página: https://www.pexels.com/photo/evening-view-of-naviglio-grande-canal-in-milan-34415561/
+   Imagen: https://images.pexels.com/photos/34415561/pexels-photo-34415561.jpeg?auto=compress&cs=tinysrgb&w=1600
+
+3. Galleria Vittorio Emanuele II
+   Autor: Jomin Thach
+   Página: https://www.pexels.com/photo/galleria-vittorio-emanuele-ii-in-milan-40272290/
+   Imagen: https://images.pexels.com/photos/40272290/pexels-photo-40272290.jpeg?auto=compress&cs=tinysrgb&w=1600
+
+Crédito corto para pegar:
+Fotos: La Lupi, Earth Photart, Jomin Thach (Pexels)

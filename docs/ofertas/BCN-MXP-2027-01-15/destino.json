@@ -1,0 +1,67 @@
+{
+  "iata": "MXP",
+  "ciudad": "Milán",
+  "pais": "Italia",
+  "actualizado": "2027-01-01",
+  "resumen": "Llegas el viernes a las 14:55 y vuelves el domingo a las 10:45: Duomo, Galleria y Navigli sin madrugones.",
+  "actividades": [
+    {
+      "titulo": "El Duomo",
+      "gancho": "La catedral de mármol y sus agujas sobre la plaza.",
+      "zona": "Piazza del Duomo",
+      "duracion": "2 h",
+      "coste": "gratis por fuera",
+      "cuando": "tarde",
+      "nota": "La foto clásica es desde la plaza, de frente a la fachada.",
+      "foto": "Milan Duomo cathedral facade"
+    },
+    {
+      "titulo": "Los Navigli",
+      "gancho": "Canales y aperitivo al atardecer en el Naviglio Grande.",
+      "zona": "Navigli",
+      "duracion": "2 h",
+      "coste": "gratis",
+      "cuando": "atardecer",
+      "nota": "Pasea por la orilla del Naviglio Grande al caer el sol.",
+      "foto": "Navigli Milan canal sunset"
+    },
+    {
+      "titulo": "Galleria Vittorio Emanuele II",
+      "gancho": "El techo de cristal junto al Duomo.",
+      "zona": "Centro",
+      "duracion": "1 h",
+      "coste": "gratis",
+      "cuando": "mañana",
+      "nota": "Cruza de la plaza del Duomo a la Scala bajo la cúpula de cristal.",
+      "foto": "Galleria Vittorio Emanuele II Milan"
+    }
+  ],
+  "plan": [
+    {
+      "dia": "viernes",
+      "items": [
+        "Salida de Barcelona a las 13:10, llegada a Milán Malpensa a las 14:55 y traslado al centro",
+        "Tarde en el Duomo y la Galleria"
+      ]
+    },
+    {
+      "dia": "sábado",
+      "items": [
+        "Duomo por la mañana",
+        "Galleria Vittorio Emanuele II",
+        "Atardecer en los Navigli"
+      ]
+    },
+    {
+      "dia": "domingo",
+      "items": [
+        "Desayuno tranquilo y vuelo de las 10:45 MXP → BCN, llegada a las 12:25"
+      ]
+    }
+  ],
+  "avisos": [
+    "Tarifa básica de Wizz Air: el precio mostrado no incluye el acceso al compartimento superior.",
+    "Malpensa está a unos 50 km del centro: cuenta el traslado en tren o bus al planear la vuelta.",
+    "Enero en Milán es frío y oscurece pronto: lleva abrigo y calzado cómodo."
+  ]
+}
